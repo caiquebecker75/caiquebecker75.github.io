@@ -51,7 +51,7 @@ async function iniciar() {
     { pose: [[0, 0.78, 0.02], 34, 9, 3.35], txt: 'Opção 2 com as mesmas medidas do display atual: 358 × 1.528 × 240 mm.', mov: () => {} },
     { pose: [[0, 1.47, 0.06], 26, 14, 1.65], txt: 'Testeira: o PS de 3 mm corre por baixo da aba de 11 mm e sai por cima, pela fenda entre o perfil e o tampo.',
       mov: u => mover('ps-testeira', 0, 0.165 * u, 0) },
-    { pose: [[0.18, 0.84, -0.22], 100, 10, 3.4], txt: 'Laterais: o PS corre por baixo das abas e sai por trás. Troca sem ferramenta e sem tirar o display do lugar.',
+    { pose: [[0.18, 0.84, -0.22], 100, 10, 3.4], txt: 'Laterais: o próprio PS fecha a lateral, preso pelas abas, e sai por trás. Sem comunicação, a lateral fica vazada.',
       mov: u => { mover('ps-lat-D', 0, 0, -0.255 * u); mover('ps-lat-E', 0, 0, -0.255 * u); } },
     { pose: [[0, 1.0, 0.0], 0, 4, 2.0], txt: 'Altura regulável: a travessa engata na cremalheira de 25 em 25 mm (garras de chapa nos rasgos 4 × 12).',
       mov: u => { const s = Math.sin(u * Math.PI * 2), dy = 0.05 * s, dz = 0.006 * Math.abs(Math.sin(u * Math.PI * 4));

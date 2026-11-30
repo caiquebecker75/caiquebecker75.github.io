@@ -22,13 +22,31 @@ def webp(src, dst, w=1100, q=82):
     im = Image.open(src).convert('RGB'); im.thumbnail((w, w * 2), Image.LANCZOS); im.save(dst, quality=q)
 
 
-R1 = os.path.join(MODO, 'prev', 'd1r04', 'D1-R04-%s.png'); R2 = os.path.join(MODO, 'prev', 'd2r03', 'D2-R03-%s.png')
+R1 = os.path.join(MODO, 'prev', 'd1r05', 'D1-R05-%s.png'); R2 = os.path.join(MODO, 'prev', 'd2r04', 'D2-R04-%s.png')
 V1 = ['1', '2', 'frente', '1-g180', '0', 'close-ganc', 'close-fix', 'close-base']
 V2 = ['1', '2', 'frente', '1-g180', 'close-aba', 'close-trav', 'close-crem', 'demo', 'demo-lat-g-80', 'demo-test']
 for k in V1: webp(R1 % k, os.path.join(IMG, 'o1-%s.webp' % k))
 for k in V2: webp(R2 % k, os.path.join(IMG, 'o2-%s.webp' % k))
-# capa: as duas opções lado a lado (faixas inteiras dos renders, emenda suave), no formato da foto da capa (1,244 : 1)
+# painéis das telas das opções: no formato do quadro (1,34 : 1), sem faixa cinza ao lado do render.
+# vista inteira = estende o estúdio pelas bordas (só fundo); close = recorte na altura do assunto.
 import numpy as np
+PAIN = 1.34
+ANCORA = {'0': 0.18, 'close-ganc': 0.45, 'close-fix': 0.5, 'close-base': 0.6, 'close-aba': 0.28, 'close-trav': 0.38, 'close-crem': 0.45}
+
+
+def painel(src, dst, k):
+    a = np.asarray(Image.open(src).convert('RGB')).astype(float); H, W = a.shape[:2]
+    if k in ANCORA:
+        h = int(W / PAIN); y0 = int(min(max(0, ANCORA[k] * H - h / 2), H - h)); a = a[y0:y0 + h]
+    else:
+        CW = int(H * PAIN); l = (CW - W) // 2
+        a = np.concatenate([np.repeat(a[:, :1], l, 1), a, np.repeat(a[:, -1:], CW - W - l, 1)], 1)
+    im = Image.fromarray(a.clip(0, 255).astype('uint8')); im.thumbnail((1400, 1400), Image.LANCZOS); im.save(dst, quality=82)
+
+
+for k in V1: painel(R1 % k, os.path.join(IMG, 'p1-%s.webp' % k), k)
+for k in V2: painel(R2 % k, os.path.join(IMG, 'p2-%s.webp' % k), k)
+# capa: as duas opções lado a lado (faixas inteiras dos renders, emenda suave), no formato da foto da capa (1,244 : 1)
 a = np.asarray(Image.open(R1 % '1').convert('RGB')).astype(float); b = np.asarray(Image.open(R2 % '2').convert('RGB')).astype(float)
 H, W = a.shape[:2]
 la, lb = a[:, int(W * 0.20):int(W * 0.80)], b[:, int(W * 0.20):int(W * 0.80)]
@@ -55,11 +73,11 @@ def fig(src, leg, pasta='img'):
     return '<figure class="amplia" data-amplia="assets/%s/%s" data-legenda="%s" data-cursor="Ampliar"><img src="assets/%s/%s" alt="%s" loading="lazy"></figure>' % (pasta, src, leg, pasta, src, leg)
 
 
-def core(id_, tit, eyebrow, h2, lead, abas, ficha, tema, exe_txt):
+def core(id_, tit, eyebrow, h2, lead, abas, ficha, tema):
     bts = ''.join('<button data-aba="%d" class="%s" data-cursor="Ver"><i>%02d</i><b>%s</b></button>' % (i, 'on' if i == 0 else '', i + 1, a[0]) for i, a in enumerate(abas))
-    pns = ''.join('<div data-painel="%d" class="%s">%s<p>%s</p></div>' % (i, 'on' if i == 0 else '', fig(src, rot), leg) for i, (rot, src, leg) in enumerate(abas))
+    pns = ''.join('<div data-painel="%d" class="%s">%s<p>%s</p></div>' % (i, 'on' if i == 0 else '', fig(src.replace('o1-', 'p1-').replace('o2-', 'p2-'), rot), leg) for i, (rot, src, leg) in enumerate(abas))
     fc = ''.join('<dt>%s</dt><dd>%s</dd>' % f for f in ficha)
-    bx = '<button class="bt-exec anima d3" type="button" data-ir="executivo" data-cursor="Ver"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-arquivo"/></svg><span><b>Executivo</b><i>%s</i></span></button>' % exe_txt
+    bx = ''
     return '''<section id="%s" class="tela s-core n" data-tema="%s" data-titulo="%s" data-cap="%s">
     <div class="caixa"><div class="gr-core">
       <div class="txt-core"><span class="eyebrow anima">%s</span><h2 class="anima">%s</h2><p class="lead anima d1">%s</p>
@@ -70,13 +88,13 @@ def core(id_, tit, eyebrow, h2, lead, abas, ficha, tema, exe_txt):
 
 
 T = []
-MQ = ''.join('<span>%s</span>' % t for t in ['Opção 1 · Reprodução', 'Opção 2 · Melhorias', 'AR em tamanho real', 'Executivo para cotação', 'Savedent · NGV'] * 3)
+MQ = ''.join('<span>%s</span>' % t for t in ['Opção 1 · Reprodução', 'Opção 2 · Melhorias', 'AR em tamanho real', 'Regulável e cambiável', 'Savedent · NGV'] * 3)
 T.append('''<section id="capa" class="tela s-capa ativa" data-tema="escuro" data-titulo="Capa" data-cap="">
     <div class="foto sangra" role="img" aria-label="As duas opções do display Savedent"></div><div class="veu sangra"></div>
     <div class="texto">
       <span class="eyebrow anima"><b>(NGV002)</b> NGV · Savedent</span>
       <h1 class="anima d1">Display<br><span>Savedent</span></h1>
-      <p class="lead anima d2">Display de piso · duas opções para cotação · 3D, AR e executivo</p>
+      <p class="lead anima d2">Display de piso · duas opções · 3D e realidade aumentada</p>
       <div class="acoes anima d3"><button class="botao cheio seta" data-ir="opcoes" data-cursor="Ir">Começar</button></div>
     </div>
     <span class="rot sangra anima d4">75 LAB · NGV · Nov/26</span>
@@ -87,12 +105,12 @@ T.append('''<section id="opcoes" class="tela v2-split n" data-tema="escuro" data
   <div class="caixa"><span class="eyebrow anima"><b>Display de piso</b> Savedent</span>
     <h2 class="anima">Duas opções, <span class="t-lime">a mesma medida.</span></h2>
     <div class="sv-duas anima d1">
-      <div class="sv-op">%s<div><h3><small>Opção 1</small>Reprodução</h3><p>Igual ao display que está na loja hoje, para cotar com fidelidade.</p>
-        <ul><li>Metalon 20 × 20 preto com PS 1 mm impresso colado</li><li>4 gancheiras fixas de arame, 3 ganchos por nível, régua de preço em PVC cristal</li><li>Base em tubo 3/4" curvado em U no chão, frente projetada</li><li>Comunicação fixa: laterais, testeira e tampo verde</li></ul></div></div>
+      <div class="sv-op">%s<div><h3><small>Opção 1</small>Reprodução</h3><p>Igual ao display que está na loja hoje, com as artes novas.</p>
+        <ul><li>Metalon 20 × 20 preto com PS 1 mm impresso colado</li><li>4 gancheiras fixas de arame, 3 ganchos por nível, régua de preço em PVC cristal</li><li>Base em tubo 3/4" curvado em U no chão, frente projetada</li><li>Comunicação fixa: laterais, testeira e tampo</li></ul></div></div>
       <div class="sv-op dois">%s<div><h3><small>Opção 2</small>Melhorias</h3><p>Mesmo tamanho, com ajuste de altura, de largura e comunicação que troca.</p>
-        <ul><li>Cremalheira atrás: níveis de 25 em 25 mm</li><li>4 travessas com 3 ganchos de 20 cm que deslizam</li><li>Porta-etiqueta individual em cada gancho</li><li>Comunicação em PS 3 mm cambiável, presa por aba (padrão Códice)</li></ul></div></div>
+        <ul><li>Cremalheira atrás: níveis de 25 em 25 mm</li><li>4 travessas com 3 ganchos de 20 cm que deslizam</li><li>Porta-etiqueta individual em cada gancho</li><li>Comunicação em PS 3 mm cambiável, presa por aba contínua; a própria comunicação fecha as laterais</li></ul></div></div>
     </div>
-    <div class="sv-comum anima d2"><span><b>358 × 1.528 × 240 mm</b> · 299 com a base</span><span><b>Lote de 200</b> unidades</span><span><b>Executivo</b> do display vazio</span></div>
+    <div class="sv-comum anima d2"><span><b>358 × 1.528 × 240 mm</b> · 299 com a base</span><span><b>Mesma base</b> e mesmo tamanho nas duas</span><span><b>Artes</b> novas da Savedent</span></div>
   </div></section>''' % (fig('o1-1.webp', 'Opção 1 · Reprodução'), fig('o2-1.webp', 'Opção 2 · Melhorias')))
 
 T.append(core('opcao-1', 'Opção 1 · Reprodução', '<b>Opção 1</b> Reprodução', 'Igual ao <span class="t-verde">atual.</span>',
@@ -102,25 +120,25 @@ T.append(core('opcao-1', 'Opção 1 · Reprodução', '<b>Opção 1</b> Reprodu�
                ('Ganchos', 'o1-close-ganc.webp', '3 ganchos de arame Ø4,5 atravessando a régua de preço em PVC cristal'),
                ('Fixação', 'o1-close-fix.webp', 'Gancheira presa no montante de trás em 2 pontos por lado'), ('Base', 'o1-close-base.webp', 'Base em tubo 3/4" curvado só no plano do chão, sapatas sob as colunas')],
               [('Medidas', '358 × 1.528 × 240 mm (299 com a base)'), ('Estrutura', 'Metalon 20 × 20 preto · base tubo 3/4" em U'), ('Gancheiras', '4 níveis fixos · 12 ganchos · régua PVC cristal'),
-               ('Comunicação', 'PS 1 mm impresso colado · laterais, testeira e tampo'), ('Aço', '≈ 6,9 kg por display')], 'claro', '5 folhas A3 · lista de peças · DXF'))
+               ('Comunicação', 'PS 1 mm impresso colado · laterais, testeira e tampo')], 'claro'))
 
 T.append(core('opcao-2', 'Opção 2 · Melhorias', '<b>Opção 2</b> Melhorias', 'Regulável e <span class="t-verde">cambiável.</span>',
-              'Mesmas medidas externas e mesma base. A estrutura ganha cremalheira, travessas com ganchos deslizantes e comunicação que troca sem ferramenta.',
+              'Mesmas medidas externas e mesma base. A estrutura ganha cremalheira, travessas com ganchos deslizantes e comunicação que troca sem ferramenta. Nas laterais, a própria comunicação fecha o display.',
               [('Vista 1', 'o2-1.webp', 'Frente e lateral esquerda'), ('Vista 2', 'o2-2.webp', 'Frente e lateral direita'), ('Frente', 'o2-frente.webp', 'Vista de frente'),
                ('Costas', 'o2-1-g180.webp', 'Costas: as duas cremalheiras e o fechamento da testeira'), ('Aba', 'o2-close-aba.webp', 'Perfil de comunicação com aba contínua de 11 mm segurando o PS de 3 mm'),
-               ('Ganchos', 'o2-close-trav.webp', 'Ganchos duplos de 20 cm com porta-etiqueta individual, correndo na travessa'),
+               ('Ganchos', 'o2-close-trav.webp', 'Ganchos duplos de 20 cm correndo na travessa, com porta-etiqueta encaixado na ponta'),
                ('Engate', 'o2-close-crem.webp', 'Travessa engatada na cremalheira pelas garras'), ('Ajustes', 'o2-demo.webp', 'Comunicação saindo, travessa mudando de altura e ganchos deslizando')],
               [('Medidas', '358 × 1.528 × 240 mm (299 com a base)'), ('Estrutura', '2 montantes + 2 cremalheiras 20 × 20 · rasgos 4 × 12 a cada 25 mm'),
-               ('Gancheiras', '4 travessas reguláveis · 12 ganchos duplos deslizantes · porta-etiqueta 40 × 28'),
-               ('Comunicação', 'Chapa #18 + perfil com aba 11 mm · PS 3 mm cambiável'), ('Aço', '≈ 17,1 kg por display')], 'claro', '6 folhas A3 · lista de peças · DXF'))
+               ('Gancheiras', '4 travessas reguláveis · 12 ganchos duplos deslizantes · porta-etiqueta 40 × 24'),
+               ('Comunicação', 'PS 3 mm cambiável, preso por aba contínua · laterais vazadas, fechadas pelo próprio PS')], 'claro'))
 
 T.append('''<section id="melhorias" class="tela v2-split n" data-tema="escuro" data-titulo="O que a opção 2 resolve" data-cap="(02) Opção 2">
   <div class="caixa"><span class="eyebrow anima"><b>Opção 2</b> Melhorias</span>
     <h2 class="anima">O display se ajusta <span class="t-lime">ao produto e à campanha.</span></h2>
     <div class="sv-quatro anima d1">
       <div>%s<i>01</i><b>Altura</b><p>Cremalheira atrás com rasgos a cada 25 mm. A travessa encaixa pelas garras e muda de nível sem ferramenta.</p></div>
-      <div>%s<i>02</i><b>Largura e preço</b><p>Ganchos de 20 cm correm na travessa e cada um leva o próprio porta-etiqueta em PVC cristal.</p></div>
-      <div>%s<i>03</i><b>Aba Códice</b><p>Fechamento em chapa e perfil com aba contínua de 11 mm, a 4 mm da chapa: o PS de 3 mm fica preso sem cola.</p></div>
+      <div>%s<i>02</i><b>Largura e preço</b><p>Ganchos de 20 cm correm na travessa e cada um leva o próprio porta-etiqueta em PVC cristal, encaixado na ponta.</p></div>
+      <div>%s<i>03</i><b>Aba contínua</b><p>O PS de 3 mm fica preso nas bordas por uma aba de 11 mm, sem cola. Nas laterais ele mesmo fecha o display; sem comunicação, a lateral fica vazada.</p></div>
       <div>%s<i>04</i><b>Troca rápida</b><p>Na lateral o PS sai por trás; na testeira, por cima. A comunicação troca com o display no lugar.</p></div>
     </div></div></section>''' % (fig('o2-close-crem.webp', 'Altura regulável'), fig('o2-close-trav.webp', 'Ganchos deslizantes com porta-etiqueta'),
                                    fig('o2-close-aba.webp', 'Perfil com aba'), fig('o2-demo-test.webp', 'PS da testeira saindo por cima')))
@@ -144,9 +162,9 @@ T.append('''<section id="ar" class="tela v2-split n" data-tema="escuro" data-tit
   <div class="caixa"><span class="eyebrow anima"><b>AR</b> em tamanho real</span>
     <h2 class="anima">Os dois displays <span class="t-lime">na loja, pelo celular.</span></h2>
     <div class="sv-ar anima d1">
-      <div><model-viewer src="assets/modelo/opcao-1.glb" poster="assets/img/o1-1.webp" alt="Opção 1 em 3D" camera-controls auto-rotate rotation-per-second="14deg" camera-orbit="30deg 80deg auto" interaction-prompt="none" shadow-intensity="1" environment-image="neutral" exposure="1" loading="lazy" data-cursor="Girar"></model-viewer>
+      <div><model-viewer src="assets/modelo/opcao-1.glb" alt="Opção 1 em 3D" camera-controls auto-rotate rotation-per-second="14deg" camera-orbit="30deg 80deg auto" interaction-prompt="none" shadow-intensity="1" environment-image="neutral" exposure="1" loading="lazy" data-cursor="Girar"></model-viewer>
         <div class="lado"><small>Opção 1</small><b>Reprodução</b><div class="qr" data-qr="%s?modelo=opcao-1"></div><a class="botao mini" href="%s?modelo=opcao-1" target="_blank" rel="noopener">Abrir o AR</a></div></div>
-      <div><model-viewer src="assets/modelo/opcao-2.glb" poster="assets/img/o2-1.webp" alt="Opção 2 em 3D" camera-controls auto-rotate rotation-per-second="14deg" camera-orbit="30deg 80deg auto" interaction-prompt="none" shadow-intensity="1" environment-image="neutral" exposure="1" loading="lazy" data-cursor="Girar"></model-viewer>
+      <div><model-viewer src="assets/modelo/opcao-2.glb" alt="Opção 2 em 3D" camera-controls auto-rotate rotation-per-second="14deg" camera-orbit="30deg 80deg auto" interaction-prompt="none" shadow-intensity="1" environment-image="neutral" exposure="1" loading="lazy" data-cursor="Girar"></model-viewer>
         <div class="lado"><small>Opção 2</small><b>Melhorias</b><div class="qr" data-qr="%s?modelo=opcao-2"></div><a class="botao mini" href="%s?modelo=opcao-2" target="_blank" rel="noopener">Abrir o AR</a></div></div>
     </div>
     <p class="v2-leg anima d2">Aponte a câmera do celular para o código: o display abre em tamanho real no chão da loja (iPhone e Android, sem aplicativo).</p>
@@ -157,25 +175,12 @@ def folhas(v):
     return ''.join(fig(f, '%02d · %s' % (i + 1, a), 'exec') for i, (f, a) in enumerate(FOLHAS[v]))
 
 
-T.append('''<section id="executivo" class="tela v2-split n" data-tema="claro" data-titulo="Executivo para cotação" data-cap="(04) Executivo">
-  <div class="caixa"><span class="eyebrow anima"><b>Executivo</b> para cotação</span>
-    <h2 class="anima">Pronto para <span class="t-verde">cotar.</span></h2>
-    <p class="lead anima d1" style="max-width:1150px">Display vazio, A3 no padrão do executivo Códice: vistas cotadas lidas direto do 3D, lista de peças com material, medida e peso, memorial descritivo e DXF 1:1 das peças de corte.</p>
-    <div class="sv-exec anima d2">
-      <div><h3>Opção 1<small>%d folhas</small></h3><div class="sv-folhas">%s</div>
-        <div class="sv-links"><a class="cheio" href="%s" target="_blank" rel="noopener">PDF do executivo</a><a href="%s" target="_blank" rel="noopener">Pasta com os DXF</a></div></div>
-      <div><h3>Opção 2<small>%d folhas</small></h3><div class="sv-folhas">%s</div>
-        <div class="sv-links"><a class="cheio" href="%s" target="_blank" rel="noopener">PDF do executivo</a><a href="%s" target="_blank" rel="noopener">Pasta com os DXF</a></div></div>
-    </div>
-    <div class="sv-links anima d3" style="margin-top:14px"><a href="%s" target="_blank" rel="noopener">Pasta do projeto no Drive</a></div>
-  </div></section>''' % (len(FOLHAS['o1']), folhas('o1'), LK['exec1'], LK['dxf1'], len(FOLHAS['o2']), folhas('o2'), LK['exec2'], LK['dxf2'], LK['pasta']))
-
-T.append('''<section id="proximos" class="tela v2-split n" data-tema="escuro" data-titulo="Próximos passos" data-cap="(05) Próximos passos">
+T.append('''<section id="proximos" class="tela v2-split n" data-tema="escuro" data-titulo="Próximos passos" data-cap="(04) Próximos passos">
   <div class="caixa"><span class="eyebrow anima"><b>Próximos</b> passos</span>
     <h2 class="anima">Da aprovação <span class="t-lime">ao lote.</span></h2>
     <ol class="sv-passos anima d1">
       <li><i>01</i><b>Escolha</b>NGV aprova a opção (ou as duas, para comparar o preço).</li>
-      <li><i>02</i><b>Cotação</b>Fornecedores cotam o executivo: 200 unidades, com prazo de protótipo e de lote.</li>
+      <li><i>02</i><b>Orçamento</b>Orçamento da opção escolhida para o lote de 200 unidades, com prazo de protótipo e de produção.</li>
       <li><i>03</i><b>Protótipo</b>Uma peça pintada e impressa para conferir medida, encaixe e cor antes do lote.</li>
       <li><i>04</i><b>Artes finais</b>Fechamento das artes na medida do PS de cada opção e produção.</li>
     </ol>
@@ -185,10 +190,23 @@ T.append('''<section id="fim" class="tela s-capa fim" data-tema="escuro" data-ti
     <div class="foto sangra" role="img" aria-label="Display Savedent"></div><div class="veu sangra"></div>
     <div class="texto"><span class="eyebrow anima"><b>(NGV002)</b> Display Savedent</span>
       <h1 class="anima d1">Obrigado</h1>
-      <p class="lead anima d2">75 LAB · 3D, AR e executivo · novembro de 2026</p>
+      <p class="lead anima d2">75 LAB · display de piso Savedent · novembro de 2026</p>
       <div class="acoes anima d3"><button class="botao cheio" data-ir="capa" data-cursor="Voltar">Voltar ao início</button><button class="botao seta" data-ir="troca" data-cursor="Ver">Rever o 3D</button></div></div>
     <div class="marquee sangra"><div>%s</div></div>
   </section>''' % MQ)
+
+T.append('''<section id="executivo" class="tela v2-split n" data-tema="claro" data-titulo="Anexo · executivo para cotação" data-cap="Anexo">
+  <div class="caixa"><span class="eyebrow anima"><b>Anexo</b> para o time de cotação</span>
+    <h2 class="anima">Executivo <span class="t-verde">dos dois displays.</span></h2>
+    <p class="lead anima d1" style="max-width:1150px">Para facilitar a cotação: folhas A3 com vistas cotadas, lista de peças com material e medida, memorial descritivo e arquivos de corte, na pasta do projeto.</p>
+    <div class="sv-exec anima d2">
+      <div><h3>Opção 1<small>%d folhas</small></h3><div class="sv-folhas">%s</div>
+        <div class="sv-links"><a class="cheio" href="%s" target="_blank" rel="noopener">PDF do executivo</a></div></div>
+      <div><h3>Opção 2<small>%d folhas</small></h3><div class="sv-folhas">%s</div>
+        <div class="sv-links"><a class="cheio" href="%s" target="_blank" rel="noopener">PDF do executivo</a></div></div>
+    </div>
+    <div class="sv-links anima d3" style="margin-top:14px"><a href="%s" target="_blank" rel="noopener">Pasta do projeto com os executivos</a></div>
+  </div></section>''' % (len(FOLHAS['o1']), folhas('o1'), LK['exec1'], len(FOLHAS['o2']), folhas('o2'), LK['exec2'], LK['pasta']))
 
 CHROME = '''  <header id="topo">
     <div class="marcas"><img class="alp m-escuro" src="assets/savedent-branco.png" alt="Savedent"><img class="alp m-claro" src="assets/savedent-verde.png" alt="Savedent"><span class="x">×</span><img class="lab m-escuro" src="assets/75lab-lime.png" alt="75 LAB"><img class="lab m-claro" src="assets/75lab-black.png" alt="75 LAB"></div>
@@ -204,10 +222,10 @@ POS = '''<div id="caixa" role="dialog" aria-label="Imagem ampliada"><button clas
 <div id="cursor"></div><div id="anel"><span id="anelTxt"></span></div>
 <div id="gire"><img src="assets/75lab-lime.png" alt="75 LAB"><div class="tel"></div><h3>Gire o celular</h3><p>A apresentação foi desenhada na horizontal. Deitado, o celular mostra a tela inteira.</p><button class="botao mini" id="verAssim">Ver assim mesmo</button></div>'''
 HEAD = '''<title>Display Savedent · NGV × 75 LAB</title>
-<meta name="description" content="Display de piso Savedent: opção 1 (reprodução do atual) e opção 2 (com melhorias), em 3D, AR e executivo para cotação.">
+<meta name="description" content="Display de piso Savedent: opção 1 (reprodução do atual) e opção 2 (com melhorias), em 3D e realidade aumentada.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Display Savedent · NGV × 75 LAB">
-<meta property="og:description" content="Duas opções de display de piso Savedent em 3D, AR e executivo.">
+<meta property="og:description" content="Duas opções de display de piso Savedent em 3D e realidade aumentada.">
 <meta property="og:image" content="https://projetos.75lab.com.br/ngv-display-savedent-75lab/assets/img/capa.webp">
 <meta name="versao" id="versaoDeck" content="%s">
 <script>
@@ -229,7 +247,7 @@ document.querySelectorAll('.s-capa .foto').forEach(function(f){f.style.backgroun
 BODY = ICONES + '\n<div id="wrap"><div id="stage" class="t-foto capa">\n' + '\n'.join(T) + '\n' + CHROME + '\n</div></div>\n' + POS + \
     '\n<script src="assets/deck.js?v=%s"></script>\n<script src="assets/telas.js?v=%s"></script>\n<script type="module" src="assets/savedent3d.js?v=%s"></script>\n' % (VERSAO, VERSAO, VERSAO) + QR + '\n'
 full = '<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' + HEAD + '\n</head>\n<body>\n' + BODY + '</body>\n</html>\n'
-for bad in ('Bombril', 'Carnaval', 'Ypê', 'Panco', 'cadeirinha', 'R$'):
+for bad in ('Bombril', 'Carnaval', 'Ypê', 'Panco', 'cadeirinha', 'R$', 'Códice', 'Codice', 'NEOBAND', 'DXF'):
     assert bad not in full, bad
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(full)
 open(os.path.join(ROOT, 'versao.txt'), 'w').write(VERSAO + '\n')
