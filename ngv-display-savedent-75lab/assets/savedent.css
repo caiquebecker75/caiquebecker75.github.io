@@ -1,0 +1,86 @@
+/* NGV002 · Display Savedent · telas próprias sobre o deck da agência (deck.css + bombril.css + v2.css) */
+:root{--sv-verde:#31B096;--sv-rosa:#F7628F}
+.t-verde{color:var(--sv-verde)}
+.t-rosa{color:var(--sv-rosa)}
+#topo .marcas .alp{height:26px;width:auto}
+#wipe img.b{height:44px;width:auto}
+
+/* fotos dos renders: estúdio cinza do 3D, sem caixa colorida */
+.foto-core figure{background:#c9cacc}
+.foto-core img{padding:0}
+[data-tema=escuro] .foto-core figure{background:#b9babc}
+
+/* botão que leva ao executivo */
+.bt-exec{display:flex;align-items:center;gap:12px;align-self:flex-start;margin-top:14px;padding:10px 16px 10px 12px;border:2px solid var(--lime);color:var(--lime);text-align:left;transition:background .2s,color .2s,transform .2s}
+.bt-exec svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;flex:none}
+.bt-exec b{display:block;font-family:var(--titulo);text-transform:uppercase;font-size:20px;letter-spacing:.02em;line-height:1}
+.bt-exec i{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-top:3px}
+.bt-exec:hover{background:var(--lime);color:var(--ink);transform:translate(-2px,-2px)}
+[data-tema=claro] .bt-exec{border-color:var(--ink);color:var(--ink)}[data-tema=claro] .bt-exec:hover{background:var(--ink);color:var(--lime)}
+
+/* comparativo das duas opções */
+.sv-duas{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0;margin-top:22px}
+.sv-op{display:grid;grid-template-columns:250px 1fr;gap:22px;min-height:0;border-top:2px solid var(--linha-e);padding-top:16px}
+.sv-op figure{margin:0;background:#c9cacc;position:relative;overflow:hidden;min-height:0}
+.sv-op figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.sv-op h3{font-family:var(--titulo);text-transform:uppercase;font-size:40px;line-height:.95;margin:4px 0 6px}
+.sv-op h3 small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.1em;opacity:.65;margin-bottom:6px}
+.sv-op ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:12px;font-size:15.5px;line-height:1.38}
+.sv-op li{border-left:4px solid var(--lime);padding-left:12px}
+.sv-op.dois li{border-color:var(--sv-verde)}
+.sv-comum{display:flex;gap:34px;margin-top:18px;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.sv-comum b{color:var(--lime);font-weight:700}
+
+/* melhorias: quatro cartões */
+.sv-quatro{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;flex:1;min-height:0;margin-top:20px}
+.sv-quatro>div{display:flex;flex-direction:column;min-height:0}
+.sv-quatro figure{flex:1;min-height:0;margin:0;background:#c9cacc;position:relative;overflow:hidden}
+.sv-quatro figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sv-quatro b{display:block;font-family:var(--titulo);text-transform:uppercase;font-size:26px;line-height:1;margin:14px 0 6px}
+.sv-quatro p{font-size:14.5px;line-height:1.4}
+.sv-quatro i{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;opacity:.6}
+
+/* 3D da troca */
+.s-troca .caixa{padding-top:96px}
+.gr-troca{flex:1;min-height:0;display:grid;grid-template-columns:420px 1fr;gap:30px}
+.gr-troca .txt{display:flex;flex-direction:column;gap:14px;min-height:0}
+.gr-troca h2{font-size:52px;line-height:1}
+.passos{list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--linha-c)}
+.passos button{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;width:100%;text-align:left;padding:11px 8px;border-bottom:1px solid var(--linha-c);font-size:16px;transition:background .2s}
+.passos button i{font-style:normal;font-family:var(--mono);font-size:12px;opacity:.6}
+.passos button.on{background:var(--ink);color:var(--lime)}
+.passos button.on i{opacity:1}
+#trocaTxt{font-size:16px;line-height:1.45;min-height:70px;border-left:5px solid var(--sv-verde);padding-left:14px}
+.palco3d{position:relative;min-height:0;background:radial-gradient(circle at 50% 40%,#eeeeef 0%,#cfd0d2 70%,#bfc0c2 100%);overflow:hidden;cursor:grab}
+.palco3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.palco3d .dica{position:absolute;right:14px;bottom:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;pointer-events:none}
+
+/* AR */
+.sv-ar{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0;margin-top:18px}
+.sv-ar>div{display:grid;grid-template-columns:1fr 210px;gap:18px;min-height:0}
+.sv-ar model-viewer{width:100%;height:100%;min-height:0;background:radial-gradient(circle at 50% 40%,#f2f2f2 0%,#cdced0 75%);--poster-color:transparent}
+.sv-ar .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.sv-ar .lado b{font-family:var(--titulo);text-transform:uppercase;font-size:30px;line-height:.95}
+.sv-ar .lado small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.sv-ar .qr{background:#fff;padding:10px;width:190px;height:190px}
+.sv-ar .qr img,.sv-ar .qr canvas,.sv-ar .qr svg{width:100%!important;height:100%!important;display:block;image-rendering:pixelated}
+.sv-ar a.botao{font-size:12px}
+
+/* executivo */
+.sv-exec{display:grid;grid-template-columns:1fr 1fr;gap:30px;flex:1;min-height:0;margin-top:16px}
+.sv-exec>div{display:flex;flex-direction:column;gap:12px;min-height:0}
+.sv-exec h3{font-family:var(--titulo);text-transform:uppercase;font-size:30px;line-height:1}
+.sv-exec h3 small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;opacity:.6;margin-left:8px}
+.sv-folhas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1;min-height:0;align-content:start}
+.sv-folhas figure{margin:0;background:#fff;border:1px solid var(--linha-c);aspect-ratio:1.414;position:relative;overflow:hidden}
+.sv-folhas figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sv-links{display:flex;gap:12px;flex-wrap:wrap}
+.sv-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:2px solid var(--ink);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s}
+.sv-links a:hover{background:var(--ink);color:var(--lime)}
+.sv-links a.cheio{background:var(--ink);color:var(--lime)}
+
+/* próximos passos */
+.sv-passos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:34px}
+.sv-passos li{border-top:4px solid var(--lime);padding-top:14px;font-size:16px;line-height:1.45}
+.sv-passos li i{display:block;font-style:normal;font-family:var(--titulo);font-size:58px;line-height:1;color:var(--lime);margin-bottom:8px}
+.sv-passos li b{display:block;font-family:var(--titulo);text-transform:uppercase;font-size:26px;line-height:1;margin-bottom:8px}
