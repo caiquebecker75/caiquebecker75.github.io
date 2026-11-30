@@ -118,5 +118,42 @@ async function iniciar() {
   const vigia = () => tela.classList.contains('ativa') ? liga() : desliga();
   new MutationObserver(vigia).observe(tela, { attributes: true, attributeFilter: ['class'] });
   vigia();
+  /* avanço pelas animações: nesta tela o Avançar/Voltar (teclado, setas da tela, clique nas laterais e deslizar)
+     percorre os passos da animação; só depois do último passo troca de tela. Voltando da tela seguinte, entra no último passo. */
+  const N = PASSOS.length;
+  const ativa = () => tela.classList.contains('ativa');
+  const aberto = () => document.querySelector('#sumario.aberto, #caixa.aberta');
+  function avancar(d) {
+    if (!ativa() || aberto()) return false;
+    const j = passo + d; if (j < 0 || j >= N) return false;
+    ir(j); return true;
+  }
+  const AV = ['ArrowRight', 'PageDown', ' ', 'Enter'], VO = ['ArrowLeft', 'PageUp', 'Backspace'];
+  addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input,textarea')) return;
+    const d = AV.includes(e.key) ? 1 : VO.includes(e.key) ? -1 : 0;
+    if (d && avancar(d)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  document.addEventListener('click', e => {
+    const b = e.target.closest('#prox,#ant');
+    if (b) { if (avancar(b.id === 'prox' ? 1 : -1)) { e.preventDefault(); e.stopImmediatePropagation(); } return; }
+    if (!ativa() || !e.target.closest('#wrap')) return;
+    if (e.target.closest('.rola,a,button,input,.amplia,[data-cursor],#sumario,model-viewer,.passos')) return;
+    if (avancar(e.clientX > innerWidth / 2 ? 1 : -1)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  let tx = null, ty = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true, capture: true });
+  addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) && !e.target.closest('.palco3d') && avancar(dx < 0 ? 1 : -1)) e.stopImmediatePropagation();
+  }, { capture: true });
+  const telas = [...document.querySelectorAll('.tela')], minha = telas.indexOf(tela);
+  let anterior = telas.findIndex(t => t.classList.contains('ativa'));
+  new MutationObserver(() => {
+    const i = telas.findIndex(t => t.classList.contains('ativa')); if (i < 0 || i === anterior) return;
+    if (i === minha) ir(anterior === minha + 1 ? N - 1 : 0, true);
+    anterior = i;
+  }).observe(document.getElementById('stage'), { subtree: true, attributes: true, attributeFilter: ['class'] });
   window.__savedent3d = { ir, render: () => { tam(); r.render(cena, cam); }, canvas: r.domElement };
 }

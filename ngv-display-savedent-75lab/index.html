@@ -9,7 +9,7 @@
 <meta property="og:title" content="Display Savedent · NGV × 75 LAB">
 <meta property="og:description" content="Duas opções de display de piso Savedent em 3D e realidade aumentada.">
 <meta property="og:image" content="https://projetos.75lab.com.br/ngv-display-savedent-75lab/assets/img/capa.webp">
-<meta name="versao" id="versaoDeck" content="20261130161333">
+<meta name="versao" id="versaoDeck" content="20261130162756">
 <script>
 (function(){var v=document.getElementById('versaoDeck').content;
 fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(n){n=(n||'').trim();
@@ -18,7 +18,7 @@ if(n&&n!==v&&new URLSearchParams(location.search).get('v')!==n){var q=new URLSea
 <link rel="icon" href="assets/75lab-lime.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/deck.css?v=20261130161333"><link rel="stylesheet" href="assets/bombril.css?v=20261130161333"><link rel="stylesheet" href="assets/v2.css?v=20261130161333"><link rel="stylesheet" href="assets/savedent.css?v=20261130161333">
+<link rel="stylesheet" href="assets/deck.css?v=20261130162756"><link rel="stylesheet" href="assets/bombril.css?v=20261130162756"><link rel="stylesheet" href="assets/v2.css?v=20261130162756"><link rel="stylesheet" href="assets/savedent.css?v=20261130162756">
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
 <script type="module" src="assets/vendor/model-viewer.min.js"></script>
 <script src="assets/vendor/qrcode.min.js"></script>
@@ -110,7 +110,7 @@ if(n&&n!==v&&new URLSearchParams(location.search).get('v')!==n){var q=new URLSea
     </div></div></section>
 <section id="troca" class="tela s-troca n" data-tema="claro" data-titulo="A opção 2 em movimento" data-cap="(02) Opção 2">
   <div class="caixa"><div class="gr-troca">
-    <div class="txt"><span class="eyebrow anima"><b>3D</b> arraste para girar</span>
+    <div class="txt"><span class="eyebrow anima"><b>3D</b> avance para ver cada movimento</span>
       <h2 class="anima">Troca e ajuste <span class="t-verde">em movimento.</span></h2>
       <ol class="passos anima d1">
         <li><button data-passo="0" class="on" data-cursor="Ver"><i>01</i>Display completo</button></li>
@@ -177,12 +177,12 @@ if(n&&n!==v&&new URLSearchParams(location.search).get('v')!==n){var q=new URLSea
 <div id="caixa" role="dialog" aria-label="Imagem ampliada"><button class="fechar" data-cursor="Fechar">Fechar ✕</button><img id="cxImg" alt=""><p id="cxTxt"></p></div>
 <div id="cursor"></div><div id="anel"><span id="anelTxt"></span></div>
 <div id="gire"><img src="assets/75lab-lime.png" alt="75 LAB"><div class="tel"></div><h3>Gire o celular</h3><p>A apresentação foi desenhada na horizontal. Deitado, o celular mostra a tela inteira.</p><button class="botao mini" id="verAssim">Ver assim mesmo</button></div>
-<script src="assets/deck.js?v=20261130161333"></script>
-<script src="assets/telas.js?v=20261130161333"></script>
-<script type="module" src="assets/savedent3d.js?v=20261130161333"></script>
+<script src="assets/deck.js?v=20261130162756"></script>
+<script src="assets/telas.js?v=20261130162756"></script>
+<script type="module" src="assets/savedent3d.js?v=20261130162756"></script>
 <script>
 document.querySelectorAll('[data-qr]').forEach(function(el){var q=qrcode(0,'M');q.addData(el.dataset.qr);q.make();el.innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true});});
-document.querySelectorAll('.s-capa .foto').forEach(function(f){f.style.backgroundImage='url(assets/img/capa.webp?v=20261130161333)';f.style.backgroundPosition='50% 30%';});
+document.querySelectorAll('.s-capa .foto').forEach(function(f){f.style.backgroundImage='url(assets/img/capa.webp?v=20261130162756)';f.style.backgroundPosition='50% 30%';});
 </script>
 </body>
 </html>

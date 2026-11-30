@@ -145,7 +145,7 @@ T.append('''<section id="melhorias" class="tela v2-split n" data-tema="escuro" d
 
 T.append('''<section id="troca" class="tela s-troca n" data-tema="claro" data-titulo="A opção 2 em movimento" data-cap="(02) Opção 2">
   <div class="caixa"><div class="gr-troca">
-    <div class="txt"><span class="eyebrow anima"><b>3D</b> arraste para girar</span>
+    <div class="txt"><span class="eyebrow anima"><b>3D</b> avance para ver cada movimento</span>
       <h2 class="anima">Troca e ajuste <span class="t-verde">em movimento.</span></h2>
       <ol class="passos anima d1">
         <li><button data-passo="0" class="on" data-cursor="Ver"><i>01</i>Display completo</button></li>
