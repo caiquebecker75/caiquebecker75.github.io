@@ -3399,7 +3399,7 @@ a.sis:hover{background:var(--lime);color:var(--ink)}
 .bn-lista button.on { background: var(--verm75); color: #fff; padding-left: 12px; }
 .bn-lista button.on i, .bn-lista button.on small { opacity: .85; }
 .bn-palco { position: relative; min-height: 0; }
-.s-p75niv .bn-p[data-painel] { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+.s-p75niv .bn-p[data-painel] { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; opacity: 0; visibility: hidden; transition: opacity .28s ease; }
 .s-p75niv .bn-p[data-painel].on { opacity: 1; visibility: inherit; }
 .bn-fotos { min-height: 0; display: grid; gap: 12px; grid-template-rows: minmax(0, 1fr); }
 .bn-fotos.duas { grid-template-columns: 1.25fr 1fr; }
@@ -3407,8 +3407,8 @@ a.sis:hover{background:var(--lime);color:var(--ink)}
 .bn-fotos figure { position: relative; height: 100%; min-height: 0; background: #E2E2E4; overflow: hidden; cursor: zoom-in; }
 .bn-fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .bn-fotos figure:hover img { transform: scale(1.03); }
-.bn-p.on .bn-fotos figure { animation: p75Sobe .8s cubic-bezier(.2, .8, .2, 1.1) both; }
-.bn-p.on .bn-fotos figure + figure { animation-delay: .12s; }
+.bn-p.on .bn-fotos figure { animation: p75Sobe .5s cubic-bezier(.2, .8, .2, 1.1) both; }
+.bn-p.on .bn-fotos figure + figure { animation-delay: .06s; }
 @keyframes p75Sobe { from { opacity: 0; transform: translateY(26px) scale(.98); } }
 .bn-ficha { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: end; border-top: 2px solid var(--linha-e); padding-top: 12px; }
 .bn-ficha h3 { font-family: var(--titulo); font-weight: 900; font-size: 34px; line-height: .95; text-transform: uppercase; max-width: 300px; }
@@ -3481,7 +3481,11 @@ a.sis:hover{background:var(--lime);color:var(--ink)}
 #fioT { position: absolute; top: 0; bottom: 0; left: -10%; width: 3px; transform: translateX(-50%); z-index: 70; pointer-events: none; opacity: 0;
   background: linear-gradient(180deg, rgba(243, 213, 142, 0), #F3D58E 18%, #fff3d0 50%, #F3D58E 82%, rgba(243, 213, 142, 0));
   box-shadow: 0 0 18px 3px rgba(243, 213, 142, .55), 0 0 60px 8px rgba(214, 160, 70, .25); }
-.anima { filter: blur(10px); transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform 1.1s cubic-bezier(.16, 1, .3, 1), filter .9s cubic-bezier(.16, 1, .3, 1); }
+.anima { filter: blur(6px); transition: opacity .45s cubic-bezier(.16, 1, .3, 1), transform .55s cubic-bezier(.16, 1, .3, 1), filter .45s cubic-bezier(.16, 1, .3, 1); }
+/* v18: tudo mais rápido. Os elementos entram quase juntos (atrasos pela metade) e as listas de clientes também. */
+.tela.ativa .d1 { transition-delay: .05s; } .tela.ativa .d2 { transition-delay: .1s; } .tela.ativa .d3 { transition-delay: .15s; } .tela.ativa .d4 { transition-delay: .2s; }
+.tela.ativa .d5 { transition-delay: .25s; } .tela.ativa .d6 { transition-delay: .3s; } .tela.ativa .d7 { transition-delay: .35s; }
+.tela.ativa .cm-fila img { animation-duration: .45s; animation-delay: calc(.12s + var(--i) * .05s); }
 .tela.ativa .anima { filter: none; }
 .pdf #fioT { display: none; }
 .pdf .anima { transition: none !important; }
@@ -3886,7 +3890,7 @@ a.sis:hover{background:var(--lime);color:var(--ink)}
 
   /* ---------------------------------------------------------- contadores */
   function contar(el){
-    const alvo=parseFloat(el.dataset.conta),casas=+el.dataset.casas||0,t0=performance.now(),dur=1300;
+    const alvo=parseFloat(el.dataset.conta),casas=+el.dataset.casas||0,t0=performance.now(),dur=750;
     const fmt=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:casas,maximumFractionDigits:casas});
     if(reduz){el.textContent=fmt.format(alvo);return;}
     (function passo(t){const p=Math.min(1,(t-t0)/dur),v=alvo*(1-Math.pow(1-p,3));el.textContent=fmt.format(v);if(p<1)requestAnimationFrame(passo);})(t0);
@@ -3911,24 +3915,28 @@ a.sis:hover{background:var(--lime);color:var(--ink)}
   }
   function ir(n){
     n=Math.max(0,Math.min(total-1,n));
-    if(emTransicao){pendente=n;return;}
+    if(emTransicao&&window._p75fimT)window._p75fimT();
     if(n===atual)return;
     if(reduz||!wipe.animate){aplicar(n);return;}
-    /* transição (30/11): cortina com fio de ouro. A tela nova entra recortada a partir da borda, com leve paralaxe,
-       e a antiga recua para o fundo, escurecendo. Capítulos e capas entram um pouco mais devagar. */
+    /* transição (30/11, v18 mais rápida): cortina com fio de ouro. A tela nova entra recortada a partir da borda, com leve
+       paralaxe, e a antiga recua para o fundo. Um novo Avançar no meio da transição encerra a atual na hora e já começa a próxima:
+       dá para passar as páginas em sequência rápida, sem esperar. */
     const dir=n>atual?1:-1, velha=telas[atual], nova=telas[n];
     const forte=/s-cap|s-capa|s-fecho|s-fim/.test(nova.className+' '+velha.className);
     let fio=$('#fioT');
     if(!fio){fio=document.createElement('div');fio.id='fioT';stage.appendChild(fio);}
     emTransicao=true;
-    const dur=forte?1250:950, ease='cubic-bezier(.77,0,.18,1)';
+    const dur=forte?640:480, ease='cubic-bezier(.7,0,.2,1)';
     velha.classList.add('saindo');
     aplicar(n);
-    nova.animate([{clipPath:dir>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)',transform:'translateX('+(dir*8)+'%)'},{clipPath:'inset(0 0 0 0)',transform:'translateX(0)'}],{duration:dur,easing:ease});
-    const aV=velha.animate([{transform:'translateX(0) scale(1)',filter:'brightness(1)'},{transform:'translateX('+(-dir*12)+'%) scale(.92)',filter:'brightness(.35)'}],{duration:dur,easing:ease,fill:'forwards'});
-    fio.animate([{left:dir>0?'108%':'-8%'},{left:dir>0?'0%':'100%'}],{duration:dur,easing:ease});
-    fio.animate([{opacity:1},{opacity:1,offset:.82},{opacity:0}],{duration:dur});
-    setTimeout(()=>{velha.classList.remove('saindo');aV.cancel();emTransicao=false;if(pendente!==null){const p=pendente;pendente=null;ir(p);}},dur);
+    const an=[
+      nova.animate([{clipPath:dir>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)',transform:'translateX('+(dir*6)+'%)'},{clipPath:'inset(0 0 0 0)',transform:'translateX(0)'}],{duration:dur,easing:ease}),
+      velha.animate([{transform:'translateX(0) scale(1)',filter:'brightness(1)'},{transform:'translateX('+(-dir*10)+'%) scale(.94)',filter:'brightness(.35)'}],{duration:dur,easing:ease,fill:'forwards'}),
+      fio.animate([{left:dir>0?'108%':'-8%'},{left:dir>0?'0%':'100%'}],{duration:dur,easing:ease}),
+      fio.animate([{opacity:1},{opacity:1,offset:.82},{opacity:0}],{duration:dur})];
+    let tm=0;
+    const fimT=()=>{clearTimeout(tm);velha.classList.remove('saindo');an.forEach(x=>x.cancel());emTransicao=false;window._p75fimT=null;};
+    window._p75fimT=fimT; tm=setTimeout(fimT,dur);
   }
   addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(isNaN(n))return;const d=P75.tela(n);if(d.n===atual&&d.k!=null&&window.FILME){FILME.irParada(d.k);return;}P75.parada=d.k??null;ir(d.n);});
   $('#ant').addEventListener('click',e=>{e.stopPropagation();ir(atual-1);});
@@ -5022,12 +5030,15 @@ let T = 0, tocando = false, auto = false, ultimo = performance.now();
 const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function proximaParada(t) { return PARADAS.find(p => p > t + 1e-3) ?? FIM; }
 function anteriorParada(t) { const ant = PARADAS.filter(p => p < t - .05); return ant.length > 1 ? ant[ant.length - 2] : 0; }
-function avancar() { if (T >= FIM - .01) return; if (reduzido) { T = proximaParada(T); quadro(T); ui(); return; } tocando = true; }
+// v18: a reprodução corre 1,6x (1,2x enquanto "Um momento que se transforma em memória" passa sem parada)
+const VEL = t => (t > 17.2 && t < 22.2) ? 1.2 : 1.6;
+// v18: Avançar no meio da animação não espera: completa a página na hora e já segue para a próxima
+function avancar() { if (T >= FIM - .01) return; if (tocando && !auto) { T = proximaParada(T); loop.parado = 0; if (T >= FIM - .01) { T = FIM; tocando = false; return; } } if (reduzido) { T = proximaParada(T); quadro(T); ui(); return; } tocando = true; }
 function voltar() { T = pular(anteriorParada(T)); tocando = !reduzido; if (reduzido) { T = proximaParada(T); } }
 function loop(agora) {
   const dt = Math.min(.05, (agora - ultimo) / 1000); ultimo = agora;
   if (tocando) {
-    const alvo = proximaParada(T); T = pular(T + dt);
+    const alvo = proximaParada(T); T = pular(T + dt * VEL(T));
     if (!auto && T >= alvo) { T = alvo; tocando = false; loop.chegou = agora; }
     if (auto && T >= alvo && alvo < FIM) { /* segue sozinho, com uma pausa de leitura */ if (!loop.pausa) loop.pausa = agora; if (agora - loop.pausa < 2600) T = alvo; else loop.pausa = 0; }
     if (T >= FIM) { T = FIM; tocando = false; }
@@ -5087,9 +5098,13 @@ const FILME = window.FILME = {
   ativo: false,
   // dentro do deck o filme termina no KV: embalagens e PDV seguem nas telas interativas logo depois
   ultima: EMBED ? 105.2 : PARADAS[PARADAS.length - 1],
-  // um toque logo depois de chegar numa parada (clique duplo, tecla repetida, toque dado durante a animação) não pula a parada
-  avancar() { if (!tocando && performance.now() - (loop.chegou || 0) < 900) return true; if (T >= FILME.ultima - .01) return false; avancar(); return true; },
-  voltar() { if (T <= PARADAS[0] + .01 && !tocando) return false; if (T <= PARADAS[0] + .01) { T = 0; tocando = true; return true; } voltar(); return true; },
+  // v18: cada toque é uma página, mesmo no meio da animação (dá para correr até o fim). Só eventos duplicados (< 80 ms) são ignorados.
+  avancar() { const agora = performance.now(); if (agora - (FILME.toque || 0) < 80) return true; FILME.toque = agora;
+    const alvo = tocando ? proximaParada(T) : T;
+    if (alvo >= FILME.ultima - .01) { if (tocando) { T = FILME.ultima; tocando = false; } return false; }
+    avancar(); return true; },
+  // v18: na primeira página (mesmo durante a abertura) o Voltar sai do filme para a tela anterior, sem reiniciar a abertura
+  voltar() { if (T <= PARADAS[0] + .01) { tocando = false; return false; } voltar(); return true; },
   entrar(frente, t) { AMB = 0; capAtual = ''; temaAtual = ''; pagAtual = -1; if (t !== undefined) { T = t; tocando = !reduzido; } else if (frente) { T = 0; tocando = !reduzido; if (reduzido) T = PARADAS[0]; } else { T = FILME.ultima; tocando = false; } FILME.ativo = true; resize(); },
   sair() { FILME.ativo = false; tocando = false; },
   paradas: PARADAS,
@@ -5229,7 +5244,7 @@ Promise.all([carregar(), fontes]).then(() => {
 })();
 
 /* PDV · display de polionda: giro de 360° e explosão com quadros renderizados no MODO (folhas de sprite em WEBP).
-   O giro começa devagar (14°/s) quando a tela entra, o arraste gira na mão e o giro volta sozinho depois de 2,5 s parado.
+   O giro começa devagar (22°/s) quando a tela entra, o arraste gira na mão e o giro volta sozinho depois de 2,5 s parado.
    O explodido toca montado -> explodido -> montado em loop lento; a régua faz o scrubbing direto. */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
@@ -5273,7 +5288,7 @@ Promise.all([carregar(), fontes]).then(() => {
     };
     const passo = t => {
       const dt = Math.min(0.05, (t - (t0 || t)) / 1000); t0 = t;
-      if (auto && !drag) ang = (ang + 14 * dt) % 360;
+      if (auto && !drag) ang = (ang + 22 * dt) % 360;
       if (!auto && !drag && performance.now() - ultimo > 2500) auto = true;
       desenha(); raf = requestAnimationFrame(passo);
     };
@@ -5300,8 +5315,8 @@ Promise.all([carregar(), fontes]).then(() => {
       reg.value = Math.round(p * 1000);
       passos.forEach((li, i) => li.classList.toggle('on', p >= MARC[i] && p > 0.02));
     };
-    // ciclo: 1,2 s montado, 3,2 s abrindo, 2,4 s explodido, 3,2 s fechando
-    const DUR = [1.2, 3.2, 2.4, 3.2], TOT = DUR.reduce((a, b) => a + b);
+    // ciclo (v18, mais rápido): 0,8 s montado, 2 s abrindo, 1,6 s explodido, 2 s fechando
+    const DUR = [0.8, 2.0, 1.6, 2.0], TOT = DUR.reduce((a, b) => a + b);
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const fase = c => {
       let t = c % TOT;
@@ -5353,12 +5368,12 @@ Promise.all([carregar(), fontes]).then(() => {
     p.addEventListener('pointerup', solta); p.addEventListener('pointercancel', solta);
     p.addEventListener('click', e => e.stopPropagation());
   });
-  t._p75passo = d => { const j = k + d; if (j < 0 || j >= POS.length) return false; k = j; clearTimeout(espera); tween(POS[k], 1000); return true; };
+  t._p75passo = d => { const j = k + d; if (j < 0 || j >= POS.length) return false; k = j; clearTimeout(espera); tween(POS[k], 550); return true; };
   t._p75inicio = d => {
     cancelAnimationFrame(anim); clearTimeout(espera); mexeu = false;
     if (d < 0) { k = POS.length - 1; comps.forEach(c => poe(c, POS[k])); return; }
     k = 0; comps.forEach(c => poe(c, 100));
-    espera = setTimeout(() => { if (!mexeu && k === 0 && t.classList.contains('ativa')) { k = 1; tween(POS[1], 1400); } }, 1300);
+    espera = setTimeout(() => { if (!mexeu && k === 0 && t.classList.contains('ativa')) { k = 1; tween(POS[1], 800); } }, 600);
   };
   if (PDF) { k = 1; comps.forEach(c => poe(c, 50)); }
   else if (t.classList.contains('ativa')) t._p75inicio(1);   // link direto para a tela
