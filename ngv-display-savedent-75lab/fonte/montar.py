@@ -22,7 +22,7 @@ def webp(src, dst, w=1100, q=82):
     im = Image.open(src).convert('RGB'); im.thumbnail((w, w * 2), Image.LANCZOS); im.save(dst, quality=q)
 
 
-R1 = os.path.join(MODO, 'prev', 'd1r05', 'D1-R05-%s.png'); R2 = os.path.join(MODO, 'prev', 'd2r04', 'D2-R04-%s.png')
+R1 = os.path.join(MODO, 'prev', 'd1r06', 'D1-R06-%s.png'); R2 = os.path.join(MODO, 'prev', 'd2r05', 'D2-R05-%s.png')
 V1 = ['1', '2', 'frente', '1-g180', '0', 'close-ganc', 'close-fix', 'close-base']
 V2 = ['1', '2', 'frente', '1-g180', 'close-aba', 'close-trav', 'close-crem', 'demo', 'demo-lat-g-80', 'demo-test']
 for k in V1: webp(R1 % k, os.path.join(IMG, 'o1-%s.webp' % k))
@@ -106,7 +106,7 @@ T.append('''<section id="opcoes" class="tela v2-split n" data-tema="escuro" data
     <h2 class="anima">Duas opções, <span class="t-lime">a mesma medida.</span></h2>
     <div class="sv-duas anima d1">
       <div class="sv-op">%s<div><h3><small>Opção 1</small>Reprodução</h3><p>Igual ao display que está na loja hoje, com as artes novas.</p>
-        <ul><li>Metalon 20 × 20 preto com PS 1 mm impresso colado</li><li>4 gancheiras fixas de arame, 3 ganchos por nível, régua de preço em PVC cristal</li><li>Base em tubo 3/4" curvado em U no chão, frente projetada</li><li>Comunicação fixa: laterais, testeira e tampo</li></ul></div></div>
+        <ul><li>Metalon 20 × 20 preto com PS 1 mm impresso colado</li><li>4 gancheiras fixas de arame, 3 ganchos por nível, régua de preço em PVC cristal</li><li>Base em tubo 3/4" curvado em U no chão, frente projetada</li><li>Comunicação fixa nas laterais e na testeira; aberto atrás e em cima</li></ul></div></div>
       <div class="sv-op dois">%s<div><h3><small>Opção 2</small>Melhorias</h3><p>Mesmo tamanho, com ajuste de altura, de largura e comunicação que troca.</p>
         <ul><li>Cremalheira atrás: níveis de 25 em 25 mm</li><li>4 travessas com 3 ganchos de 20 cm que deslizam</li><li>Porta-etiqueta individual em cada gancho</li><li>Comunicação em PS 3 mm cambiável, presa por aba contínua; a própria comunicação fecha as laterais</li></ul></div></div>
     </div>
@@ -116,16 +116,16 @@ T.append('''<section id="opcoes" class="tela v2-split n" data-tema="escuro" data
 T.append(core('opcao-1', 'Opção 1 · Reprodução', '<b>Opção 1</b> Reprodução', 'Igual ao <span class="t-verde">atual.</span>',
               'Reprodução fiel do display que está na loja, com as artes novas. Estrutura, base e gancheiras seguem o desenho original e a foto.',
               [('Vista 1', 'o1-1.webp', 'Frente e lateral esquerda'), ('Vista 2', 'o1-2.webp', 'Frente e lateral direita'), ('Frente', 'o1-frente.webp', 'Vista de frente'),
-               ('Costas', 'o1-1-g180.webp', 'Costas: verso da testeira em PS liso'), ('Testeira', 'o1-0.webp', 'Testeira e lateral em PS 1 mm colado no metalon'),
+               ('Costas', 'o1-1-g180.webp', 'Costas: aberto atrás e em cima, como o desenho original'), ('Testeira', 'o1-0.webp', 'Testeira e lateral em PS 1 mm colado no metalon'),
                ('Ganchos', 'o1-close-ganc.webp', '3 ganchos de arame Ø4,5 atravessando a régua de preço em PVC cristal'),
                ('Fixação', 'o1-close-fix.webp', 'Gancheira presa no montante de trás em 2 pontos por lado'), ('Base', 'o1-close-base.webp', 'Base em tubo 3/4" curvado só no plano do chão, sapatas sob as colunas')],
               [('Medidas', '358 × 1.528 × 240 mm (299 com a base)'), ('Estrutura', 'Metalon 20 × 20 preto · base tubo 3/4" em U'), ('Gancheiras', '4 níveis fixos · 12 ganchos · régua PVC cristal'),
-               ('Comunicação', 'PS 1 mm impresso colado · laterais, testeira e tampo')], 'claro'))
+               ('Comunicação', 'PS 1 mm impresso colado nas laterais e na testeira · aberto atrás e em cima')], 'claro'))
 
 T.append(core('opcao-2', 'Opção 2 · Melhorias', '<b>Opção 2</b> Melhorias', 'Regulável e <span class="t-verde">cambiável.</span>',
               'Mesmas medidas externas e mesma base. A estrutura ganha cremalheira, travessas com ganchos deslizantes e comunicação que troca sem ferramenta. Nas laterais, a própria comunicação fecha o display.',
               [('Vista 1', 'o2-1.webp', 'Frente e lateral esquerda'), ('Vista 2', 'o2-2.webp', 'Frente e lateral direita'), ('Frente', 'o2-frente.webp', 'Vista de frente'),
-               ('Costas', 'o2-1-g180.webp', 'Costas: as duas cremalheiras e o fechamento da testeira'), ('Aba', 'o2-close-aba.webp', 'Perfil de comunicação com aba contínua de 11 mm segurando o PS de 3 mm'),
+               ('Costas', 'o2-1-g180.webp', 'Costas: aberto atrás e em cima; só uma travessa em cima entre as cremalheiras'), ('Aba', 'o2-close-aba.webp', 'Perfil de comunicação com aba contínua de 11 mm segurando o PS de 3 mm'),
                ('Ganchos', 'o2-close-trav.webp', 'Ganchos duplos de 20 cm correndo na travessa, com porta-etiqueta encaixado na ponta'),
                ('Engate', 'o2-close-crem.webp', 'Travessa engatada na cremalheira pelas garras'), ('Ajustes', 'o2-demo.webp', 'Comunicação saindo, travessa mudando de altura e ganchos deslizando')],
               [('Medidas', '358 × 1.528 × 240 mm (299 com a base)'), ('Estrutura', '2 montantes + 2 cremalheiras 20 × 20 · rasgos 4 × 12 a cada 25 mm'),

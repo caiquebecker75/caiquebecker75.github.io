@@ -49,7 +49,7 @@ async function iniciar() {
   /* passos: enquadramento (alvo em m, azimute a partir da frente para a direita, elevação, distância) e movimento (u de 0 a 1) */
   const PASSOS = [
     { pose: [[0, 0.78, 0.02], 34, 9, 3.35], txt: 'Opção 2 com as mesmas medidas do display atual: 358 × 1.528 × 240 mm.', mov: () => {} },
-    { pose: [[0, 1.47, 0.06], 26, 14, 1.65], txt: 'Testeira: o PS de 3 mm corre por baixo da aba de 11 mm e sai por cima, pela fenda entre o perfil e o tampo.',
+    { pose: [[0, 1.47, 0.06], 26, 14, 1.65], txt: 'Testeira: o PS de 3 mm corre por baixo da aba de 11 mm e sai por cima. Atrás e em cima o display fica aberto.',
       mov: u => mover('ps-testeira', 0, 0.165 * u, 0) },
     { pose: [[0.18, 0.84, -0.22], 100, 10, 3.4], txt: 'Laterais: o próprio PS fecha a lateral, preso pelas abas, e sai por trás. Sem comunicação, a lateral fica vazada.',
       mov: u => { mover('ps-lat-D', 0, 0, -0.255 * u); mover('ps-lat-E', 0, 0, -0.255 * u); } },
