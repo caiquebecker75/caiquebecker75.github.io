@@ -82,9 +82,8 @@ T.append('''<section id="jornada" class="tela v2-split n" data-tema="escuro" dat
 T.append(cap('02', 'O display', 'Cada parte da peça foi desenhada com uma função de venda.', ['Impacto visual', 'Produto como protagonista', 'Comunicação dinâmica e educativa', 'Valorização dos acessórios', 'Percepção premium']))
 T.append(core('impacto', '(02) O display', 'Impacto visual', 'Impacto visual', 'Aceso, vira <span class="t-lime">ponto de atração.</span>',
     'Design contemporâneo, com formas orgânicas e iluminação em LED. O halo azul contorna a peça, as bordas do acrílico acendem e o nome nanocare brilha no centro.',
-    [('Liga e desliga', ('vid', 'liga-desliga', 'premium-frente'), 'A mesma peça apagada e acesa. A luz transforma o balcão.'),
-     ('Ligado', 'premium-frente', 'Aceso: halo azul, acrílicos com a borda iluminada e a gravação acesa.'),
-     ('Desligado', 'premium-off-frente', 'Apagado: a peça continua elegante, com a gravação fosca no acrílico.')],
+    [('De frente', 'premium-frente', 'Halo azul em todo o contorno, acrílicos com a borda iluminada e o nome nanocare aceso.'),
+     ('De lado', 'premium-3q-esq', 'A luz contorna a parede e o tampo e destaca a peça no balcão.')],
     [('Luz', 'LED azul em todo o contorno'), ('Marca', 'logo Panasonic vazado e aceso'), ('Energia', 'uma fonte de 12 V na tomada do balcão')]))
 T.append(core('protagonista', '(02) O display', 'Produto como protagonista', 'Produto como protagonista', 'O secador elevado, <span class="t-lime">no centro da cena.</span>',
     'Posicionamento elevado e centralizado. O secador fica suspenso à frente do acrílico, na altura do olhar, e as partículas saem exatamente da saída nanoe.',
