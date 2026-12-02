@@ -123,3 +123,6 @@ html,body{background:var(--ink)}
 .s-cap[data-tema=lime] .dentro:has(li:nth-child(7)){grid-template-rows:repeat(4,auto)}
 
 .s-capa .lead{max-width:480px;text-wrap:balance}
+/* fechamento com quatro contatos (Vanessa Morelli entrou em 02/12/2026) */
+.s-fim .contatos{grid-template-columns:repeat(4,1fr)}
+.s-fim .ct h3{font-size:28px}
