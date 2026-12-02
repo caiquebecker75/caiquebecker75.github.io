@@ -42,7 +42,7 @@ T.append('''<section id="capa" class="tela s-capa ativa" data-tema="foto" data-t
       <span class="eyebrow anima"><b>(Display de balcão)</b> Panasonic nanocare · EH-NA6A</span>
       <h1 class="anima d1">Tecnologia<br>em <span class="brilha">evidência</span></h1>
       <p class="lead anima d2">Uma experiência de marca que traduz a tecnologia nanocare no ponto de venda<br>Criação e produção 75 LAB</p>
-      <div class="acoes anima d3"><button class="botao cheio seta" data-ir="cap-01" data-cursor="Ir">Começar</button><button class="botao seta" data-ir="impacto" data-cursor="Ver">Ver o display aceso</button></div>
+      <div class="acoes anima d3"><button class="botao cheio seta" data-ir="desafio" data-cursor="Ir">Começar</button><button class="botao seta" data-ir="impacto" data-cursor="Ver">Ver o display aceso</button></div>
     </div>
     <span class="rot sangra anima d4">75 LAB · Panasonic · Display de balcão · Nov/26</span>
     <div class="marquee sangra"><div>%s</div></div>
@@ -83,6 +83,7 @@ T.append(cap('02', 'O display', 'Cada parte da peça foi desenhada com uma funç
 T.append(core('impacto', '(02) O display', 'Impacto visual', 'Impacto visual', 'Aceso, vira <span class="t-lime">ponto de atração.</span>',
     'Design contemporâneo, com formas orgânicas e iluminação em LED. O halo azul contorna a peça, as bordas do acrílico acendem e o nome nanocare brilha no centro.',
     [('De frente', 'premium-frente', 'Halo azul em todo o contorno, acrílicos com a borda iluminada e o nome nanocare aceso.'),
+     ('Giro de 180°', ('vid', 'giro', 'premium-3q-dir'), 'A peça vista de um lado ao outro, com o secador elevado no centro da cena.'),
      ('De lado', 'premium-3q-esq', 'A luz contorna a parede e o tampo e destaca a peça no balcão.')],
     [('Luz', 'LED azul em todo o contorno'), ('Marca', 'logo Panasonic vazado e aceso'), ('Energia', 'uma fonte de 12 V na tomada do balcão')]))
 T.append(core('protagonista', '(02) O display', 'Produto como protagonista', 'Produto como protagonista', 'O secador elevado, <span class="t-lime">no centro da cena.</span>',
@@ -104,7 +105,8 @@ T.append(core('acessorios', '(02) O display', 'Valorização dos acessórios', '
 T.append(core('premium', '(02) O display', 'Percepção premium', 'Percepção premium', 'Luz, volume e acabamento <span class="t-lime">de quem inova.</span>',
     'Azul leitoso brilhante, acrílico cristal em duas camadas e LED escondido. Iluminação, volumetria e acabamentos reforçam a inovação e a qualidade da marca.',
     [('O halo de LED', 'premium-led', 'A fita de LED fica escondida atrás da chapa clara. Só a luz aparece.'),
-     ('Acrílico aceso', 'premium-acrilico', 'A luz entra pela base das chapas e acende as bordas e a gravação.'),
+     ('Acrílico aceso', 'premium-acrilico', 'A luz entra pela base das chapas e acende as bordas e a gravação. As partículas nascem da saída nanoe do secador.'),
+     ('Os três bicos', 'premium-bicos', 'Difusor, direcionador e secagem rápida, cada um num nicho iluminado com o nome ao lado.'),
      ('Por trás', 'premium-traseira', 'Tampa de acesso, chave liga e desliga e entrada da fonte.')],
     [('Caixa', 'acrílico azul leitoso brilhante'), ('Frente', 'chapa clara, cor Bege do guia de exposição'), ('Acrílicos', 'cristal de 6 mm, em duas camadas')]))
 # ---------------------------------------------------------------- 03 · as versões
@@ -161,6 +163,7 @@ T.append(cap('05', 'Por que a 75 LAB', 'Quem somos e as provas de que a operaç�
 def inst(arq):
     s = open(os.path.join(HERE, arq), encoding='utf-8').read()
     s = s.replace('Carnaval%20Bombril%202027', 'display%20Panasonic%20nanocare').replace('Bombril · Carnaval 2027 · concorrência de trade marketing · novembro de 2026', 'Panasonic nanocare · display de balcão · novembro de 2026')
+    s = s.replace('(06) Por que a 75 LAB', '(05) Por que a 75 LAB')
     return ['<section ' + x for x in s.split('<section ')[1:]]
 T += inst('inst.html')
 ORDEM = ['capa', 'cap-01', 'desafio', 'traducao', 'jornada', 'cap-02', 'impacto', 'protagonista', 'comunicacao', 'acessorios', 'premium', 'cap-03', 'versoes', 'comparativo', 'cap-04', 'construcao', 'passos', 'fim', 'cap-05', 'proposito', 'diferencial', 'vantagens', 'numeros', 'clientes', 'cases-pdv', 'depoimento', 'contato']
@@ -190,6 +193,10 @@ def corpo(TT): return ICONES + '\n<div id="wrap"><div id="stage" class="t-foto c
 # Artifact: os depoimentos em vídeo só entram se os arquivos estiverem na pasta (a página não pode buscar vídeo de outro site)
 IA = [t for t in inst('inst_art.html') if ID(t) != 'depoimento' or TEM('75lab/video/boticario.mp4')]
 TA = [t for t in T if ID(t) in ORDEM[:ORDEM.index('cap-05') + 1]] + IA
+# versão enxuta (02/12/2026): 13 telas, sem as capas de capítulo e sem as telas que repetiam conteúdo
+ENXUTA = ['capa', 'desafio', 'impacto', 'comunicacao', 'premium', 'versoes', 'comparativo', 'construcao', 'passos', 'diferencial', 'numeros', 'clientes', 'contato']
+TA = [t for t in TA if ID(t) in ENXUTA]
+assert [ID(t) for t in TA] == ENXUTA, [ID(t) for t in TA]
 if not TEM('75lab/video/boticario.mp4'): TA = [t.replace('<li><i>07</i>Depoimentos em vídeo</li>', '') if ID(t) == 'cap-05' else t for t in TA]
 art = '<meta charset="utf-8">\n' + HEAD + '\n<style>html,body{height:100%;background:#030B22}</style>\n' + corpo(TA)
 for bad in ('Bombril', 'Carnaval'): assert bad not in art, bad
