@@ -1,518 +1,606 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>Sapólio · Gerenciamento de categoria 2027 · 75 LAB</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/sapolio.css?v=090700">
+<title>Sapólio · GC da categoria 2027 · Bombril × 75 LAB</title>
+<meta name="description" content="Gerenciamento da categoria Sapólio para 2027: ponto natural, ponta de gôndola e cross. Proposta da 75 LAB para o Grupo Bombril.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/75lab-lime.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css?v=20261209125638">
+<link rel="stylesheet" href="assets/sapolio-v3.css?v=20261209125638">
 </head>
 <body>
-<div id="wrap"><div id="stage">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pincel" viewBox="0 0 48 48"><path d="M30 6l12 12-20 20H10V26zM25 11l12 12M10 38l-4 4"/></symbol>
+  <symbol id="i-fabrica" viewBox="0 0 48 48"><path d="M6 42V20l10 6v-6l10 6v-6l10 6V8h6v34zM13 35h5M23 35h5M33 35h5"/></symbol>
+  <symbol id="i-caminhao" viewBox="0 0 48 48"><path d="M4 11h24v21H4zM28 18h9l7 8v6H28z"/><circle cx="12" cy="36" r="4"/><circle cx="36" cy="36" r="4"/></symbol>
+  <symbol id="i-rede" viewBox="0 0 48 48"><rect x="19" y="19" width="10" height="10"/><rect x="5" y="5" width="8" height="8"/><rect x="35" y="5" width="8" height="8"/><rect x="5" y="35" width="8" height="8"/><rect x="35" y="35" width="8" height="8"/><path d="M13 13l6 6M35 13l-6 6M13 35l6-6M35 35l-6-6"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 13v11l8 5"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/></symbol>
+  <symbol id="i-olho" viewBox="0 0 48 48"><path d="M4 24s7-13 20-13 20 13 20 13-7 13-20 13S4 24 4 24z"/><circle cx="24" cy="24" r="6"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 48 48"><rect x="10" y="22" width="28" height="20"/><path d="M16 22v-6a8 8 0 0 1 16 0v6M24 30v5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 48 48"><path d="M9 25l9 9 21-21"/></symbol>
+  <symbol id="i-x" viewBox="0 0 48 48"><path d="M12 12l24 24M36 12L12 36"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 64 64"><rect x="8" y="8" width="18" height="18"/><rect x="38" y="8" width="18" height="18"/><rect x="8" y="38" width="18" height="18"/><path d="M14 14h6v6h-6zM44 14h6v6h-6zM14 44h6v6h-6zM38 38h6v6h-6zM50 50h6M50 38v6M38 50h6M44 44h6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44s14-13 14-24a14 14 0 0 0-28 0c0 11 14 24 14 24z"/><circle cx="24" cy="20" r="5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 48 48"><path d="M6 15h36v25H6zM17 15l3-6h8l3 6"/><circle cx="24" cy="27" r="7"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 48 48"><path d="M6 10h36v32H6zM6 19h36M16 5v9M32 5v9M13 27h5M22 27h5M31 27h5M13 34h5M22 34h5"/></symbol>
+  <symbol id="i-grafico" viewBox="0 0 48 48"><path d="M7 7v34h35M13 33l9-10 6 6 12-14"/></symbol>
+  <symbol id="i-alvo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="2"/></symbol>
+  <symbol id="i-pessoas" viewBox="0 0 48 48"><circle cx="17" cy="16" r="6"/><circle cx="33" cy="18" r="5"/><path d="M5 40c0-8 5-13 12-13s12 5 12 13M29 28c7 0 13 4 13 12"/></symbol>
+  <symbol id="i-raio" viewBox="0 0 48 48"><path d="M27 4L10 27h12l-3 17 19-25H26z"/></symbol>
+  <symbol id="i-loja" viewBox="0 0 48 48"><path d="M6 18l4-10h28l4 10zM8 18v24h32V18M20 42V30h8v12"/></symbol>
+  <symbol id="i-caixa" viewBox="0 0 48 48"><path d="M6 14l18-8 18 8v20l-18 8-18-8zM6 14l18 8 18-8M24 22v20"/></symbol>
+  <symbol id="i-arquivo" viewBox="0 0 48 48"><path d="M11 4h18l9 9v31H11zM28 4v10h10M17 25h14M17 32h14"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 48 48"><path d="M24 6l20 36H4zM24 19v11M24 35v2"/></symbol>
+  <symbol id="i-moeda" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M29 17h-7a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8h-8M24 13v4M24 33v3"/></symbol>
+  <symbol id="i-cubo" viewBox="0 0 48 48"><path d="M24 4l18 10v20L24 44 6 34V14zM6 14l18 10 18-10M24 24v20"/></symbol>
+  <symbol id="i-sinal" viewBox="0 0 48 48"><circle cx="24" cy="30" r="3"/><path d="M16 22a11 11 0 0 1 16 0M10 16a19 19 0 0 1 28 0M24 33v10"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 48 48"><circle cx="20" cy="20" r="13"/><path d="M30 30l13 13"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 48 48"><path d="M6 6h18l18 18-18 18L6 24z"/><circle cx="15" cy="15" r="3"/></symbol>
+  <symbol id="i-pasta" viewBox="0 0 48 48"><path d="M5 10h14l4 5h20v25H5z"/></symbol>
+  <symbol id="i-versao" viewBox="0 0 48 48"><circle cx="12" cy="10" r="5"/><circle cx="12" cy="38" r="5"/><circle cx="36" cy="18" r="5"/><path d="M12 15v18M36 23c0 9-12 6-21 13"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 48 48"><path d="M10 4h28v40l-5-4-5 4-4-4-5 4-4-4-5 4zM17 16h14M17 24h14M17 32h8"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 48 48"><path d="M7 24h32M29 14l10 10-10 10"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 48 48"><path d="M6 8h36v24H20l-9 8v-8H6z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 48 48"><path d="M5 10h38v28H5zM5 10l19 16 19-16"/></symbol>
+  <symbol id="i-fone" viewBox="0 0 48 48"><path d="M10 6h8l4 10-5 4c2 5 6 9 11 11l4-5 10 4v8c0 2-2 4-4 4C20 42 6 28 6 10c0-2 2-4 4-4z"/></symbol>
+  <symbol id="i-clique" viewBox="0 0 48 48"><path d="M19 26V9a4 4 0 0 1 8 0v13l9 2c3 .7 5 3.6 4.4 6.6L39 39c-.5 3-3 5-6 5H24c-2 0-3.8-1-5-2.6L11 31c-1.4-2 0-4.8 2.4-4.8 1 0 2 .4 2.7 1.2L19 30"/><path d="M8 12l4 2M10 4l3 4M18 1v4"/></symbol>
+  <symbol id="i-funil" viewBox="0 0 48 48"><path d="M5 7h38L28 25v15l-8 4V25z"/></symbol>
+</svg>
 
-<!-- ======================================================================= 01 CAPA -->
-<section id="capa" class="tela s-capa" data-tema="noite" data-titulo="Capa" data-cap="">
-  <div class="painel-marca sangra"><img src="assets/img/logo-limpo.webp" alt="Bom Bril Sapólio"></div>
-  <img class="lab-c an" src="assets/img/75lab-branco.png" alt="75 LAB">
-  <div class="txt">
-    <span class="olho an" style="--d:1">Gerenciamento de categoria · linha Sapólio 2027</span>
-    <h1 class="an" style="--d:2">Limpeza completa pra <span class="risco">casa inteira</span>.</h1>
-    <p class="sub an" style="--d:3">Proposta de ponto natural, ponta de gôndola e cross para a linha Sapólio, organizada por missão de limpeza.</p>
-    <div class="acoes an" style="--d:4"><button class="cta" data-ir="+1">Começar →</button><button class="cta vaz" data-sumario>Sumário</button></div>
-  </div>
-  <span class="data an" style="--d:5">Bombril · dezembro de 2026</span>
-</section>
+<div id="wrap"><div id="stage" class="t-foto capa sap">
 
-<!-- ======================================================================= CAP 01 -->
-<section id="cap-01" class="tela s-cap" data-tema="noite" data-titulo="Capítulo 01 · O desafio" data-cap="(01) O desafio">
-  <span class="num sangra">01</span>
-  <span class="olho an">Capítulo 01 de 06</span>
-  <h2 class="an" style="--d:1">O desafio</h2>
-  <p class="lead an" style="--d:2">O que a Bombril pediu e onde a marca está hoje na loja.</p>
-  <ol class="an" style="--d:3"><li><i>01</i>O pedido</li><li><i>02</i>Raio-X de Sapólio</li></ol>
-  <div class="trilha sangra"><span class="on">01 O desafio</span><span>02 O racional</span><span>03 Ponto natural</span><span>04 Ponta de gôndola</span><span>05 Cross</span><span>06 Execução</span></div>
-</section>
-
-<!-- ======================================================================= O PEDIDO -->
-<section id="pedido" class="tela s-pedido" data-tema="espuma" data-titulo="O que a Bombril pediu" data-cap="(01) O desafio">
-  <span class="olho an">O pedido · reunião de 02/12/2026</span>
-  <h2 class="an" style="--d:1">Um GC que <span class="risco">orienta</span> o shopper e passa no crivo do varejista.</h2>
-  <div class="cards4">
-    <div class="card an" style="--d:2"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h32M8 24h22M8 36h28"/><circle cx="38" cy="24" r="4"/></svg></div>
-      <h3>Indicativo, como o Vanish</h3><p>Faixas que explicam e direcionam o uso de cada SKU: a função de cada cor e os atributos, como bicarbonato, não risca, dá brilho, limpa sem esforço.</p></div>
-    <div class="card alerta an" style="--d:3"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l20 36H4z"/><path d="M24 20v10M24 36v.5"/></svg></div>
-      <h3>Impacto sem excesso</h3><p>A proposta anterior chegou perto, mas o Guanabara recusou. Se aceitar de todo fornecedor,</p><q>vira um carnaval na loja.</q></div>
-    <div class="card an" style="--d:4"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="32" rx="3"/><path d="M6 19h36M6 30h36M18 8v32M30 8v32"/></svg></div>
-      <h3>A linha inteira junta</h3><p>Hoje espuma, pó e barra não ficam lado a lado. A gôndola Sapólio mostra a linha completa; a barra no churrasco vira um cross à parte.</p></div>
-    <div class="card an" style="--d:5"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M24 14v20M19 18h7a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 8h7"/></svg></div>
-      <h3>Baixo custo de verdade</h3><p>Papelaria, polionda e PS. Sem LED e sem marcenaria. Seguir o KV de Sapólio, sem o amarelo Bombril. Cotar 30 e 100 enxovais.</p></div>
-  </div>
-  <div class="citacao an" style="--d:6"><b>O que muda na nossa resposta:</b> cada distância tem uma mensagem só, e todas as peças são de papelaria, prontas para o promotor só colocar.</div>
-  <p class="fonte">Fonte: reunião de briefing com a Bombril em 02/12/2026.</p>
-</section>
-
-<!-- ======================================================================= RAIO-X -->
-<section id="raio-x" class="tela s-rx" data-tema="espuma" data-titulo="Raio-X de Sapólio" data-cap="(01) O desafio">
-  <span class="olho an">Raio-X de Sapólio</span>
-  <h2 class="an" style="--d:1">A marca inventou a categoria. Na gôndola, ela some.</h2>
-  <div class="rx">
-    <ul>
-      <li class="an" style="--d:2"><i>1</i><div><b>Pioneirismo</b><span>Sapólio abriu o caminho dos saponáceos no Brasil.</span></div></li>
-      <li class="an" style="--d:3"><i>2</i><div><b>Inventou a categoria</b><span>O nome da marca virou o nome do produto.</span></div></li>
-      <li class="an" style="--d:4"><i>3</i><div><b>Dona do negócio</b><span>Lidera a categoria com a linha mais completa: espuma, cremoso, pó e barra.</span></div></li>
-      <li class="alerta an" style="--d:5"><i>!</i><div><b>Baixa visibilidade no PDV</b><span>Espalhada pela loja, a linha não aparece como bloco e o shopper não entende qual produto resolve qual sujeira.</span></div></li>
-    </ul>
-    <div class="prateleira an" style="--d:3">
-      <button class="liga bt">Com o GC Sapólio</button>
-      <div class="prods p1"><img src="assets/img/pack-espuma.webp" style="height:200px" alt="Espuma Ativa"><img src="assets/img/pack-cremoso450.webp" style="height:206px" alt="Cremoso 450 ml"></div>
-      <div class="linha l1"></div>
-      <div class="prods p2"><img src="assets/img/pack-po.webp" style="height:186px" alt="Pó"><img src="assets/img/pack-barra.webp" style="height:150px" alt="Barra"></div>
-      <div class="linha l2"></div>
-      <div class="leg">O trabalho do GC: devolver à gôndola o tamanho que a marca já tem</div>
-    </div>
-  </div>
-  <p class="fonte">Fonte: briefing de MPDV da Bombril, Raio-X de Sapólio (pág. 42).</p>
-</section>
-
-<!-- ======================================================================= CAP 02 -->
-<section id="cap-02" class="tela s-cap" data-tema="noite" data-titulo="Capítulo 02 · O racional" data-cap="(02) O racional">
-  <span class="num sangra">02</span>
-  <span class="olho an">Capítulo 02 de 06</span>
-  <h2 class="an" style="--d:1">O racional</h2>
-  <p class="lead an" style="--d:2">Uma prateleira para cada sujeira, uma mensagem para cada distância.</p>
-  <ol class="an" style="--d:3"><li><i>01</i>Missões de limpeza</li><li><i>02</i>Leitura por distância</li><li><i>03</i>Cor que orienta</li></ol>
-  <div class="trilha sangra"><span class="feito">01 O desafio</span><span class="on">02 O racional</span><span>03 Ponto natural</span><span>04 Ponta de gôndola</span><span>05 Cross</span><span>06 Execução</span></div>
-</section>
-
-<!-- ======================================================================= MISSÕES -->
-<section id="missoes" class="tela s-mis" data-tema="espuma" data-passos="abas" data-titulo="Uma prateleira para cada sujeira" data-cap="(02) O racional">
-  <span class="olho an">Organização da gôndola · 2 módulos</span>
-  <h2 class="an" style="--d:1">Uma prateleira para cada <span class="risco">sujeira</span>.</h2>
-  <div class="mis">
-    <div class="gond an" style="--d:2">
-      <div class="tst"><img src="assets/img/logo-limpo.webp" alt="">Limpeza completa pra casa inteira!</div>
-      <div class="cols"><span>Clássico</span><span>Limão</span><span>Lavanda</span><span>Cloro · Floral</span><span>Laranja · Metais</span></div>
-      <div class="linhaG" data-marca="rapida"><span class="stp" style="background:var(--rapida)">Rápida</span><div class="bl c-cla">Espuma</div><div class="bl c-lim">Espuma</div><div class="bl c-lav">Espuma</div><div class="bl c-flo">Espuma</div><div class="bl c-met">Inox · Alum.</div><i class="rg" style="background:var(--rapida)"></i></div>
-      <div class="linhaG" data-marca="dia"><span class="stp" style="background:var(--dia)">Dia a dia</span><div class="bl c-cla">Cremoso 250</div><div class="bl c-lim">Cremoso 250</div><div class="bl c-lav">Cremoso 250</div><div class="bl c-clo">Cremoso 250</div><div class="bl c-lar">Cremoso 250</div><i class="rg" style="background:var(--dia)"></i></div>
-      <div class="linhaG" data-marca="dia"><span class="stp" style="background:var(--dia)">Dia a dia</span><div class="bl c-cla">Cremoso 450</div><div class="bl c-lim">Cremoso 450</div><div class="bl c-lav">Cremoso 450</div><div class="bl c-clo">Cremoso 450</div><div class="bl c-lar">Cremoso 450</div><i class="rg" style="background:var(--dia)"></i></div>
-      <div class="linhaG" data-marca="dia"><span class="stp" style="background:var(--dia)">Flex</span><div class="bl c-cla">Cremoso</div><div class="bl c-lim">Cremoso</div><div class="bl c-lav">Cremoso</div><div class="bl c-clo">Cremoso</div><div class="bl c-lar">Cremoso</div><i class="rg" style="background:var(--dia)"></i></div>
-      <div class="linhaG" data-marca="pesada"><span class="stp" style="background:var(--pesada)">Pesada</span><div class="bl c-cla">Pó</div><div class="bl c-lim">Pó</div><div class="bl c-lav">Pó</div><div class="bl c-clo">Pó</div><div class="bl" style="background:var(--barra)">Barra</div><i class="rg" style="background:var(--pesada)"></i></div>
-      <span class="seta-v"></span><span class="seta-h"></span>
-    </div>
-    <div class="det">
-      <div class="abas an" style="--d:3"><button data-aba="rapida" data-m="rapida">Limpeza rápida</button><button data-aba="dia" data-m="dia">Dia a dia</button><button data-aba="pesada" data-m="pesada">Limpeza pesada</button></div>
-      <div data-painel="rapida"><div class="painel"><img class="stp" src="assets/arte/stopper-rapida.webp" alt="Stopper limpeza rápida"><div>
-        <span class="olho">No alto, na altura dos olhos</span><h3 style="color:var(--rapida)">Limpeza rápida</h3>
-        <p>Espuma Ativa e os Metais (Inox e Alumínio). Sem enxágue: aplicou, passou o pano, pronto. O produto novo e de maior valor fica onde o olho bate primeiro.</p>
-        <div class="prods"><img src="assets/img/pack-espuma.webp" alt=""><img src="assets/img/pack-metais.webp" alt=""><img src="assets/img/pack-aluminio-1.webp" alt=""></div></div></div>
-        <div class="fx"><img src="assets/arte/faixa-espuma.webp" alt=""><img src="assets/arte/faixa-metais.webp" alt=""></div></div>
-      <div data-painel="dia"><div class="painel"><img class="stp" src="assets/arte/stopper-dia.webp" alt="Stopper dia a dia"><div>
-        <span class="olho">No centro, na altura da mão</span><h3 style="color:var(--dia)">Limpeza do dia a dia</h3>
-        <p>Cremoso 250 ml e 450 ml, a linha que mais vende. Não risca: desengordura e dá brilho. A terceira prateleira é flex e repete o tamanho que mais gira na loja.</p>
-        <div class="prods"><img src="assets/img/pack-cremoso.webp" alt=""></div></div></div>
-        <div class="fx"><img src="assets/arte/faixa-cremoso.webp" alt=""><img src="assets/arte/regua-texto-dia.webp" alt=""></div></div>
-      <div data-painel="pesada"><div class="painel"><img class="stp" src="assets/arte/stopper-pesada.webp" alt="Stopper limpeza pesada"><div>
-        <span class="olho">Na base</span><h3 style="color:var(--pesada)">Limpeza pesada</h3>
-        <p>Pó e Barra, de uso ocasional e embalagem baixa e pesada. Alta abrasividade para pisos, azulejos e louças; a Barra para grelhas, churrasqueiras e panelas.</p>
-        <div class="prods"><img src="assets/img/pack-po.webp" alt=""><img src="assets/img/pack-barra.webp" style="height:70%" alt=""></div></div></div>
-        <div class="fx"><img src="assets/arte/faixa-po.webp" alt=""><img src="assets/arte/faixa-barra.webp" alt=""></div></div>
-      <div class="passo2 an" style="--d:4"><span><b>1</b>Desce até a sujeira</span><span><b>2</b>Anda até a fragrância</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================================================================= LEITURA POR DISTÂNCIA -->
-<section id="distancia" class="tela s-dist" data-tema="noite" data-passos="abas" data-titulo="Uma mensagem por distância" data-cap="(02) O racional">
-  <span class="olho an">Hierarquia de comunicação</span>
-  <h2 class="an" style="--d:1">Uma mensagem por distância. <span class="t-claro">Nenhuma além disso.</span></h2>
-  <div class="dist">
-    <div class="quadro an" style="--d:2">
-      <img class="troca" data-img="5m" src="assets/render/gondola-geral.webp" alt="">
-      <img class="troca" data-img="2m" src="assets/render/zoom-stopper.webp" alt="">
-      <img class="troca" data-img="50cm" src="assets/render/zoom-faixas.webp" alt="">
-      <span class="mira"></span>
-    </div>
-    <div class="lado">
-      <div class="regua-d an" style="--d:3"><div class="tr"><b></b></div>
-        <button data-aba="5m" data-mira="28,7,42,19" style="left:15%"><i></i><span>5 m</span><small>do corredor</small></button>
-        <button data-aba="2m" data-mira="40,8,13,46" style="left:50%"><i></i><span>2 m</span><small>passando</small></button>
-        <button data-aba="50cm" data-mira="18,44,57,17" style="left:85%"><i></i><span>50 cm</span><small>na mão</small></button>
+  <section id="capa" class="tela sap s-capa" data-tema="foto" data-titulo="Capa" data-cap="">
+    <div class="foto sangra" role="img" aria-label="Linha Sapólio sobre fundo azul"></div>
+    <div class="veu sangra"></div>
+    <div class="texto">
+      <span class="eyebrow anima"><b>(GC 2027)</b> Grupo Bombril · Sapólio</span>
+      <h1 class="anima d1">Limpeza completa<span>pra casa inteira.</span></h1>
+      <p class="lead anima d2">O gerenciamento da categoria Sapólio para 2027: ponto natural, ponta de gôndola e cross, com um só enxoval de papelaria.</p>
+      <div class="acoes anima d3">
+        <button class="botao cheio seta" data-ir="cap-01" data-cursor="Ir">Começar</button>
+        <button class="botao seta" data-sumario data-cursor="Abrir">Sumário</button>
       </div>
-      <div class="msg an" style="--d:4">
-        <div data-painel="5m"><span class="chip">Nível 1 · marca e ideia</span><h3>Testeira</h3><p>Logo em aplique, a chamada "Limpeza completa pra casa inteira!" e a frase que explica a gôndola: "Uma solução pra cada tipo de sujeira". É o que se vê do fim do corredor.</p></div>
-        <div data-painel="2m"><span class="chip">Nível 2 · missão</span><h3>Stopper</h3><p>Duas ou três palavras por prateleira: limpeza rápida, do dia a dia, pesada. Quem passa entende a organização sem parar.</p></div>
-        <div data-painel="50cm"><span class="chip">Nível 3 · benefício e uso</span><h3>Faixa em L</h3><p>Com o produto na mão: o benefício em uma linha e os ícones de onde usar, os mesmos pictogramas que já estão no rótulo.</p></div>
+    </div>
+    <span class="rot sangra anima d4">75 LAB · Dezembro de 2026</span>
+    <div class="marquee sangra"><div><span>Limpeza completa pra casa inteira</span><span>Limpeza rápida</span><span>Limpeza do dia a dia</span><span>Limpeza pesada</span><span>Ponto natural</span><span>Ponta de gôndola</span><span>Cross</span><span>Limpeza completa pra casa inteira</span><span>Limpeza rápida</span><span>Limpeza do dia a dia</span><span>Limpeza pesada</span><span>Ponto natural</span><span>Ponta de gôndola</span><span>Cross</span><span>Limpeza completa pra casa inteira</span><span>Limpeza rápida</span><span>Limpeza do dia a dia</span><span>Limpeza pesada</span><span>Ponto natural</span><span>Ponta de gôndola</span><span>Cross</span></div></div>
+  </section>
+
+  <section id="cap-01" class="tela s-cap sap" data-tema="escuro" data-titulo="Capítulo 01 · O desafio" data-cap="(01) O desafio" data-capitulo="01">
+    <span class="num-cap sangra">01</span>
+    <div class="texto"><span class="eyebrow anima"><b>Capítulo 01</b> de 06</span><h2 class="anima d1">O desafio</h2><p class="lead anima d2">Criar um GC para a categoria Sapólio que organize a gôndola por missão de limpeza e eduque o shopper: ele chega, entende onde está cada produto e leva a solução certa pra cada sujeira.</p></div>
+    <ol class="dentro anima d3" data-fixo><li><i>01</i><b>Organizar</b> a gôndola em três missões: rápida, dia a dia e pesada</li><li><i>02</i><b>Educar</b> com uma mensagem por distância, do corredor até a mão</li><li><i>03</i><b>Caber</b> em qualquer loja, com o mesmo enxoval de papelaria</li></ol><div class="trilha-cap anima d4" data-atual="01"><span data-c="01">01<b>O desafio</b></span><span data-c="02">02<b>Ponto natural</b></span><span data-c="03">03<b>Ponta de gôndola</b></span><span data-c="04">04<b>Cross</b></span><span data-c="05">05<b>Execução</b></span><span data-c="06">06<b>Por que a 75 LAB</b></span></div>
+  </section>
+
+  <section id="cap-02" class="tela s-cap sap" data-tema="escuro" data-titulo="Capítulo 02 · Ponto natural" data-cap="(02) Ponto natural" data-capitulo="02">
+    <span class="num-cap sangra">02</span>
+    <div class="texto"><span class="eyebrow anima"><b>Capítulo 02</b> de 06</span><h2 class="anima d1">Ponto natural</h2><p class="lead anima d2">Dois módulos de gôndola que viram o território da marca,<br>e se ajustam a cada loja.</p></div>
+    <ol class="dentro anima d3"><li><i>01</i>O tour pela gôndola</li><li><i>02</i>Peça por peça</li><li><i>03</i>Modularidade</li></ol><div class="trilha-cap anima d4" data-atual="02"><span data-c="01">01<b>O desafio</b></span><span data-c="02">02<b>Ponto natural</b></span><span data-c="03">03<b>Ponta de gôndola</b></span><span data-c="04">04<b>Cross</b></span><span data-c="05">05<b>Execução</b></span><span data-c="06">06<b>Por que a 75 LAB</b></span></div>
+  </section>
+
+  <section id="tour-gondola" class="tela sap s-tour" data-tema="claro" data-titulo="O tour pela gôndola" data-cap="(02) Ponto natural">
+    <div class="palco-v sangra"><img class="poster" src="assets/render/gondola-geral.webp" alt=""><div class="aviso-v"><span>Vídeo indisponível</span></div></div>
+    <div class="vela-t sangra"></div><div class="vela-b sangra"></div>
+    <div class="legenda sangra"></div>
+    <div class="paradas sangra"></div>
+    <div class="dica-v sangra"><span class="chip">Enter avança</span><button class="botao mini repete" data-cursor="Repetir">Repetir modularidade</button></div>
+    <script type="application/json" class="dados-paradas">{
+"pasta": "video/",
+"loop": 6,
+"paradas": [
+{
+"rotulo": "Visão geral",
+"titulo": "A gôndola organizada por missão",
+"pontos": [
+"Um bloco único de marca no ponto natural",
+"Cada prateleira resolve um tipo de sujeira",
+"Peças leves, baratas e de montagem rápida"
+]
+},
+{
+"rotulo": "Testeira · 5 m",
+"titulo": "Do fim do corredor: a marca",
+"pontos": [
+"Nível 1 de leitura: logo em aplique, a chamada e a frase “Uma solução pra cada tipo de sujeira”",
+"Avança para o corredor e é vista de longe",
+"Centro fixo de 1 m; as abas correm por trás e expandem com os módulos"
+]
+},
+{
+"rotulo": "Stoppers · 2 m",
+"titulo": "Passando: a missão",
+"pontos": [
+"Nível 2 de leitura: duas ou três palavras por prateleira",
+"A cor diz a missão: rápida, dia a dia ou pesada",
+"Um por prateleira, dos dois lados, preso por garra sem ferramenta"
+]
+},
+{
+"rotulo": "Faixas · 50 cm",
+"titulo": "Na mão: o benefício",
+"pontos": [
+"Nível 3 de leitura: o benefício em uma linha e os ícones de onde usar",
+"Os mesmos pictogramas que já estão no rótulo",
+"A régua colorida na canaleta fecha o bloco de cor"
+]
+},
+{
+"rotulo": "Base e rodapé",
+"titulo": "O rodapé assina a marca",
+"pontos": [
+"Limpeza pesada na base, onde ficam Pó e Barra",
+"A mesma lógica de expansão da testeira"
+]
+},
+{
+"rotulo": "Adesivo de chão",
+"titulo": "O chão anuncia a categoria",
+"pontos": [
+"Marca, chamada e um produto de cada linha",
+"Para o shopper antes da gôndola"
+]
+},
+{
+"rotulo": "Conjunto",
+"titulo": "Um sistema, do chão à testeira",
+"pontos": [
+"Uma mensagem por distância, nenhuma além disso",
+"Sem wobbler, splash ou selo solto: nada do “carnaval” que o varejista recusa",
+"A seguir: como ele se ajusta a cada loja"
+]
+},
+{
+"rotulo": "Modularidade · 1 módulo",
+"titulo": "Cabe em 1 metro",
+"pontos": [
+"As abas da testeira e do rodapé recolhem por trás do centro fixo",
+"Os stoppers acompanham a lateral",
+"Adesivo de chão menor, só com a marca"
+]
+},
+{
+"rotulo": "Modularidade · 2 módulos",
+"titulo": "E volta para 2 metros",
+"pontos": [
+"As mesmas peças: as abas correm para fora",
+"Mais frentes por versão, sem espaço vazio"
+]
+},
+{
+"rotulo": "Modularidade · mix",
+"titulo": "O mix muda com o canal",
+"pontos": [
+"A limpeza rápida ganha uma segunda prateleira",
+"Stoppers, réguas e faixas trocam de cor junto",
+"Nenhuma peça nova: só a combinação muda"
+]
+},
+{
+"rotulo": "Modularidade · volta",
+"titulo": "Um sistema, vários planogramas",
+"pontos": [
+"Retrai, expande e reorganiza com as mesmas peças",
+"O botão Repetir, no canto, refaz a modularidade"
+]
+}
+]
+}</script>
+  </section>
+
+  <section id="pecas-gondola" class="tela sap s-pp n" data-tema="claro" data-titulo="Peça por peça · ponto natural" data-cap="(02) Ponto natural">
+    <div class="caixa">
+      <span class="eyebrow anima">Peça por peça · toque nos pontos ou use Enter</span>
+      <h2 class="anima d1">Sete peças, <span class="t-teal">um território.</span></h2>
+      <div class="pp-gr anima d2">
+        <div class="pp"><div class="quadro"><img src="assets/render/gondola-frontal.webp" alt="Gôndola Sapólio de frente"></div></div>
+        <div class="ficha"><div class="zoom"><img src="assets/render/zoom-testeira.webp" alt=""></div><div class="conteudo-box"></div><div class="lista"></div></div>
       </div>
-      <p class="nota an" style="--d:5">Nada de wobbler, splash de preço ou selo solto: é isso que evita o "carnaval" que o varejista recusa.</p>
     </div>
-  </div>
-</section>
+    <script type="application/json" class="dados-fichas">[{"x": 33, "y": 14, "tipo": "Testeira", "titulo": "Testeira expansiva", "texto": "Polionda dobrada em U que pendura em braços de aço encaixados na cremalheira. Centro fixo de 1 m e duas abas que correm por trás dele: fecha 1 ou 2 módulos. As quinas dobram para a frente e casam com os stoppers.", "mat": ["Polionda 4 mm", "Braço em aço pintado"], "zoom": "assets/render/zoom-testeira.webp", "zs": 1.05}, {"x": 45, "y": 12, "tipo": "Marca", "titulo": "Logo em aplique", "texto": "O único aplique do enxoval: base branca em PS com faca especial, colada no centro fixo e subindo acima do topo da testeira. Dá volume e destaca a marca de longe.", "mat": ["PS 3 mm", "Faca especial"], "zoom": "assets/render/zoom-testeira.webp", "zs": 1.8, "zx": 73, "zy": 30}, {"x": 27.6, "y": 28, "tipo": "Missão", "titulo": "Stopper de missão", "texto": "Um por prateleira, nas duas pontas do bloco, impresso frente e verso. A cor diz a missão. Preso por garra plástica no porta-etiqueta, sem ferramenta.", "mat": ["PS", "Frente e verso", "Garra em PVC cristal"], "zoom": "assets/render/zoom-stopper.webp", "zs": 1.35, "zx": 46, "zy": 30}, {"x": 31, "y": 35, "tipo": "Benefício", "titulo": "Faixa em L de 40 cm", "texto": "Peça pronta em L: a perna de 6 cm fica em cima da prateleira, sob o produto, e a aba impressa desce pela frente. Benefício em uma linha e ícones de onde usar.", "mat": ["PS", "40 cm", "Dupla-face"], "zoom": "assets/render/zoom-faixas.webp", "zs": 1.25, "zx": 45, "zy": 58}, {"x": 40, "y": 34.6, "tipo": "Bloco de cor", "titulo": "Régua na canaleta", "texto": "Tira na cor da missão encaixada no porta-etiqueta: marca a extensão de cada linha e fecha o bloco de cor da prateleira.", "mat": ["PS", "Encaixe na canaleta"], "zoom": "assets/render/zoom-faixas.webp", "zs": 2.2, "zx": 92, "zy": 43}, {"x": 50, "y": 88, "tipo": "Assinatura", "titulo": "Rodapé expansivo", "texto": "Fecha o bloco embaixo com a assinatura É mais do que bom. É da Bom Bril. Mesma lógica da testeira: centro fixo e abas que correm por trás.", "mat": ["Polionda", "Centro e 2 abas"], "zoom": "assets/render/zoom-adesivo.webp", "zs": 1.9, "zx": 50, "zy": 50}, {"x": 64, "y": 95, "tipo": "Corredor", "titulo": "Adesivo de chão", "texto": "Para o shopper antes da gôndola: marca, chamada e um produto de cada linha. Na versão de 1 módulo entra um adesivo menor, só com a marca.", "mat": ["Vinil de piso"], "zoom": "assets/render/zoom-adesivo.webp", "zs": 1.15, "zx": 50, "zy": 78}]</script>
+  </section>
 
-<!-- ======================================================================= PALETA -->
-<section id="paleta" class="tela s-pal" data-tema="espuma" data-titulo="Cor que orienta" data-cap="(02) O racional">
-  <span class="olho an">Paleta por missão</span>
-  <h2 class="an" style="--d:1">Cor que orienta, <span class="risco">não que enfeita</span>.</h2>
-  <div class="pal">
-    <div class="an" style="--d:2"><div class="vira"><div class="in"><img src="assets/arte/stopper-rapida.webp" alt=""><img src="assets/arte/stopper-rapida-verso.webp" alt=""></div><small>Toque para virar</small></div>
-      <div><h3 style="color:var(--rapida)">Limpeza rápida</h3><div class="cores"><span><i style="background:#008AC4"></i>Espuma</span><span><i style="background:#005799"></i>Metais</span></div><p>O azul de Sapólio, em dois tons: o médio para a Espuma e o escuro para Inox e Alumínio.</p></div>
-      <div class="fxs"><img src="assets/arte/faixa-espuma.webp" alt=""><img src="assets/arte/faixa-metais.webp" alt=""><img src="assets/arte/regua-texto-rapida.webp" alt=""></div></div>
-    <div class="an" style="--d:3"><div class="vira"><div class="in"><img src="assets/arte/stopper-dia.webp" alt=""><img src="assets/arte/stopper-dia-verso.webp" alt=""></div><small>Toque para virar</small></div>
-      <div><h3 style="color:var(--dia)">Dia a dia</h3><div class="cores"><span><i style="background:#E7792B"></i>Cremoso</span></div><p>Laranja quente para a linha que mais vende, nas três prateleiras centrais.</p></div>
-      <div class="fxs"><img src="assets/arte/faixa-cremoso.webp" alt=""><img src="assets/arte/regua-texto-dia.webp" alt=""></div></div>
-    <div class="an" style="--d:4"><div class="vira"><div class="in"><img src="assets/arte/stopper-pesada.webp" alt=""><img src="assets/arte/stopper-pesada-verso.webp" alt=""></div><small>Toque para virar</small></div>
-      <div><h3 style="color:var(--pesada)">Limpeza pesada</h3><div class="cores"><span><i style="background:#D8127E"></i>Pó</span><span><i style="background:#8A0450"></i>Barra</span></div><p>Pink para o Pó e vinho para a Barra: a base fecha o bloco com a cor mais forte.</p></div>
-      <div class="fxs"><img src="assets/arte/faixa-po.webp" alt=""><img src="assets/arte/faixa-barra.webp" alt=""><img src="assets/arte/regua-texto-pesada.webp" alt=""></div></div>
-  </div>
-  <div class="regra an" style="--d:5"><span class="chip">Regra</span><span>Peças institucionais sempre no <b>azul e branco de Sapólio</b>. A cor das versões fica no produto, e o amarelo Bombril fica de fora, como pedido.</span></div>
-</section>
-
-<!-- ======================================================================= CAP 03 -->
-<section id="cap-03" class="tela s-cap" data-tema="noite" data-titulo="Capítulo 03 · Ponto natural" data-cap="(03) Ponto natural">
-  <span class="num sangra">03</span>
-  <span class="olho an">Capítulo 03 de 06</span>
-  <h2 class="an" style="--d:1">Ponto natural</h2>
-  <p class="lead an" style="--d:2">Dois módulos de gôndola que viram o território da marca, e se ajustam a cada loja.</p>
-  <ol class="an" style="--d:3"><li><i>01</i>O tour</li><li><i>02</i>Peça por peça</li><li><i>03</i>As artes</li><li><i>04</i>Modularidade</li><li><i>05</i>O filme</li></ol>
-  <div class="trilha sangra"><span class="feito">01 O desafio</span><span class="feito">02 O racional</span><span class="on">03 Ponto natural</span><span>04 Ponta de gôndola</span><span>05 Cross</span><span>06 Execução</span></div>
-</section>
-
-<!-- ======================================================================= TOUR PONTO NATURAL -->
-<section id="tour-gondola" class="tela s-tour" data-tema="noite" data-titulo="O tour pela gôndola" data-cap="(03) Ponto natural">
-  <div class="palco-v sangra"><img class="poster" src="assets/render/gondola-geral.webp" alt=""><div class="aviso-v"><span>Vídeo em renderização</span></div></div>
-  <div class="legenda sangra"></div>
-  <div class="paradas sangra"></div>
-  <div class="dica-v sangra"><span class="chip">Enter avança o vídeo</span><button class="bt repete" style="color:#fff">↻ Repetir modularidade</button><button class="bt" data-ir="filme-gondola" style="color:#fff">Ver o filme completo →</button></div>
-  <script type="application/json" class="dados-paradas">{"pasta":"video/","loop":6,"paradas":[
-    {"rotulo":"Visão geral","titulo":"A gôndola Sapólio organizada por missão de limpeza","pontos":["Um bloco único de marca no ponto natural","Cada prateleira resolve um tipo de sujeira","Peças leves, de baixo custo e de montagem rápida"]},
-    {"rotulo":"Testeira","titulo":"Testeira projetada com logo em aplique","pontos":["Avança para o corredor e é vista de longe","Logo em aplique com faca especial: volume e destaque","Centro fixo de 1 m com abas que correm por trás e expandem conforme o número de módulos"]},
-    {"rotulo":"Stoppers laterais","titulo":"Stoppers que delimitam o espaço da marca","pontos":["Um por prateleira, dos dois lados, frente e verso","A cor indica a missão: rápida, dia a dia ou pesada","Presos por garra plástica na canaleta, sem ferramenta"]},
-    {"rotulo":"Faixas de prateleira","titulo":"Faixa em L que explica o produto na hora da escolha","pontos":["Benefício em uma linha e ícones de onde usar","A régua colorida na canaleta dá o bloco de cor","Peça pronta: o promotor chega e aplica"]},
-    {"rotulo":"Base e rodapé","titulo":"Rodapé que fecha o bloco com a assinatura da marca","pontos":["Limpeza pesada na base, onde ficam Pó e Barra","Rodapé com a mesma lógica de expansão da testeira"]},
-    {"rotulo":"Adesivo de chão","titulo":"Adesivo de chão que para o shopper antes da gôndola","pontos":["Marca, chamada e um produto de cada linha","Sinaliza a categoria já no corredor"]},
-    {"rotulo":"Conjunto","titulo":"Um sistema só, do chão à testeira","pontos":["Todas as peças conversam em cor, forma e mensagem","A seguir: como o sistema se adapta a cada loja"]},
-    {"rotulo":"Modularidade · 1 módulo","titulo":"O mesmo sistema cabe em 1 metro","pontos":["As abas da testeira e do rodapé recolhem por trás do centro fixo","Os stoppers acompanham a lateral","O adesivo de chão tem versão menor, só com a marca"]},
-    {"rotulo":"Modularidade · 2 módulos","titulo":"E expande de volta para 2 metros","pontos":["As mesmas peças: as abas correm para fora e fecham a largura","Mais frentes por versão, sem espaço vazio"]},
-    {"rotulo":"Modularidade · mix","titulo":"O mix muda conforme o portfólio do canal","pontos":["Aqui a limpeza rápida ganha uma segunda prateleira","Stoppers, réguas e faixas trocam de cor junto","Nenhuma peça nova: só a combinação muda"]},
-    {"rotulo":"Modularidade · base","titulo":"Um sistema, vários planogramas","pontos":["Retrai, expande e reorganiza com as mesmas peças","O botão no alto repete a modularidade"]}
-  ]}</script>
-</section>
-
-<!-- ======================================================================= PEÇA POR PEÇA (PONTO NATURAL) -->
-<section id="pecas-gondola" class="tela s-pp" data-tema="espuma" data-titulo="Peça por peça · ponto natural" data-cap="(03) Ponto natural">
-  <span class="olho an">Peça por peça · toque nos pontos ou use Enter</span>
-  <h2 class="an" style="--d:1">Sete peças, um território.</h2>
-  <div class="pp an" style="--d:2"><div class="quadro"><img src="assets/render/gondola-frontal.webp" alt="Gôndola Sapólio de frente"></div></div>
-  <div class="ficha an" style="--d:3"><div class="zoom"><img src="assets/render/zoom-testeira.webp" alt=""></div><div class="conteudo-box"></div><div class="lista"></div></div>
-  <script type="application/json" class="dados-fichas">[
-    {"x":33,"y":14,"tipo":"Testeira","titulo":"Testeira expansiva","texto":"Polionda dobrada em U que pendura em braços de aço encaixados na cremalheira. Centro fixo de 1 m e duas abas que correm por trás dele: fecha 1 ou 2 módulos. As quinas dobram para a frente e casam com os stoppers.","mat":["Polionda 4 mm","Braço em aço pintado"],"zoom":"assets/render/zoom-testeira.webp","zs":1.05},
-    {"x":45,"y":12,"tipo":"Marca","titulo":"Logo em aplique","texto":"O único aplique do enxoval: base branca em PS com faca especial, colada no centro fixo e subindo acima do topo da testeira. Dá volume e destaca a marca de longe.","mat":["PS 3 mm","Faca especial"],"zoom":"assets/render/zoom-testeira.webp","zs":1.8,"zx":73,"zy":30},
-    {"x":27.6,"y":28,"tipo":"Missão","titulo":"Stopper de missão","texto":"Um por prateleira, nas duas pontas do bloco, impresso frente e verso. A cor diz a missão. Preso por garra plástica no porta-etiqueta, sem ferramenta.","mat":["PS","Frente e verso","Garra em PVC cristal"],"zoom":"assets/render/zoom-stopper.webp","zs":1.35,"zx":46,"zy":30},
-    {"x":31,"y":35,"tipo":"Benefício","titulo":"Faixa em L de 40 cm","texto":"Peça pronta em L: a perna de 6 cm fica em cima da prateleira, sob o produto, e a aba impressa desce pela frente. Benefício em uma linha e ícones de onde usar.","mat":["PS","40 cm","Dupla-face"],"zoom":"assets/render/zoom-faixas.webp","zs":1.25,"zx":45,"zy":58},
-    {"x":40,"y":34.6,"tipo":"Bloco de cor","titulo":"Régua na canaleta","texto":"Tira na cor da missão encaixada no porta-etiqueta: marca a extensão de cada linha e fecha o bloco de cor da prateleira.","mat":["PS","Encaixe na canaleta"],"zoom":"assets/render/zoom-faixas.webp","zs":2.2,"zx":92,"zy":43},
-    {"x":50,"y":88,"tipo":"Assinatura","titulo":"Rodapé expansivo","texto":"Fecha o bloco embaixo com a assinatura É mais do que bom. É da Bom Bril. Mesma lógica da testeira: centro fixo e abas que correm por trás.","mat":["Polionda","Centro e 2 abas"],"zoom":"assets/render/zoom-adesivo.webp","zs":1.9,"zx":50,"zy":50},
-    {"x":64,"y":95,"tipo":"Corredor","titulo":"Adesivo de chão","texto":"Para o shopper antes da gôndola: marca, chamada e um produto de cada linha. Na versão de 1 módulo entra um adesivo menor, só com a marca.","mat":["Vinil de piso"],"zoom":"assets/render/zoom-adesivo.webp","zs":1.15,"zx":50,"zy":78}
-  ]</script>
-</section>
-
-<!-- ======================================================================= ARTES PLANIFICADAS -->
-<section id="artes" class="tela s-artes" data-tema="noite" data-passos="abas" data-titulo="As artes, planificadas" data-cap="(03) Ponto natural">
-  <span class="olho an">As artes, planificadas e em escala</span>
-  <div class="abas an" style="--d:1;margin-top:18px"><button data-aba="testeira">Testeira</button><button data-aba="stoppers">Stoppers</button><button data-aba="faixas">Faixas e réguas</button><button data-aba="rodape">Rodapé</button><button data-aba="adesivo">Adesivo de chão</button></div>
-  <div class="mesa an" style="--d:2">
-    <div data-painel="testeira"><div class="ar-test">
-      <div class="monta" id="monta-test"><img class="ab-e" src="assets/arte/testeira-aba-esq.webp" alt=""><img class="ce" src="assets/arte/testeira-centro.webp" alt=""><img class="ab-d" src="assets/arte/testeira-aba-dir.webp" alt=""></div>
-      <div class="ctl"><button class="cta" data-alterna="#monta-test" data-classe="aberta" data-off="Abrir para 2 módulos ⟷" data-on="Recolher para 1 módulo ⟵⟶">Abrir para 2 módulos ⟷</button>
-        <span class="cota">Centro 0,99 × 0,34 m · abas de 0,52 m que correm por trás · logo em aplique de PS</span></div>
-    </div></div>
-    <div data-painel="stoppers"><div class="ar-stp">
-      <div><div class="vira"><div class="in"><img src="assets/arte/stopper-rapida.webp" alt=""><img src="assets/arte/stopper-rapida-verso.webp" alt=""></div></div></div>
-      <div><div class="vira"><div class="in"><img src="assets/arte/stopper-dia.webp" alt=""><img src="assets/arte/stopper-dia-verso.webp" alt=""></div></div></div>
-      <div><div class="vira"><div class="in"><img src="assets/arte/stopper-pesada.webp" alt=""><img src="assets/arte/stopper-pesada-verso.webp" alt=""></div></div></div>
-      <div style="max-width:420px;align-self:center"><h3>Frente e verso</h3><p class="lead" style="font-size:18px">Toque para virar. Cada stopper mede 0,15 × 0,31 m, sai da canaleta para o corredor e é lido por quem vem dos dois lados.</p></div>
-    </div></div>
-    <div data-painel="faixas"><div class="ar-fx">
-      <div><img src="assets/arte/faixa-espuma.webp" alt=""><span class="cota">Espuma Ativa · 40 × 6,2 cm</span></div>
-      <div><img src="assets/arte/faixa-metais.webp" alt=""><span class="cota">Inox e Alumínio</span></div>
-      <div><img src="assets/arte/faixa-cremoso.webp" alt=""><span class="cota">Cremoso</span></div>
-      <div><img src="assets/arte/faixa-po.webp" alt=""><span class="cota">Pó</span></div>
-      <div><img src="assets/arte/faixa-barra.webp" alt=""><span class="cota">Barra</span></div>
-      <div class="rg"><img src="assets/arte/regua-texto-rapida.webp" alt=""><img src="assets/arte/regua-texto-dia.webp" alt=""><img src="assets/arte/regua-texto-pesada.webp" alt=""><span class="cota">Réguas da canaleta, na cor de cada missão</span></div>
-    </div></div>
-    <div data-painel="rodape"><div class="ar-rod">
-      <div class="lin"><img src="assets/arte/rodape-aba-esq.webp" alt="" style="height:86px;margin-right:-40px;opacity:.85"><img src="assets/arte/rodape-centro.webp" alt="" style="height:80px;position:relative;z-index:2"><img src="assets/arte/rodape-aba-dir.webp" alt="" style="height:86px;margin-left:-40px;opacity:.85"></div>
-      <span class="cota">Centro fixo e duas abas que correm por trás · 10 cm de altura</span>
-    </div></div>
-    <div data-painel="adesivo"><div class="ar-ad">
-      <img src="assets/arte/adesivo-chao.webp" alt="">
-      <span class="cota">2 módulos · 1,98 × 0,60 m · vinil de piso</span>
-      <img src="assets/arte/adesivo-chao-1m.webp" alt="" style="width:420px">
-      <span class="cota">1 módulo · só com a marca</span>
-    </div></div>
-  </div>
-</section>
-
-<!-- ======================================================================= MODULARIDADE -->
-<section id="modular" class="tela s-mod" data-tema="noite" data-passos="abas" data-titulo="Modularidade do ponto natural" data-cap="(03) Ponto natural">
-  <span class="olho an">Modularidade</span>
-  <h2 class="an" style="--d:1">Um enxoval, <span class="t-claro">vários tamanhos de loja.</span></h2>
-  <div class="mod">
-    <div class="quadro an" style="--d:2">
-      <img class="troca" data-img="2m" src="assets/render/gondola-frontal.webp" alt="">
-      <img class="troca" data-img="1m" src="assets/render/gondola-frontal-1m.webp" alt="">
-      <img class="troca" data-img="mix" src="assets/render/gondola-frontal-mix.webp" alt="">
-      <div class="anim" data-videos="video/07.mp4,video/08.mp4,video/09.mp4,video/10.mp4" data-botao="#bt-mod"></div>
-    </div>
-    <div class="lado">
-      <div class="abas an" style="--d:3"><button data-aba="2m">2 módulos</button><button data-aba="1m">1 módulo</button><button data-aba="mix">Mix do canal</button></div>
-      <div class="an" style="--d:4">
-        <div data-painel="2m"><h3>2 módulos · 2 m</h3><p>O bloco completo: testeira com as abas abertas, 5 prateleiras, rodapé e adesivo de chão.</p><ul><li>Cinco colunas de 40 cm, uma por versão</li><li>Sem espaço vazio entre os produtos</li></ul></div>
-        <div data-painel="1m"><h3>1 módulo · 1 m</h3><p>As abas da testeira e do rodapé recolhem por trás do centro fixo. Os stoppers acompanham a lateral.</p><ul><li>Menos frentes por versão, as mesmas missões</li><li>Adesivo de chão menor, só com a marca</li></ul></div>
-        <div data-painel="mix"><h3>Mix do canal</h3><p>Onde a limpeza rápida gira mais, ela ganha uma segunda prateleira. Stoppers, réguas e faixas trocam junto.</p><ul><li>Duas de rápida, duas de dia a dia, uma de pesada</li><li>Nenhuma peça nova: só a combinação muda</li></ul></div>
+  <section id="modular" class="tela sap s-mod n" data-tema="escuro" data-passos="abas" data-titulo="Modularidade do ponto natural" data-cap="(02) Ponto natural">
+    <div class="caixa">
+      <span class="eyebrow anima">Modularidade</span>
+      <h2 class="anima d1">Um enxoval, <span class="t-lime">vários tamanhos de loja.</span></h2>
+      <div class="mod anima d2">
+        <div class="quadro">
+          <img class="troca" data-img="2m" src="assets/render/gondola-frontal.webp" alt="">
+          <img class="troca" data-img="1m" src="assets/render/gondola-frontal-1m.webp" alt="">
+          <img class="troca" data-img="mix" src="assets/render/gondola-frontal-mix.webp" alt="">
+          <div class="anim" data-videos="video/07.mp4,video/08.mp4,video/09.mp4,video/10.mp4" data-botao="#bt-mod"></div>
+        </div>
+        <div class="lado">
+          <div class="abas"><button data-aba="2m">2 módulos</button><button data-aba="1m">1 módulo</button><button data-aba="mix">Mix do canal</button></div>
+          <div>
+            <div data-painel="2m"><h3>2 módulos · 2 m</h3><p>O bloco completo: testeira com as abas abertas, 5 prateleiras, rodapé e adesivo de chão.</p><ul><li>Cinco colunas de 40 cm, uma por versão</li><li>Sem espaço vazio entre os produtos</li></ul></div>
+            <div data-painel="1m"><h3>1 módulo · 1 m</h3><p>As abas da testeira e do rodapé recolhem por trás do centro fixo. Os stoppers acompanham a lateral.</p><ul><li>Menos frentes por versão, as mesmas missões</li><li>Adesivo de chão menor, só com a marca</li></ul></div>
+            <div data-painel="mix"><h3>Mix do canal</h3><p>Onde a limpeza rápida gira mais, ela ganha uma segunda prateleira. Stoppers, réguas e faixas trocam junto.</p><ul><li>Duas de rápida, duas de dia a dia, uma de pesada</li><li>Nenhuma peça nova: só a combinação muda</li></ul></div>
+          </div>
+          <button class="botao cheio" id="bt-mod" style="align-self:flex-start" data-cursor="Ver">▶ Ver em movimento</button>
+        </div>
       </div>
-      <button class="cta an" id="bt-mod" style="--d:5;align-self:flex-start">▶ Ver em movimento</button>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ======================================================================= O FILME DO PONTO NATURAL -->
-<section id="filme-gondola" class="tela s-filme" data-tema="noite" data-titulo="O filme do ponto natural" data-cap="(03) Ponto natural">
-  <div class="palco-f sangra"><video muted playsinline preload="metadata" data-src="video/Sapolio-ponto-natural-animacao-completa.mp4"></video><img class="poster" src="assets/render/gondola-geral.webp" alt=""><div class="aviso-v"><span>Vídeo em renderização</span></div></div>
-  <div class="titulo-f sangra"><span class="olho">O filme completo</span><h2>O filme do ponto natural</h2></div>
-  <span class="play-f sangra"></span>
-  <span class="dica-f sangra">Clique ou espaço: play e pausa</span><span class="tempo-f sangra">00:00 / 00:00</span>
-  <div class="barra-f sangra"><b></b></div>
-</section>
+  <section id="cap-03" class="tela s-cap sap" data-tema="escuro" data-titulo="Capítulo 03 · Ponta de gôndola" data-cap="(03) Ponta de gôndola" data-capitulo="03">
+    <span class="num-cap sangra">03</span>
+    <div class="texto"><span class="eyebrow anima"><b>Capítulo 03</b> de 06</span><h2 class="anima d1">Ponta de gôndola</h2><p class="lead anima d2">A mesma lógica do ponto natural vestindo a ponta:<br>centro fixo na testeira e na base, partes que expandem dos dois lados.</p></div>
+    <ol class="dentro anima d3"><li><i>01</i>O tour pela ponta</li><li><i>02</i>Peça por peça</li><li><i>03</i>Pontas maiores e menores</li></ol><div class="trilha-cap anima d4" data-atual="03"><span data-c="01">01<b>O desafio</b></span><span data-c="02">02<b>Ponto natural</b></span><span data-c="03">03<b>Ponta de gôndola</b></span><span data-c="04">04<b>Cross</b></span><span data-c="05">05<b>Execução</b></span><span data-c="06">06<b>Por que a 75 LAB</b></span></div>
+  </section>
 
-<!-- ======================================================================= CAP 04 -->
-<section id="cap-04" class="tela s-cap" data-tema="noite" data-titulo="Capítulo 04 · Ponta de gôndola" data-cap="(04) Ponta de gôndola">
-  <span class="num sangra">04</span>
-  <span class="olho an">Capítulo 04 de 06</span>
-  <h2 class="an" style="--d:1">Ponta de gôndola</h2>
-  <p class="lead an" style="--d:2">A mesma lógica do ponto natural vestindo a ponta: centro fixo na testeira e na base, partes que expandem dos dois lados.</p>
-  <ol class="an" style="--d:3"><li><i>01</i>O tour</li><li><i>02</i>Peça por peça</li><li><i>03</i>Pontas maiores e menores</li><li><i>04</i>O filme</li></ol>
-  <div class="trilha sangra"><span class="feito">01 O desafio</span><span class="feito">02 O racional</span><span class="feito">03 Ponto natural</span><span class="on">04 Ponta de gôndola</span><span>05 Cross</span><span>06 Execução</span></div>
-</section>
+  <section id="tour-ponta" class="tela sap s-tour" data-tema="claro" data-titulo="O tour pela ponta" data-cap="(03) Ponta de gôndola">
+    <div class="palco-v sangra"><img class="poster" src="assets/render/ponta-geral.webp" alt=""><div class="aviso-v"><span>Vídeo indisponível</span></div></div>
+    <div class="vela-t sangra"></div><div class="vela-b sangra"></div>
+    <div class="legenda sangra"></div>
+    <div class="paradas sangra"></div>
+    <div class="dica-v sangra"><span class="chip">Enter avança</span><button class="botao mini repete" data-cursor="Repetir">Repetir ajuste</button></div>
+    <script type="application/json" class="dados-paradas">{
+"pasta": "video_ponta/",
+"loop": 6,
+"paradas": [
+{
+"rotulo": "Visão geral",
+"titulo": "A ponta com a lógica do ponto natural",
+"pontos": [
+"As missões de limpeza saem do corredor e ocupam a ponta",
+"Testeira, stoppers, faixas e rodapé são as mesmas peças",
+"Duas laterais vestem a gôndola da loja"
+]
+},
+{
+"rotulo": "Testeira · 5 m",
+"titulo": "Testeira com centro fixo",
+"pontos": [
+"Logo em aplique e a chamada, para quem vem de longe",
+"Na ponta ela não projeta: as pontas dobram para trás",
+"A dobra arredondada fecha a quina e pega o brilho da luz"
+]
+},
+{
+"rotulo": "Lateral",
+"titulo": "Lateral telescópica",
+"pontos": [
+"Painel com logo em aplique, chamada e a linha completa",
+"A capa de cima acompanha a testeira; a de baixo corre por trás do painel",
+"Quem vem pelo corredor transversal já lê a marca"
+]
+},
+{
+"rotulo": "Prateleiras · 2 m e 50 cm",
+"titulo": "Missões de cima para baixo",
+"pontos": [
+"Stoppers só do lado esquerdo: rápida, dia a dia e pesada",
+"Faixa em L e régua colorida explicam cada linha"
+]
+},
+{
+"rotulo": "Base e rodapé",
+"titulo": "Pesada na base, marca no rodapé",
+"pontos": [
+"Pó e Barra onde o shopper procura o produto mais pesado",
+"A base também tem centro fixo e partes que dobram"
+]
+},
+{
+"rotulo": "Adesivo de chão",
+"titulo": "Meia-lua no corredor",
+"pontos": [
+"Marca e chamada viradas para quem chega",
+"Acompanha a circulação em volta da ponta"
+]
+},
+{
+"rotulo": "Conjunto",
+"titulo": "Uma ponta inteira de papelaria",
+"pontos": [
+"Polionda, PS e vinil: leve, barata e de montagem rápida",
+"A seguir: como ela se ajusta a cada loja"
+]
+},
+{
+"rotulo": "Ajuste · largura",
+"titulo": "De 1,20 m para 1 m",
+"pontos": [
+"As partes que dobram recolhem por trás do centro",
+"O planograma reorganiza as frentes, sem espaço vazio"
+]
+},
+{
+"rotulo": "Ajuste · altura",
+"titulo": "Gôndola mais baixa",
+"pontos": [
+"As capas da lateral correm por trás do painel, sem cortar a arte",
+"Uma prateleira de dia a dia sai e as missões continuam completas"
+]
+},
+{
+"rotulo": "Ajuste · volta",
+"titulo": "Um enxoval para todas as pontas",
+"pontos": [
+"Retrai e expande na largura e na altura com as mesmas peças",
+"O botão Repetir, no canto, refaz o ajuste"
+]
+}
+]
+}</script>
+  </section>
 
-<!-- ======================================================================= TOUR PONTA -->
-<section id="tour-ponta" class="tela s-tour" data-tema="noite" data-titulo="O tour pela ponta" data-cap="(04) Ponta de gôndola">
-  <div class="palco-v sangra"><img class="poster" src="assets/render/ponta-geral.webp" alt=""><div class="aviso-v"><span>Vídeo em renderização</span></div></div>
-  <div class="legenda sangra"></div>
-  <div class="paradas sangra"></div>
-  <div class="dica-v sangra"><span class="chip">Enter avança o vídeo</span><button class="bt repete" style="color:#fff">↻ Repetir ajuste</button><button class="bt" data-ir="filme-ponta" style="color:#fff">Ver o filme completo →</button></div>
-  <script type="application/json" class="dados-paradas">{"pasta":"video_ponta/","loop":6,"paradas":[
-    {"rotulo":"Visão geral","titulo":"A ponta de gôndola Sapólio, com a mesma lógica do ponto natural","pontos":["O sistema de missões de limpeza sai do corredor e ocupa a ponta","Testeira, stoppers, faixas e rodapé são as mesmas peças","A ponta ganha duas laterais que vestem a gôndola da loja"]},
-    {"rotulo":"Testeira","titulo":"Testeira com centro fixo e logo em aplique","pontos":["Na ponta ela não projeta para a frente: as pontas dobram para trás","A dobra arredondada fecha a quina e pega o brilho da luz","As partes que dobram correm por trás do centro e acompanham a largura"]},
-    {"rotulo":"Lateral","titulo":"Lateral telescópica que veste qualquer altura de gôndola","pontos":["Painel principal com logo em aplique, chamada e a linha completa","A capa de cima acompanha a testeira; a de baixo corre por trás do painel","Quem vem pelo corredor transversal já lê a marca"]},
-    {"rotulo":"Prateleiras","titulo":"Missões de limpeza lidas de cima para baixo","pontos":["Stoppers só do lado esquerdo marcam rápida, dia a dia e pesada","Faixa em L e régua colorida explicam cada linha"]},
-    {"rotulo":"Base e rodapé","titulo":"Limpeza pesada na base, com o rodapé assinando a marca","pontos":["Pó e Barra onde o shopper procura o produto mais pesado","A base também tem centro fixo e partes que dobram para a lateral"]},
-    {"rotulo":"Adesivo de chão","titulo":"Adesivo em meia-lua que anuncia a ponta no corredor","pontos":["Marca e chamada viradas para quem chega","Formato que acompanha a circulação em volta da ponta"]},
-    {"rotulo":"Conjunto","titulo":"Uma ponta inteira com peças de papelaria","pontos":["Polionda, PS e vinil: leve, barato e de montagem rápida","A seguir: como ela se ajusta a cada loja"]},
-    {"rotulo":"Ajuste · largura","titulo":"De 1,20 m para 1 m: as partes recolhem por trás do centro","pontos":["O centro da testeira e o painel da lateral são os mesmos","O planograma reorganiza as frentes, sem espaço vazio"]},
-    {"rotulo":"Ajuste · altura","titulo":"Gôndola mais baixa: as capas da lateral correm por trás do painel","pontos":["A lateral encolhe sem cortar nem refazer a arte","Uma prateleira de dia a dia sai e as missões continuam completas"]},
-    {"rotulo":"Ajuste · volta","titulo":"Um só enxoval para pontas maiores e menores","pontos":["Retrai e expande na largura e na altura com as mesmas peças","O botão no alto repete o ajuste"]}
-  ]}</script>
-</section>
-
-<!-- ======================================================================= PEÇA POR PEÇA (PONTA) -->
-<section id="pecas-ponta" class="tela s-pp" data-tema="noite" data-titulo="Peça por peça · ponta" data-cap="(04) Ponta de gôndola">
-  <span class="olho an">Peça por peça · toque nos pontos ou use Enter</span>
-  <h2 class="an" style="--d:1">A ponta, de cima a baixo.</h2>
-  <div class="pp an" style="--d:2"><div class="quadro"><img src="assets/render/ponta-geral.webp" alt="Ponta de gôndola Sapólio"></div></div>
-  <div class="ficha an" style="--d:3"><div class="zoom"><img src="assets/render/ponta-testeira.webp" alt=""></div><div class="conteudo-box"></div><div class="lista"></div></div>
-  <script type="application/json" class="dados-fichas">[
-    {"x":44,"y":19,"tipo":"Testeira","titulo":"Centro fixo com logo em aplique","texto":"A mesma testeira do ponto natural, com o logo em aplique de PS no centro fixo. Na ponta ela não projeta para a frente: vira para trás e fecha a lateral.","mat":["Polionda 4 mm","Aplique em PS"],"zoom":"assets/render/ponta-testeira.webp","zs":1.05},
-    {"x":55.5,"y":15.5,"tipo":"Acabamento","titulo":"Dobra arredondada para trás","texto":"A quina é uma dobra arredondada da própria polionda: fecha a testeira na lateral sem emenda e pega a luz da loja. A parte que dobra corre por trás do centro e acompanha a largura da ponta.","mat":["Polionda vincada","Raio de 12 mm"],"zoom":"assets/render/ponta-testeira.webp","zs":2,"zx":62,"zy":28},
-    {"x":59,"y":40,"tipo":"Lateral","titulo":"Painel principal da lateral","texto":"Logo em aplique, a chamada e a linha completa para quem chega pelo corredor transversal. É a parte fixa da lateral.","mat":["Polionda","Aplique em PS"],"zoom":"assets/render/ponta-lateral.webp","zs":2.3,"zx":68,"zy":42},
-    {"x":58.5,"y":80,"tipo":"Telescópio","titulo":"Capas que correm por trás","texto":"A capa de cima sobe e desce com a testeira; a capa de baixo fica no chão e corre por trás do painel. A mesma lateral veste gôndola alta ou baixa, sem cortar arte.","mat":["Polionda","Encaixe telescópico"],"zoom":"assets/render/ponta-geral.webp","zs":2.4,"zx":58,"zy":76},
-    {"x":36.6,"y":33,"tipo":"Missão","titulo":"Stoppers só do lado esquerdo","texto":"Na ponta os stoppers de missão ficam de um lado só. Do outro, a lateral já fecha o bloco e a leitura fica limpa.","mat":["PS frente e verso","Garra plástica"],"zoom":"assets/render/ponta-esquerda.webp","zs":1.6,"zx":45,"zy":48},
-    {"x":47,"y":37,"tipo":"Benefício","titulo":"As mesmas faixas e réguas","texto":"Faixas em L e réguas do ponto natural, sem peça nova para produzir. A ponta só soma as laterais e o adesivo.","mat":["PS","40 cm"],"zoom":"assets/render/ponta-geral.webp","zs":2.6,"zx":46,"zy":36},
-    {"x":42,"y":87,"tipo":"Corredor","titulo":"Adesivo em meia-lua","texto":"Acompanha a circulação em volta da ponta, com a marca e a chamada viradas para quem chega.","mat":["Vinil de piso"],"zoom":"assets/render/ponta-geral.webp","zs":2.2,"zx":45,"zy":88}
-  ]</script>
-</section>
-
-<!-- ======================================================================= PONTA: TAMANHOS -->
-<section id="ponta-tamanhos" class="tela s-mod" data-tema="espuma" data-passos="abas" data-titulo="Pontas maiores e menores" data-cap="(04) Ponta de gôndola">
-  <span class="olho an">Um enxoval para pontas diferentes</span>
-  <h2 class="an" style="--d:1">Cresce e encolhe <span class="risco">com a ponta</span>.</h2>
-  <div class="mod">
-    <div class="quadro an" style="--d:2">
-      <img class="troca" data-img="g" src="assets/render/ponta-geral.webp" alt="">
-      <img class="troca" data-img="b" src="assets/render/ponta-baixa.webp" alt="">
-      <img class="troca" data-img="e" src="assets/render/ponta-esquerda.webp" alt="">
-      <div class="anim" data-videos="video_ponta/07.mp4,video_ponta/08.mp4,video_ponta/09.mp4" data-botao="#bt-ponta"></div>
-    </div>
-    <div class="lado">
-      <div class="abas an" style="--d:3"><button data-aba="g">1,20 m</button><button data-aba="b">1 m e mais baixa</button><button data-aba="e">Outro lado</button></div>
-      <div class="an" style="--d:4">
-        <div data-painel="g"><h3>Ponta de 1,20 m · 5 prateleiras</h3><p>A versão completa, com as partes da testeira e da base abertas e as duas laterais inteiras.</p></div>
-        <div data-painel="b"><h3>Ponta de 1 m · 4 prateleiras</h3><p>Na largura, as partes que dobram recolhem por trás do centro. Na altura, as capas da lateral correm por trás do painel. Uma prateleira de dia a dia sai e as missões continuam completas.</p></div>
-        <div data-painel="e"><h3>Pelo outro corredor</h3><p>A lateral esquerda repete a marca e a chamada. Os stoppers de missão ficam deste lado.</p></div>
+  <section id="pecas-ponta" class="tela sap s-pp n" data-tema="claro" data-titulo="Peça por peça · ponta" data-cap="(03) Ponta de gôndola">
+    <div class="caixa">
+      <span class="eyebrow anima">Peça por peça · toque nos pontos ou use Enter</span>
+      <h2 class="anima d1">A ponta, <span class="t-teal">de cima a baixo.</span></h2>
+      <div class="pp-gr anima d2">
+        <div class="pp"><div class="quadro"><img src="assets/render/ponta-geral.webp" alt="Ponta de gôndola Sapólio"></div></div>
+        <div class="ficha"><div class="zoom"><img src="assets/render/ponta-testeira.webp" alt=""></div><div class="conteudo-box"></div><div class="lista"></div></div>
       </div>
-      <button class="cta an" id="bt-ponta" style="--d:5;align-self:flex-start">▶ Ver em movimento</button>
     </div>
-  </div>
-</section>
+    <script type="application/json" class="dados-fichas">[{"x": 44, "y": 19, "tipo": "Testeira", "titulo": "Centro fixo com logo em aplique", "texto": "A mesma testeira do ponto natural, com o logo em aplique de PS no centro fixo. Na ponta ela não projeta para a frente: vira para trás e fecha a lateral.", "mat": ["Polionda 4 mm", "Aplique em PS"], "zoom": "assets/render/ponta-testeira.webp", "zs": 1.05}, {"x": 55.5, "y": 15.5, "tipo": "Acabamento", "titulo": "Dobra arredondada para trás", "texto": "A quina é uma dobra arredondada da própria polionda: fecha a testeira na lateral sem emenda e pega a luz da loja. A parte que dobra corre por trás do centro e acompanha a largura da ponta.", "mat": ["Polionda vincada", "Raio de 12 mm"], "zoom": "assets/render/ponta-testeira.webp", "zs": 2, "zx": 62, "zy": 28}, {"x": 59, "y": 40, "tipo": "Lateral", "titulo": "Painel principal da lateral", "texto": "Logo em aplique, a chamada e a linha completa para quem chega pelo corredor transversal. É a parte fixa da lateral.", "mat": ["Polionda", "Aplique em PS"], "zoom": "assets/render/ponta-lateral.webp", "zs": 2.3, "zx": 68, "zy": 42}, {"x": 58.5, "y": 80, "tipo": "Telescópio", "titulo": "Capas que correm por trás", "texto": "A capa de cima sobe e desce com a testeira; a capa de baixo fica no chão e corre por trás do painel. A mesma lateral veste gôndola alta ou baixa, sem cortar arte.", "mat": ["Polionda", "Encaixe telescópico"], "zoom": "assets/render/ponta-geral.webp", "zs": 2.4, "zx": 58, "zy": 76}, {"x": 36.6, "y": 33, "tipo": "Missão", "titulo": "Stoppers só do lado esquerdo", "texto": "Na ponta os stoppers de missão ficam de um lado só. Do outro, a lateral já fecha o bloco e a leitura fica limpa.", "mat": ["PS frente e verso", "Garra plástica"], "zoom": "assets/render/ponta-esquerda.webp", "zs": 1.6, "zx": 45, "zy": 48}, {"x": 47, "y": 37, "tipo": "Benefício", "titulo": "As mesmas faixas e réguas", "texto": "Faixas em L e réguas do ponto natural, sem peça nova para produzir. A ponta só soma as laterais e o adesivo.", "mat": ["PS", "40 cm"], "zoom": "assets/render/ponta-geral.webp", "zs": 2.6, "zx": 46, "zy": 36}, {"x": 42, "y": 87, "tipo": "Corredor", "titulo": "Adesivo em meia-lua", "texto": "Acompanha a circulação em volta da ponta, com a marca e a chamada viradas para quem chega.", "mat": ["Vinil de piso"], "zoom": "assets/render/ponta-geral.webp", "zs": 2.2, "zx": 45, "zy": 88}]</script>
+  </section>
 
-<!-- ======================================================================= O FILME DA PONTA -->
-<section id="filme-ponta" class="tela s-filme" data-tema="noite" data-titulo="O filme da ponta" data-cap="(04) Ponta de gôndola">
-  <div class="palco-f sangra"><video muted playsinline preload="metadata" data-src="video_ponta/Sapolio-ponta-animacao-completa.mp4"></video><img class="poster" src="assets/render/ponta-geral.webp" alt=""><div class="aviso-v"><span>Vídeo em renderização</span></div></div>
-  <div class="titulo-f sangra"><span class="olho">O filme completo</span><h2>O filme da ponta</h2></div>
-  <span class="play-f sangra"></span>
-  <span class="dica-f sangra">Clique ou espaço: play e pausa</span><span class="tempo-f sangra">00:00 / 00:00</span>
-  <div class="barra-f sangra"><b></b></div>
-</section>
-
-<!-- ======================================================================= CAP 05 · CROSS (RESERVA) -->
-<section id="cap-05" class="tela s-cap" data-tema="noite" data-titulo="Capítulo 05 · Cross" data-cap="(05) Cross">
-  <span class="num sangra">05</span>
-  <span class="olho an">Capítulo 05 de 06</span>
-  <h2 class="an" style="--d:1">Cross</h2>
-  <p class="lead an" style="--d:2">A Barra Sapólio onde ela também é comprada: no corredor do churrasco.</p>
-  <ol class="an" style="--d:3"><li><i>01</i>A peça de cross</li></ol>
-  <div class="trilha sangra"><span class="feito">01 O desafio</span><span class="feito">02 O racional</span><span class="feito">03 Ponto natural</span><span class="feito">04 Ponta de gôndola</span><span class="on">05 Cross</span><span>06 Execução</span></div>
-</section>
-
-<!-- RESERVA DO CROSS: quando o 3D chegar, gere assets/render/cross.webp e troque o miolo de .reserva por
-     <img src="assets/render/cross.webp" alt="Cross Sapólio">, adicionando a classe "preenchida" em .reserva. Ajuste título e textos. -->
-<section id="cross" class="tela s-cross" data-tema="espuma" data-titulo="Cross · Barra no churrasco" data-cap="(05) Cross">
-  <span class="olho an">Cross · Barra Sapólio</span>
-  <h2 class="an" style="--d:1;max-width:620px">Onde tem churrasco, tem grelha para limpar.</h2>
-  <p class="lead an" style="--d:2;max-width:560px;margin-top:20px">A Barra tem ponto natural perto do cremoso, mas também é comprada no corredor do churrasco. O cross leva a Barra até lá, com a mesma linguagem da gôndola.</p>
-  <div class="an" style="--d:3;display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;max-width:560px"><span class="chip">Clip strip ou display de chão pequeno</span><span class="chip">Papelaria e PS</span><span class="chip">Limpeza pesada · vinho</span></div>
-  <div class="reserva an" style="--d:2"><img class="pk" src="assets/img/pack-barra.webp" alt="Barra Sapólio"><span>3D em desenvolvimento · entra nesta tela</span></div>
-</section>
-
-<!-- ======================================================================= CAP 06 -->
-<section id="cap-06" class="tela s-cap" data-tema="noite" data-titulo="Capítulo 06 · Execução" data-cap="(06) Execução">
-  <span class="num sangra">06</span>
-  <span class="olho an">Capítulo 06 de 06</span>
-  <h2 class="an" style="--d:1">Execução</h2>
-  <p class="lead an" style="--d:2">Do que o enxoval é feito e os próximos passos até a loja.</p>
-  <ol class="an" style="--d:3"><li><i>01</i>O enxoval</li><li><i>02</i>Próximos passos</li><li><i>03</i>Por que a 75 LAB</li></ol>
-  <div class="trilha sangra"><span class="feito">01 O desafio</span><span class="feito">02 O racional</span><span class="feito">03 Ponto natural</span><span class="feito">04 Ponta de gôndola</span><span class="feito">05 Cross</span><span class="on">06 Execução</span></div>
-</section>
-
-<!-- ======================================================================= ENXOVAL -->
-<section id="enxoval" class="tela s-enx" data-tema="espuma" data-titulo="O enxoval" data-cap="(06) Execução">
-  <span class="olho an">O enxoval</span>
-  <h2 class="an" style="--d:1">Tudo papelaria. <span class="risco">O promotor só coloca.</span></h2>
-  <div class="enx">
-    <table class="tab">
-      <tr><th>Peça</th><th>Material</th><th>Como entra na loja</th><th>Onde</th></tr>
-      <tr style="--d:1"><td>Testeira expansiva</td><td>Polionda 4 mm impressa, dobrada em U</td><td>Pendura nos braços; as abas correm por trás do centro</td><td><span class="ond"><i>Natural</i><i>Ponta</i></span></td></tr>
-      <tr style="--d:2"><td>Logo em aplique</td><td>PS 3 mm com faca especial</td><td>Vem colado no centro fixo</td><td><span class="ond"><i>Natural</i><i>Ponta</i></span></td></tr>
-      <tr style="--d:3"><td>Braço da testeira</td><td>Chapa de aço pintada, a única peça de metal</td><td>Encaixa na cremalheira da gôndola</td><td><span class="ond"><i>Natural</i><i>Ponta</i></span></td></tr>
-      <tr style="--d:4"><td>Stoppers de missão</td><td>PS impresso frente e verso</td><td>Garra plástica no porta-etiqueta, sem ferramenta</td><td><span class="ond"><i>Natural</i><i>Ponta</i></span></td></tr>
-      <tr style="--d:5"><td>Faixas em L e réguas</td><td>PS impresso</td><td>Perna sob o produto com dupla-face; régua na canaleta</td><td><span class="ond"><i>Natural</i><i>Ponta</i></span></td></tr>
-      <tr style="--d:6"><td>Rodapé expansivo</td><td>Polionda impressa</td><td>Centro fixo e abas que correm por trás</td><td><span class="ond"><i>Natural</i><i>Ponta</i></span></td></tr>
-      <tr style="--d:7"><td>Laterais telescópicas</td><td>Polionda impressa, com aplique de PS</td><td>Painel fixo e capas que correm por trás</td><td><span class="ond"><i>Ponta</i></span></td></tr>
-      <tr style="--d:8"><td>Adesivo de chão</td><td>Vinil de piso</td><td>Aplicado na frente da gôndola ou em volta da ponta</td><td><span class="ond"><i>Natural</i><i>Ponta</i></span></td></tr>
-    </table>
-    <div class="cota-box an" style="--d:4">
-      <span class="olho" style="color:#fff">Cotação pedida</span>
-      <div class="n"><span data-conta="30">30</span><small>e</small> <span data-conta="100">100</span><small>enxovais</small></div>
-      <hr>
-      <div class="n"><span data-conta="60">60</span><small>dias</small></div>
-      <p>As quantidades de cada peça e o custo por enxoval saem do executivo, depois da aprovação dos 3D.</p>
+  <section id="ponta-tamanhos" class="tela sap s-mod n" data-tema="escuro" data-passos="abas" data-titulo="Pontas maiores e menores" data-cap="(03) Ponta de gôndola">
+    <div class="caixa">
+      <span class="eyebrow anima">Um enxoval para pontas diferentes</span>
+      <h2 class="anima d1">Cresce e encolhe <span class="t-lime">com a ponta.</span></h2>
+      <div class="mod anima d2">
+        <div class="quadro">
+          <img class="troca" data-img="g" src="assets/render/ponta-geral.webp" alt="">
+          <img class="troca" data-img="b" src="assets/render/ponta-baixa.webp" alt="">
+          <img class="troca" data-img="e" src="assets/render/ponta-esquerda.webp" alt="">
+          <div class="anim" data-videos="video_ponta/07.mp4,video_ponta/08.mp4,video_ponta/09.mp4" data-botao="#bt-ponta"></div>
+        </div>
+        <div class="lado">
+          <div class="abas"><button data-aba="g">1,20 m</button><button data-aba="b">1 m e mais baixa</button><button data-aba="e">Outro lado</button></div>
+          <div>
+            <div data-painel="g"><h3>Ponta de 1,20 m · 5 prateleiras</h3><p>A versão completa, com as partes da testeira e da base abertas e as duas laterais inteiras.</p></div>
+            <div data-painel="b"><h3>Ponta de 1 m · 4 prateleiras</h3><p>Na largura, as partes que dobram recolhem por trás do centro. Na altura, as capas da lateral correm por trás do painel. Uma prateleira de dia a dia sai e as missões continuam completas.</p></div>
+            <div data-painel="e"><h3>Pelo outro corredor</h3><p>A lateral esquerda repete a marca e a chamada. Os stoppers de missão ficam deste lado.</p></div>
+          </div>
+          <button class="botao cheio" id="bt-ponta" style="align-self:flex-start" data-cursor="Ver">▶ Ver em movimento</button>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ======================================================================= PRÓXIMOS PASSOS -->
-<section id="passos" class="tela s-passos" data-tema="noite" data-titulo="Próximos passos" data-cap="(06) Execução">
-  <span class="olho an">Próximos passos</span>
-  <h2 class="an" style="--d:1">Da aprovação à loja.</h2>
-  <div class="linha-t an" style="--d:2"><span class="pr"></span>
-    <div class="et"><i>1</i><small>Bombril</small><b>Validação com a diretoria</b><span>Aprovação dos 3D do ponto natural, da ponta e do cross.</span></div>
-    <div class="et"><i>2</i><small>75 LAB</small><b>Ajustes finais</b><span>Últimos acertos de arte e de planograma pedidos pela diretoria.</span></div>
-    <div class="et"><i>3</i><small>75 LAB</small><b>Projeto executivo</b><span>Facas, medidas e materiais de cada peça, prontos para a fábrica.</span></div>
-    <div class="et"><i>4</i><small>Bombril</small><b>RC e suprimentos</b><span>Cotação de 30 e 100 enxovais com o mesmo executivo.</span></div>
-    <div class="et"><i>5</i><small>Fornecedor</small><b>Produção</b><span>Prazo de 60 dias, com protótipo antes do lote.</span></div>
-    <div class="et"><i>6</i><small>Bombril e 75 LAB</small><b>Apresentação ao varejo</b><span>Versão para o varejista: categoria, rentabilidade e giro.</span></div>
-  </div>
-</section>
+  <section id="cap-04" class="tela s-cap sap" data-tema="escuro" data-titulo="Capítulo 04 · Cross" data-cap="(04) Cross" data-capitulo="04">
+    <span class="num-cap sangra">04</span>
+    <div class="texto"><span class="eyebrow anima"><b>Capítulo 04</b> de 06</span><h2 class="anima d1">Cross</h2><p class="lead anima d2">A Barra Sapólio onde ela também é comprada:<br>no corredor do churrasco.</p></div>
+    <ol class="dentro anima d3"><li><i>01</i>O clipstrip da Barra</li><li><i>02</i>Peça por peça</li><li><i>03</i>Na loja</li></ol><div class="trilha-cap anima d4" data-atual="04"><span data-c="01">01<b>O desafio</b></span><span data-c="02">02<b>Ponto natural</b></span><span data-c="03">03<b>Ponta de gôndola</b></span><span data-c="04">04<b>Cross</b></span><span data-c="05">05<b>Execução</b></span><span data-c="06">06<b>Por que a 75 LAB</b></span></div>
+  </section>
 
-<!-- ======================================================================= 75 LAB -->
-<section id="quem" class="tela s-quem" data-tema="noite" data-titulo="Por que a 75 LAB" data-cap="(06) Execução">
-  <span class="olho an">Por que a 75 LAB</span>
-  <h2 class="an" style="--d:1">Não somos uma agência tradicional. <span class="t-claro">Somos uma aceleradora de trade.</span></h2>
-  <div class="provas">
-    <div class="an" style="--d:2"><b><span data-conta="95">95</span>%</b><span>dos projetos aprovados</span></div>
-    <div class="an" style="--d:3"><b>−<span data-conta="25">25</span>%</b><span>de custo de produção com o fornecedor certo</span></div>
-    <div class="an" style="--d:4"><b><span data-conta="15000">15.000</span>+</b><span>PDVs positivados</span></div>
-    <div class="an" style="--d:5"><b>+<span data-conta="15">15</span></b><span>anos no trade, dos dois lados do balcão</span></div>
-  </div>
-  <div class="pilares an" style="--d:6">
-    <div><b>Vivemos o trade</b><p>Os sócios vêm do varejo e da indústria: os dois lados do balcão na mesma mesa.</p></div>
-    <div><b>Arte e engenharia juntas</b><p>A peça sai da criação com executivo pronto para a fábrica.</p></div>
-    <div><b>Três orçamentos, sem markup oculto</b><p>Todos os fornecedores cotam o mesmo executivo.</p></div>
-    <div><b>Prova acima de promessa</b><p>Medimos o que entregamos: peça a peça, loja a loja.</p></div>
-  </div>
-  <p class="fonte">Fonte: 75lab.com.br, números da 75 LAB.</p>
-</section>
+  <section id="cross-giro" class="tela sap s-xgiro n" data-tema="escuro" data-titulo="O clipstrip da Barra" data-cap="(04) Cross">
+    <div class="caixa">
+      <div class="txt">
+        <span class="eyebrow anima">Cross · clipstrip da Barra 200 g</span>
+        <h2 class="anima d1">Onde tem churrasco, <span class="t-lime">tem grelha pra limpar.</span></h2>
+        <p class="lead anima d2">A Barra tem ponto natural na gôndola, mas também é comprada no corredor do churrasco. O clipstrip leva a Barra até lá com a mesma linguagem do GC: o azul de Sapólio, a missão de limpeza pesada e as fotos de onde usar.</p>
+        <div class="specs anima d3">
+          <div><b><span data-conta="10">10</span> barras</b><span>5 andares, 2 de fundo</span></div>
+          <div><b><span data-conta="52.5" data-casas="1">52,5</span> cm</b><span>de altura, com 15,4 cm de largura e 8 cm de fundo</span></div>
+          <div><b>1 chapa</b><span>de PS dobrada em U, com a bolsa de PET dentro</span></div>
+          <div><b>2 ilhós</b><span>no verso: um enforca-gato prende na prateleira</span></div>
+        </div>
+      </div>
+      <div class="giro-v anima d2"><span class="rotulo-v">Giro de 180°</span><img src="assets/cross/giro-poster.webp" alt="Clipstrip Sapólio de frente"><video data-loop data-src="assets/cross/clipstrip-giro.mp4" data-inicio="3" muted playsinline loop></video></div>
+    </div>
+  </section>
 
-<section id="cases" class="tela s-cases" data-tema="espuma" data-titulo="Cases de ponto de venda" data-cap="(06) Execução">
-  <span class="olho an">Cases de ponto de venda</span>
-  <h2 class="an" style="--d:1">Grandes marcas já estão <span class="risco">na loja com a gente</span>.</h2>
-  <div class="casos">
-    <figure class="an" style="--d:2" data-amplia="assets/75lab/cases/cuetara.jpg"><img src="assets/75lab/cases/cuetara.jpg" alt="Cuétara"><figcaption><b>Cuétara</b>Display sazonal</figcaption></figure>
-    <figure class="an" style="--d:3" data-amplia="assets/75lab/cases/bembrasil-sem-pessoas.jpg"><img src="assets/75lab/cases/bembrasil-sem-pessoas.jpg" alt="Bem Brasil"><figcaption><b>Bem Brasil</b>Ponta de gôndola</figcaption></figure>
-    <figure class="an" style="--d:4" data-amplia="assets/75lab/cases/polenghi.jpg"><img src="assets/75lab/cases/polenghi.jpg" alt="Polenghi"><figcaption><b>Polenghi</b>Enxoval de PDV</figcaption></figure>
-    <figure class="an" style="--d:5" data-amplia="assets/75lab/cases/lactalis-sem-pessoas.jpg"><img src="assets/75lab/cases/lactalis-sem-pessoas.jpg" alt="Lactalis"><figcaption><b>Lactalis</b>Displays especiais</figcaption></figure>
-    <figure class="an" style="--d:6" data-amplia="assets/75lab/cases/kelco.jpg"><img src="assets/75lab/cases/kelco.jpg" alt="Kelco"><figcaption><b>Kelco</b>Displays especiais</figcaption></figure>
-    <figure class="an" style="--d:7" data-amplia="assets/75lab/cases/seara.jpg"><img src="assets/75lab/cases/seara.jpg" alt="Seara"><figcaption><b>Seara</b>Ponta de gôndola</figcaption></figure>
-  </div>
-</section>
+  <section id="cross-pecas" class="tela sap s-pp n vert" data-tema="claro" data-titulo="Peça por peça · clipstrip" data-cap="(04) Cross">
+    <div class="caixa">
+      <span class="eyebrow anima">Peça por peça · toque nos pontos ou use Enter</span>
+      <h2 class="anima d1">Uma chapa, <span class="t-teal">dez barras.</span></h2>
+      <div class="pp-gr anima d2">
+        <div class="pp"><div class="quadro"><img src="assets/cross/giro-poster.webp" alt="Clipstrip Sapólio de frente"></div></div>
+        <div class="ficha"><div class="zoom"><img src="assets/cross/clip-detalhe.webp" alt=""></div><div class="conteudo-box"></div><div class="lista"></div></div>
+      </div>
+    </div>
+    <script type="application/json" class="dados-fichas">[{"x": 52.8, "y": 21.9, "tipo": "Marca", "titulo": "Logo em faca no topo", "texto": "O topo da chapa é cortado no contorno do logo Sapólio. A marca aparece por cima do mix do churrasco, sem peça extra.", "mat": ["PS 1 mm", "Faca especial"], "zoom": "assets/cross/clip-detalhe.webp", "zs": 1.45, "zx": 44, "zy": 18}, {"x": 59.6, "y": 33.5, "tipo": "Selo", "titulo": "Selo Limpeza Máxima", "texto": "A aba da frente sobe e termina na faca do selo Limpeza Máxima, o mesmo da embalagem nova. É a dobra que dá corpo à peça.", "mat": ["PS", "Faca do selo"], "zoom": "assets/cross/clip-detalhe.webp", "zs": 1.5, "zx": 64, "zy": 42}, {"x": 59, "y": 46.9, "tipo": "Missão", "titulo": "Limpeza pesada, em uma linha", "texto": "A aba diz a missão da Barra com a mesma linguagem da gôndola: limpeza pesada, poderosa contra as sujeiras mais difíceis.", "mat": ["Impressão 4 cores"], "zoom": "assets/cross/clip-detalhe.webp", "zs": 1.2, "zx": 64, "zy": 78}, {"x": 59, "y": 74, "tipo": "Onde usar", "titulo": "Grelha e fogão", "texto": "Duas fotos de uso mostram onde a Barra resolve: a grelha do churrasco e a trempe do fogão. É o motivo de ela estar ali.", "mat": ["Impressão 4 cores"], "zoom": "assets/cross/clip-lateral.webp", "zs": 1.35, "zx": 42, "zy": 70}, {"x": 74, "y": 52, "tipo": "Lateral", "titulo": "Lateral impressa", "texto": "A lateral fechada repete Limpeza pesada na vertical. Quem chega pelo corredor lê a peça de lado.", "mat": ["Mesma chapa, dobrada"], "zoom": "assets/cross/clip-lateral.webp", "zs": 1.3, "zx": 52, "zy": 58}, {"x": 35, "y": 61.5, "tipo": "Produto", "titulo": "10 barras em bolsa de PET", "texto": "Cinco andares com duas barras de fundo. A bolsa de PET dobrado fica dentro do U, segura as barras inclinadas e um batente impede que caiam. O shopper tira uma de cada vez pelo lado aberto.", "mat": ["PET 0,5 mm", "Batente"], "zoom": "assets/cross/clip-aberta.webp", "zs": 1.7, "zx": 50, "zy": 58}, {"x": 52, "y": 62, "tipo": "Fixação", "titulo": "Dois ilhós e um enforca-gato", "texto": "No verso, dois ilhós centralizados ficam escondidos de quem olha de frente. O enforca-gato passa pelos ilhós e abraça a prateleira: a fixação mais barata, sem gancho e sem ferramenta.", "mat": ["Ilhós de metal", "Enforca-gato de nylon"], "zoom": "assets/cross/clip-verso-ilhos.webp", "zs": 1.0}]</script>
+  </section>
 
-<section id="clientes" class="tela s-cli" data-tema="espuma" data-titulo="Clientes" data-cap="(06) Execução">
-  <span class="olho an">Clientes</span>
-  <h2 class="an" style="--d:1">Já estamos nos corredores <span class="risco">da categoria</span>.</h2>
-  <p class="lead an" style="--d:2;margin-top:16px">Supermercado, atacarejo e loja de categoria: as marcas que atendemos negociam com os mesmos compradores e disputam as mesmas pontas.</p>
-  <div class="logos an" style="--d:3">
-    <div><img src="assets/75lab/clientes/unilever.png" alt="Unilever"></div><div><img src="assets/75lab/clientes/seara.png" alt="Seara"></div><div><img src="assets/75lab/clientes/lactalis.png" alt="Lactalis"></div><div><img src="assets/75lab/clientes/parmalat.png" alt="Parmalat"></div>
-    <div><img src="assets/75lab/clientes/3coracoes.png" alt="3 Corações"></div><div><img src="assets/75lab/clientes/whiskas.png" alt="Whiskas"></div><div><img src="assets/75lab/clientes/pedigree.png" alt="Pedigree"></div><div><img src="assets/75lab/clientes/madalena.png" alt="Madalena"></div>
-    <div><img src="assets/75lab/clientes/boticario.png" alt="O Boticário"></div><div><img src="assets/75lab/clientes/petz.png" alt="Petz"></div><div><img src="assets/75lab/clientes/brastemp.png" alt="Brastemp"></div><div><img src="assets/75lab/clientes/consul.png" alt="Consul"></div>
-    <div><img src="assets/75lab/clientes/drogaria-sao-paulo.png" alt="Drogaria São Paulo"></div><div><img src="assets/75lab/clientes/dpsp.png" alt="Grupo DPSP"></div><div><img src="assets/75lab/clientes/loungerie.png" alt="Loungerie"></div><div><img src="assets/75lab/clientes/eudora.png" alt="Eudora"></div>
-    <div><img src="assets/75lab/clientes/evino.png" alt="Evino"></div><div><img src="assets/75lab/clientes/grand-cru.png" alt="Grand Cru"></div><div><img src="assets/75lab/clientes/quem-disse-berenice.png" alt="Quem disse, Berenice?"></div><div><img src="assets/75lab/clientes/premierpet.png" alt="PremieRpet"></div>
-    <div><img src="assets/75lab/clientes/kelcat.png" alt="Kelcat"></div><div><img src="assets/75lab/clientes/keldog.png" alt="Keldog"></div><div><img src="assets/75lab/clientes/pipicat.png" alt="Pipicat"></div><div><img src="assets/75lab/clientes/premierpet.png" alt="PremieRpet" style="visibility:hidden"></div>
-  </div>
-</section>
+  <section id="cross-loja" class="tela sap s-xloja n" data-tema="escuro" data-titulo="O clipstrip na loja" data-cap="(04) Cross">
+    <div class="caixa">
+      <span class="eyebrow anima">Na loja</span>
+      <h2 class="anima d1">Sem gancho, <span class="t-lime">sem ferramenta.</span></h2>
+      <div class="gr-x anima d2">
+        <figure class="amplia" data-amplia="assets/cross/clip-contexto.webp" data-legenda="O clipstrip pendurado na prateleira" data-cursor="Ampliar"><div class="im"><img src="assets/cross/clip-contexto.webp" alt="Clipstrip na gôndola"></div><figcaption><b>Na prateleira</b>Preso na prateleira de 1,12 m, com o pé a 87 cm do piso: na altura da mão de quem escolhe o carvão.</figcaption></figure>
+        <figure class="amplia" data-amplia="assets/cross/clip-verso.webp" data-legenda="Verso com os dois ilhós" data-cursor="Ampliar"><div class="im"><img src="assets/cross/clip-verso.webp" alt="Verso com dois ilhós" style="object-position:50% 58%"></div><figcaption><b>Dois ilhós</b>No verso e no centro, escondidos de quem olha de frente. O enforca-gato passa por eles e abraça a prateleira.</figcaption></figure>
+        <figure class="amplia" data-amplia="assets/cross/clip-aberta.webp" data-legenda="O lado aberto, por onde o shopper tira a barra" data-cursor="Ampliar"><div class="im"><img src="assets/cross/clip-aberta.webp" alt="Lado aberto com as barras" style="object-position:42% 50%"></div><figcaption><b>Lado aberto</b>As barras ficam inclinadas e saem pela esquerda, uma de cada vez. O promotor repõe por ali.</figcaption></figure>
+      </div>
+    </div>
+  </section>
 
-<!-- ======================================================================= FIM -->
-<section id="fim" class="tela s-fim" data-tema="noite" data-titulo="Fale com a gente" data-cap="">
-  <div class="cartao-marca sangra an" style="--d:2"><img src="assets/img/logo-limpo.webp" alt="Bom Bril Sapólio"></div>
-  <span class="olho an">Obrigado</span>
-  <h2 class="an" style="--d:1">Ideia boa é a que <span class="risco">acontece na loja</span>.</h2>
-  <div class="inst">
-    <div class="an" style="--d:2"><b>75 LAB Estratégia, Design e Produção Ltda.</b>CNPJ 55.470.982/0001-77<br>Inscrição municipal 351218 · Inscrição estadual 799.908.799.119<br><a href="https://75lab.com.br" target="_blank" rel="noopener">75lab.com.br</a> · <a href="mailto:contato@75lab.com.br">contato@75lab.com.br</a><br>(11) 5026-7313 · @setecincolab</div>
-    <div class="an" style="--d:3"><b>São Paulo</b>Av. das Nações Unidas, 12.901, 12º andar<br>São Paulo · SP · CEP 04578-910</div>
-    <div class="an" style="--d:4"><b>São Bernardo do Campo</b>Rua Jurubatuba, 1.350, cj. 911<br>São Bernardo do Campo · SP · CEP 09725-630</div>
-  </div>
-  <div class="an" style="--d:5;display:flex;gap:14px;margin-top:30px;align-items:center"><button class="cta" data-ir="capa">Voltar ao início</button><img src="assets/img/75lab-branco.png" alt="75 LAB" style="height:26px;margin-left:16px"></div>
-</section>
+  <section id="cap-05" class="tela s-cap sap" data-tema="escuro" data-titulo="Capítulo 05 · Execução" data-cap="(05) Execução" data-capitulo="05">
+    <span class="num-cap sangra">05</span>
+    <div class="texto"><span class="eyebrow anima"><b>Capítulo 05</b> de 06</span><h2 class="anima d1">Execução</h2><p class="lead anima d2">Do que o enxoval é feito<br>e os próximos passos até a loja.</p></div>
+    <ol class="dentro anima d3"><li><i>01</i>O enxoval</li><li><i>02</i>Próximos passos</li></ol><div class="trilha-cap anima d4" data-atual="05"><span data-c="01">01<b>O desafio</b></span><span data-c="02">02<b>Ponto natural</b></span><span data-c="03">03<b>Ponta de gôndola</b></span><span data-c="04">04<b>Cross</b></span><span data-c="05">05<b>Execução</b></span><span data-c="06">06<b>Por que a 75 LAB</b></span></div>
+  </section>
 
-<!-- ======================================================================= MOLDURA -->
-<header id="topo">
-  <div id="marca" title="Voltar à capa"><img class="sap" src="assets/img/logo-limpo.webp" alt="Sapólio"><i>×</i><img class="lab lab-b" src="assets/img/75lab-branco.png" alt="75 LAB"><img class="lab lab-a" src="assets/img/75lab-azul.png" alt="75 LAB"></div>
-  <span id="capTxt"></span>
-  <button class="bt" data-sumario>Sumário · M</button>
-  <button class="bt" data-cheia>Tela cheia · F</button>
-</header>
-<footer id="rodape">
-  <span class="ass">Bombril · Sapólio GC 2027</span>
-  <div id="trilho"><b></b></div>
-  <span id="cont"></span>
-  <button class="seta" id="ant" aria-label="Voltar">←</button>
-  <button class="seta" id="prox" aria-label="Avançar">→</button>
-</footer>
-<div id="faixas"></div>
-<div id="cortina"><div class="c1"></div><div class="c2"><div class="selo-c"><img class="s" src="assets/img/logo-limpo.webp" alt=""><i></i><img class="l" src="assets/img/75lab-azul.png" alt=""></div></div></div>
-<div id="sumario"><button class="bt fechar">Fechar · Esc</button><h2>Sumário</h2><ul id="sumLista"></ul></div>
-<div id="caixa"><img alt=""></div>
+  <section id="enxoval" class="tela sap s-enx n" data-tema="claro" data-titulo="O enxoval" data-cap="(05) Execução">
+    <div class="caixa">
+      <span class="eyebrow anima">O enxoval</span>
+      <h2 class="anima d1">Tudo papelaria. <span class="t-teal">O promotor só coloca.</span></h2>
+      <div class="enx">
+        <table class="tab">
+        <tr><th>Peça</th><th>Material</th><th>Como entra na loja</th><th>Onde</th></tr>
+        <tr style="--d:1"><td>Testeira expansiva</td><td>Polionda 4 mm impressa, dobrada em U</td><td>Pendura nos braços; as abas correm por trás do centro</td><td><span class="ond"><i>Natural</i><i>Ponta</i></span></td></tr>
+        <tr style="--d:2"><td>Logo em aplique</td><td>PS 3 mm com faca especial</td><td>Vem colado no centro fixo</td><td><span class="ond"><i>Natural</i><i>Ponta</i></span></td></tr>
+        <tr style="--d:3"><td>Braço da testeira</td><td>Chapa de aço pintada, a única peça de metal</td><td>Encaixa na cremalheira da gôndola</td><td><span class="ond"><i>Natural</i><i>Ponta</i></span></td></tr>
+        <tr style="--d:4"><td>Stoppers de missão</td><td>PS impresso frente e verso</td><td>Garra plástica no porta-etiqueta, sem ferramenta</td><td><span class="ond"><i>Natural</i><i>Ponta</i></span></td></tr>
+        <tr style="--d:5"><td>Faixas em L e réguas</td><td>PS impresso</td><td>Perna sob o produto com dupla-face; régua na canaleta</td><td><span class="ond"><i>Natural</i><i>Ponta</i></span></td></tr>
+        <tr style="--d:6"><td>Rodapé expansivo</td><td>Polionda impressa</td><td>Centro fixo e abas que correm por trás</td><td><span class="ond"><i>Natural</i><i>Ponta</i></span></td></tr>
+        <tr style="--d:7"><td>Laterais telescópicas</td><td>Polionda impressa, com aplique de PS</td><td>Painel fixo e capas que correm por trás</td><td><span class="ond"><i>Ponta</i></span></td></tr>
+        <tr style="--d:8"><td>Adesivo de chão</td><td>Vinil de piso</td><td>Aplicado na frente da gôndola ou em volta da ponta</td><td><span class="ond"><i>Natural</i><i>Ponta</i></span></td></tr>
+        <tr style="--d:9"><td>Clipstrip da Barra</td><td>PS impresso dobrado em U, bolsa de PET e 2 ilhós</td><td>Vai montado; um enforca-gato prende na prateleira</td><td><span class="ond"><i>Cross</i></span></td></tr>
+        </table>
+        <div class="cota-box anima d4">
+          <span class="eyebrow">Cotação pedida</span>
+          <div class="nc"><span data-conta="30">30</span><small>e</small> <span data-conta="100">100</span><small>enxovais</small></div>
+          <hr>
+          <div class="nc"><span data-conta="60">60</span><small>dias</small></div>
+          <p>As quantidades de cada peça e o custo por enxoval saem do executivo, depois da aprovação dos 3D.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <section id="passos" class="tela sap s-passos n" data-tema="escuro" data-titulo="Próximos passos" data-cap="(05) Execução">
+    <div class="caixa">
+      <span class="eyebrow anima">Próximos passos</span>
+      <h2 class="anima d1">Da aprovação <span class="t-lime">à loja.</span></h2>
+      <div class="linha-t anima d2"><span class="pr"></span>
+        <div class="et"><i>1</i><small>Bombril</small><b>Validação com a diretoria</b><span>Aprovação dos 3D do ponto natural, da ponta e do cross.</span></div>
+        <div class="et"><i>2</i><small>75 LAB</small><b>Ajustes finais</b><span>Últimos acertos de arte e de planograma pedidos pela diretoria.</span></div>
+        <div class="et"><i>3</i><small>75 LAB</small><b>Projeto executivo</b><span>Facas, medidas e materiais de cada peça, prontos para a fábrica.</span></div>
+        <div class="et"><i>4</i><small>Bombril</small><b>RC e suprimentos</b><span>Cotação de 30 e 100 enxovais com o mesmo executivo.</span></div>
+        <div class="et"><i>5</i><small>Fornecedor</small><b>Produção</b><span>Prazo de 60 dias, com protótipo antes do lote.</span></div>
+        <div class="et"><i>6</i><small>Bombril e 75 LAB</small><b>Apresentação ao varejo</b><span>Versão para o varejista: categoria, rentabilidade e giro.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cap-75lab" class="tela s-cap" data-tema="escuro" data-titulo="Capítulo 06 · Por que a 75 LAB" data-cap="(06) Por que a 75 LAB" data-capitulo="06">
+    <span class="num-cap sangra">06</span>
+    <div class="texto"><span class="eyebrow anima"><b>Capítulo 06</b> de 06</span><h2 class="anima d1">Por que a 75 LAB</h2><p class="lead anima d2">Quem somos, as provas<br>e como falar com a gente.</p></div>
+    <ol class="dentro anima d3 longa"><li><i>01</i>Propósito e imprensa</li><li><i>02</i>Diferencial</li><li><i>03</i>O ciclo completo</li><li><i>04</i>Vantagens competitivas</li><li><i>05</i>Nossos números</li><li><i>06</i>Clientes</li><li><i>07</i>Cases de ponto de venda</li><li><i>08</i>Fale com a gente</li></ol><div class="trilha-cap anima d4" data-atual="06"><span data-c="01">01<b>O desafio</b></span><span data-c="02">02<b>Ponto natural</b></span><span data-c="03">03<b>Ponta de gôndola</b></span><span data-c="04">04<b>Cross</b></span><span data-c="05">05<b>Execução</b></span><span data-c="06">06<b>Por que a 75 LAB</b></span></div>
+  </section>
+
+  <section id="proposito" class="tela s-prop" data-tema="lime" data-titulo="Propósito" data-cap="(06) Por que a 75 LAB">
+    <span class="eyebrow anima">Nosso propósito</span>
+    <h2 class="anima d1">Transformar intenção em realidade <span class="apagada">no ponto de venda.</span></h2>
+    <p class="lead anima d2">A 75 LAB nasceu da soma de dois lados que quase nunca se sentam à mesma mesa: o varejo e a indústria. Por mais de 15 anos vivemos a distância entre a intenção comercial de uma marca e o que de fato acontece na loja. Existimos para fechar essa distância.</p>
+    <div class="balcao anima d3">
+      <div class="lado-b"><span>Indústria</span><b>Lançamento, categoria, P&amp;L</b><small>o lado de quem vende para o varejo</small></div>
+      <div class="meio-b"><img src="assets/75lab-black.png" alt="75 LAB"><i>← valor →</i></div>
+      <div class="lado-b"><span>Varejo</span><b>Layout, execução, aprovação</b><small>o lado de quem opera a loja</small></div>
+    </div>
+    <div class="imprensa anima d2">
+      <span class="eyebrow">Na imprensa · o que os sócios defendem em público</span>
+      <a class="mat" href="https://propmark.com.br/artigos/criamos-o-que-gostariamos-de-ter-tido-como-clientes/" target="_blank" rel="noopener" data-cursor="Ler">
+        <span class="print"><i class="barra-m"><b></b><b></b><b></b>propmark.com.br</i><img src="assets/imprensa/propmark.webp" alt="Artigo de Daniel Coimbra na Propmark"></span>
+        <span class="txt"><q>Criamos o que gostaríamos de ter tido como clientes.</q><em>“A grande agência tradicional aprendeu trade marketing. Nós vivemos isso.”</em><cite>Daniel Coimbra, cofundador da 75 LAB · Propmark</cite><span class="ler so-tela"><svg class="ic"><use href="#i-clique"/></svg>Clique para ler a matéria ↗</span></span>
+      </a>
+      <a class="mat" href="https://gironews.com/opinioes/a-loja-me-ensinou-o-que-nenhuma-apresentacao-ensinava/" target="_blank" rel="noopener" data-cursor="Ler">
+        <span class="print"><i class="barra-m"><b></b><b></b><b></b>gironews.com</i><img src="assets/imprensa/giro.webp" alt="Artigo de Caique Becker na Giro News"></span>
+        <span class="txt"><q>A loja me ensinou o que nenhuma apresentação ensinava.</q><em>“Execução não é uma consequência da estratégia. Execução é parte da estratégia.”</em><cite>Caique Becker, cofundador da 75 LAB · Giro News, 26/06/2026</cite><span class="ler so-tela"><svg class="ic"><use href="#i-clique"/></svg>Clique para ler a matéria ↗</span></span>
+      </a>
+    </div>
+    <span class="assin-prop anima d4">Ideia boa é a que acontece.</span>
+  </section>
+
+  <section id="diferencial" class="tela s-dif" data-tema="escuro" data-titulo="Diferencial" data-cap="(06) Por que a 75 LAB">
+    <h2 class="anima">Não somos uma agência tradicional. <span class="t-lime">Somos uma aceleradora de trade.</span></h2>
+    <div class="modelos anima d1">
+      <div class="mod trad"><span class="eyebrow">Modelo tradicional</span><div class="seq"><span>Briefing</span><span>Retrabalho</span><span>Atraso</span><span class="x">Verba evapora</span></div></div>
+      <div class="mod lab"><span class="eyebrow">Modelo 75 LAB</span><div class="seq"><span>Intenção</span><span>Imersão</span><span>Solução</span><span>Execução</span><span class="ok">Resultado</span></div></div>
+    </div>
+    <div class="pilares anima d2">
+      <div><i>01</i><b>Vivemos o trade, não só aprendemos</b><p>Os sócios vêm do varejo e da indústria: os dois lados do balcão estão na mesma mesa.</p></div>
+      <div><i>02</i><b>Solução certa, nunca de prateleira</b><p>Montamos a estrutura pela demanda de cada cliente, não um pacote pronto.</p></div>
+      <div><i>03</i><b>Para cada desafio, a equipe certa</b><p>Hub de especialistas e fornecedores, com governança ponta a ponta e sem markup oculto.</p></div>
+      <div><i>04</i><b>Prova acima de promessa</b><p>Medimos o que entregamos: peça a peça, loja a loja.</p></div>
+    </div>
+    <div class="provas anima d3">
+      <div><b class="num"><span data-conta="95">0</span>%</b><span>projetos aprovados</span></div>
+      <div><b class="num">−<span data-conta="25">0</span>%</b><span>de custo de produção com o fornecedor certo</span></div>
+      <div><b class="num"><span data-conta="15000">0</span>+</b><span>PDVs positivados</span></div>
+      <div><b class="num">+<span data-conta="15">0</span></b><span>anos no trade, dos dois lados do balcão</span></div>
+    </div>
+    <p class="fonte">Fonte: 75lab.com.br, números da 75 LAB.</p>
+  </section>
+
+  <section id="ciclo" class="tela s-yciclo n" data-tema="lime" data-titulo="O ciclo completo" data-cap="(06) Por que a 75 LAB">
+    <div class="caixa">
+      <h2 class="anima">Da engenharia à medição, <span class="apagada">o ciclo completo do PDV.</span></h2>
+      <ol class="yciclo anima d1">
+        <li><span class="mdl">Etapa 01</span><b>Engenharia</b><em>A peça custa menos.</em><p>Substrato, chapa, componentes, frete e montagem revisados antes da fábrica.</p></li>
+        <li><span class="mdl">Etapa 02</span><b>Criação</b><em>A peça comunica melhor.</em><p>Um sistema de missões desdobrado em ponto natural, ponta e cross.</p></li>
+        <li><span class="mdl">Etapa 03</span><b>Execução</b><em>A peça chega e é montada.</em><p>Kit por loja, manual no QR e registro da instalação.</p></li>
+        <li><span class="mdl">Etapa 04</span><b>Medição</b><em>A peça prova o resultado.</em><p>Auditoria, preço, ruptura, share e positivação com foto.</p></li>
+      </ol>
+      <div class="yvolta anima d2">Os dados da medição voltam para a próxima engenharia e a próxima criação</div>
+    </div></section>
+
+  <section id="vantagens" class="tela s-vt n" data-tema="escuro" data-titulo="Vantagens competitivas" data-cap="(06) Por que a 75 LAB">
+    <div class="caixa"><h2 class="anima">Oito motivos para a 75 LAB <span class="t-lime">estar no seu corredor.</span></h2>
+      <div class="gr-vt"><div class="vt" style="--i:0"><div class="vt-ic"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M42 8l14 14-30 30H12V38z"/><path d="M36 14l14 14"/><path class="m-bate" d="M10 58c8-6 14 2 22-4s14 2 22-2"/></svg></div><b>Arte e engenharia na mesma casa</b><p>A peça sai da criação com executivo pronto para a fábrica.</p></div><div class="vt" style="--i:1"><div class="vt-ic"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="26" r="14"/><path d="M24 18v16M20 21h6a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h6"/><path class="m-pino" d="M48 14v32M40 38l8 8 8-8"/></svg></div><b>Custo por peça otimizado</b><p>Chapa aproveitada, kit plano e material certo no lugar certo.</p></div><div class="vt" style="--i:2"><div class="vt-ic"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22h40l-8-8M54 42H14l8 8"/><rect class="m-pisca" x="24" y="27" width="16" height="10" rx="2"/></svg></div><b>Três orçamentos, sem markup oculto</b><p>Todos os fornecedores cotam o mesmo executivo.</p></div><div class="vt" style="--i:3"><div class="vt-ic"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="4" width="28" height="56" rx="5"/><path d="M28 52h8"/><path class="m-scan" d="M22 30h20"/></svg></div><b>Realidade aumentada antes de produzir</b><p>O cliente vê a peça na loja antes de pagar a fábrica.</p></div><div class="vt" style="--i:4"><div class="vt-ic"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="18" height="18" rx="2"/><rect x="38" y="8" width="18" height="18" rx="2"/><rect x="8" y="38" width="18" height="18" rx="2"/><path d="M38 38h6v6h-6zM50 50h6v6h-6zM44 44h6v6"/><path class="m-scan" d="M4 32h56"/></svg></div><b>Auditoria com QR em cada peça</b><p>Foto, loja e data de cada instalação, sem planilha.</p></div><div class="vt" style="--i:5"><div class="vt-ic"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 56h48"/><rect class="m-sobe" x="14" y="14" width="12" height="42" rx="2"/><rect class="m-sobe2" x="38" y="44" width="12" height="12" rx="2"/></svg></div><b>Sistema próprio de gestão</b><p>Prazo, versão e aprovação de cada peça num lugar só.</p></div><div class="vt" style="--i:6"><div class="vt-ic"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><g class="m-gira"><path d="M50 26a19 19 0 0 0-34-6"/><path d="M14 38a19 19 0 0 0 34 6"/><path d="M16 10v10h10"/><path d="M48 54V44H38"/></g></svg></div><b>Peça que dura e se repõe</b><p>Componente com código: troca só o que quebrou.</p></div><div class="vt" style="--i:7"><div class="vt-ic"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="30" width="48" height="24" rx="3"/><path d="M16 30V18h32v12"/><rect class="m-pisca" x="22" y="22" width="20" height="5"/><path d="M20 42h24"/></svg></div><b>Dos dois lados do balcão</b><p>Sócios que vieram do varejo e da indústria.</p></div></div></div></section>
+
+  <section id="numeros" class="tela s-num" data-tema="claro" data-titulo="Nossos números" data-cap="(06) Por que a 75 LAB">
+    <span class="destaque-cap anima">Números da 75 LAB · 12 meses medidos no nosso sistema</span>
+    <h2 class="anima">A 75 LAB em números: <span class="onda t-teal">a operação que já rodamos hoje.</span></h2>
+    <div class="grade anima d1">
+      <div class="destaque"><svg class="ic vivo"><use href="#i-check"/></svg><b class="num" data-conta="1811">0</b><span>entregas concluídas em 12 meses, entre jobs e etapas</span></div>
+      <div><svg class="ic"><use href="#i-caixa"/></svg><b class="num" data-conta="513">0</b><span>jobs concluídos de ponta a ponta no mesmo período</span></div>
+      <div><svg class="ic"><use href="#i-loja"/></svg><b class="num" data-conta="94">0</b><span>clientes com demanda aberta nos últimos 12 meses</span></div>
+      <div class="destaque"><svg class="ic vivo"><use href="#i-rede"/></svg><b class="num" data-conta="122">0</b><span>jobs ativos ao mesmo tempo no pico, em 26/10/2026</span></div>
+      <div><svg class="ic"><use href="#i-pessoas"/></svg><b class="num" data-conta="52">0</b><span>clientes atendidos em paralelo nesse mesmo pico</span></div>
+      <div><svg class="ic"><use href="#i-relogio"/></svg><b class="num"><span data-conta="8">0</span><small>dias úteis</small></b><span>prazo mediano do pedido à entrega em baixa complexidade</span></div>
+      <div><svg class="ic"><use href="#i-calendario"/></svg><b class="num"><span data-conta="41">0</span><small>dias úteis</small></b><span>prazo mediano em alta complexidade: stands, enxovais e obras</span></div>
+      <div><svg class="ic"><use href="#i-grafico"/></svg><b class="num"><span data-conta="1070">0</span><small>h/mês</small></b><span>de trabalho apontadas tarefa a tarefa, de julho a setembro</span></div>
+    </div>
+    <p class="fonte">Dados da própria 75 LAB, não de cliente. Fonte: Ariuno, sistema de gestão da 75 LAB · 28/10/2025 a 27/10/2026 · horas apontadas de jul a set/2026. Baixa complexidade: jobs com até 8 h de trabalho; alta: acima de 16 h.</p>
+  </section>
+
+  <section id="clientes" class="tela s-cli2" data-tema="claro2" data-titulo="Clientes" data-cap="(06) Por que a 75 LAB">
+    <h2 class="anima">Já estamos nos corredores <span class="onda t-teal">de vocês.</span></h2>
+    <p class="lead anima d1">Supermercado, atacarejo e loja de categoria: as marcas que atendemos negociam com os mesmos compradores e disputam as mesmas pontas.</p>
+    <div class="grupo anima d2"><div class="cab-g"><svg class="ic"><use href="#i-caixa"/></svg><b>Canal alimentar</b><span>supermercado, atacado e conveniência</span></div>
+      <div class="logos"><div><img src="assets/75lab/clientes/whiskas.png" alt="Whiskas"></div><div><img src="assets/75lab/clientes/pedigree.png" alt="Pedigree"></div><div><img src="assets/75lab/clientes/seara.png" alt="Seara"></div><div><img src="assets/75lab/clientes/lactalis.png" alt="Lactalis"></div><div><img src="assets/75lab/clientes/parmalat.png" alt="Parmalat"></div><div><img src="assets/75lab/clientes/unilever.png" alt="Unilever"></div><div><img src="assets/75lab/clientes/3coracoes.png" alt="3 Corações"></div><div><img src="assets/75lab/clientes/madalena.png" alt="Madalena"></div></div></div>
+    <div class="grupo anima d3"><div class="cab-g"><svg class="ic"><use href="#i-loja"/></svg><b>Varejo especializado</b><span>loja de categoria e rede</span></div>
+      <div class="logos"><div><img src="assets/75lab/clientes/boticario.png" alt="O Boticário"></div><div><img src="assets/75lab/clientes/petz.png" alt="Petz"></div><div><img src="assets/75lab/clientes/brastemp.png" alt="Brastemp"></div><div><img src="assets/75lab/clientes/consul.png" alt="Consul"></div><div><img src="assets/75lab/clientes/drogaria-sao-paulo.png" alt="Drogaria São Paulo"></div><div><img src="assets/75lab/clientes/dpsp.png" alt="Grupo DPSP"></div><div><img src="assets/75lab/clientes/loungerie.png" alt="Loungerie"></div><div><img src="assets/75lab/clientes/evino.png" alt="Evino"></div><div><img src="assets/75lab/clientes/grand-cru.png" alt="Grand Cru"></div><div><img src="assets/75lab/clientes/eudora.png" alt="Eudora"></div><div><img src="assets/75lab/clientes/quem-disse-berenice.png" alt="Quem disse, Berenice?"></div><div><img src="assets/75lab/clientes/premierpet.png" alt="PremieRpet"></div><div><img src="assets/75lab/clientes/kelcat.png" alt="Kelcat"></div><div><img src="assets/75lab/clientes/keldog.png" alt="Keldog"></div><div><img src="assets/75lab/clientes/pipicat.png" alt="Pipicat"></div></div></div>
+  </section>
+
+  <section id="cases" class="tela s-cp n" data-tema="claro" data-titulo="Cases de ponto de venda" data-cap="(06) Por que a 75 LAB">
+    <div class="caixa"><h2 class="anima">Grandes marcas já estão <span class="onda t-teal">na loja com a gente.</span></h2>
+      <div class="gr-cp"><figure class="cp amplia" style="--i:0" data-amplia="assets/75lab/cases/cuetara.jpg" data-legenda="Cuétara: display sazonal" data-cursor="Ampliar"><img src="assets/75lab/cases/cuetara.jpg" alt="Cuétara, display sazonal" loading="lazy"><figcaption><b>Cuétara</b>Display sazonal</figcaption></figure><figure class="cp amplia" style="--i:1" data-amplia="assets/75lab/cases/bembrasil-sem-pessoas.jpg" data-legenda="Bem Brasil: ponta de gôndola" data-cursor="Ampliar"><img src="assets/75lab/cases/bembrasil-sem-pessoas.jpg" alt="Bem Brasil, ponta de gôndola" loading="lazy"><figcaption><b>Bem Brasil</b>Ponta de gôndola</figcaption></figure><figure class="cp amplia" style="--i:2" data-amplia="assets/75lab/cases/polenghi.jpg" data-legenda="Polenghi: enxoval de pdv" data-cursor="Ampliar"><img src="assets/75lab/cases/polenghi.jpg" alt="Polenghi, enxoval de pdv" loading="lazy"><figcaption><b>Polenghi</b>Enxoval de PDV</figcaption></figure><figure class="cp amplia" style="--i:3" data-amplia="assets/75lab/cases/lactalis-sem-pessoas.jpg" data-legenda="Lactalis: displays especiais" data-cursor="Ampliar"><img src="assets/75lab/cases/lactalis-sem-pessoas.jpg" alt="Lactalis, displays especiais" loading="lazy"><figcaption><b>Lactalis</b>Displays especiais</figcaption></figure><figure class="cp amplia" style="--i:4" data-amplia="assets/75lab/cases/kelco.jpg" data-legenda="Kelco: displays especiais" data-cursor="Ampliar"><img src="assets/75lab/cases/kelco.jpg" alt="Kelco, displays especiais" loading="lazy"><figcaption><b>Kelco</b>Displays especiais</figcaption></figure><figure class="cp amplia" style="--i:5" data-amplia="assets/75lab/cases/seara.jpg" data-legenda="Seara: ponta de gôndola" data-cursor="Ampliar"><img src="assets/75lab/cases/seara.jpg" alt="Seara, ponta de gôndola" loading="lazy"><figcaption><b>Seara</b>Ponta de gôndola</figcaption></figure></div>
+    </div></section>
+
+  <section id="fim" class="tela s-fim" data-tema="lime" data-titulo="Fale com a gente" data-cap="(06) Por que a 75 LAB">
+    <h2 class="anima">Ideia boa é a que<br><span class="apagada">acontece na loja.</span></h2>
+    <div class="contatos">
+      <div class="ct anima d1"><span class="eyebrow">Comercial e administrativo</span><h3>Daniel Coimbra</h3><p>Diretor Administrativo e Comercial</p>
+        <a href="mailto:daniel.coimbra@75lab.com.br" data-cursor="Escrever"><svg class="ic"><use href="#i-mail"/></svg>daniel.coimbra@75lab.com.br</a><a href="tel:+5511991270939" data-cursor="Ligar"><svg class="ic"><use href="#i-fone"/></svg>11 99127-0939</a></div>
+      <div class="ct anima d2"><span class="eyebrow">Operação e trade</span><h3>Caique Becker</h3><p>Diretor de Operação e Trade Marketing</p>
+        <a href="mailto:caique.becker@75lab.com.br" data-cursor="Escrever"><svg class="ic"><use href="#i-mail"/></svg>caique.becker@75lab.com.br</a><a href="tel:+551150267313" data-cursor="Ligar"><svg class="ic"><use href="#i-fone"/></svg>11 5026-7313</a></div>
+      <div class="ct anima d3"><span class="eyebrow">Criação</span><h3>Mauricio Oliveira</h3><p>Diretor de Criação</p>
+        <a href="mailto:mauricio@75lab.com.br" data-cursor="Escrever"><svg class="ic"><use href="#i-mail"/></svg>mauricio@75lab.com.br</a><a href="tel:+5519991790456" data-cursor="Ligar"><svg class="ic"><use href="#i-fone"/></svg>19 99179-0456</a></div>
+    </div>
+    <div class="acoes anima d4">
+      <a class="botao cheio seta" href="mailto:contato@75lab.com.br?subject=Sap%C3%B3lio%20GC%202027" data-cursor="Escrever">Escreva para a 75 LAB</a>
+      <button class="botao seta" data-ir="capa" data-cursor="Voltar">Voltar ao início</button>
+    </div>
+    <div class="inst anima d5">
+      <div><img src="assets/75lab-black.png" alt="75 LAB"><small>75 LAB Estratégia, Design e Produção Ltda. · CNPJ 55.470.982/0001-77 · IM 351218 · IE 799.908.799.119<br>São Paulo: Av. das Nações Unidas, 12.901, 12º andar · São Paulo · SP · CEP 04578-910<br>São Bernardo do Campo: Rua Jurubatuba, 1.350, cj. 911 · São Bernardo do Campo · SP · CEP 09725-630<br>(11) 5026-7313 · contato@75lab.com.br · 75lab.com.br · @setecincolab</small></div>
+      <div class="bid">Bombril · Sapólio · GC da categoria 2027<br>dezembro de 2026</div>
+    </div>
+  </section>
+
+  <header id="topo">
+    <div class="marcas">
+      <img class="alp" src="assets/marcas/logo-bombril.webp" alt="Bombril">
+      <span class="x">×</span>
+      <img class="lab m-escuro" src="assets/75lab-lime.png" alt="75 LAB"><img class="lab m-claro" src="assets/75lab-black.png" alt="75 LAB"><img class="lab m-sap" src="assets/img/75lab-branco.png" alt="75 LAB">
+    </div>
+    <div class="dir"><span class="cap" id="capTxt"></span><button id="btnCheia" data-cheia data-cursor="Ampliar" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Tela cheia</button><button id="btnSumario" data-sumario data-cursor="Abrir"><span><i></i><i></i><i></i></span>Sumário</button></div>
+  </header>
+  <footer id="rodape">
+    <span class="assin">75 LAB · Bombril Sapólio · GC 2027</span>
+    <div class="nav"><button id="ant" aria-label="Tela anterior" data-cursor="Voltar">←</button><span id="cont">01</span><button id="prox" aria-label="Próxima tela" data-cursor="Seguir">→</button></div>
+  </footer>
+  <div id="prog"><i></i></div>
+  <nav id="sumario" aria-label="Sumário"><button class="botao mini fechar" data-cursor="Fechar">Fechar ✕</button><h2>Sumário · <span>Sapólio GC 2027</span></h2><ol id="sumLista"></ol></nav>
+  <div class="grao"></div>
 </div></div>
-<script src="assets/sapolio.js?v=090700"></script>
+
+<div id="caixa" role="dialog" aria-label="Imagem ampliada"><button class="fechar" data-cursor="Fechar">Fechar ✕</button><img id="cxImg" alt=""><p id="cxTxt"></p></div>
+<div id="cursor"></div><div id="anel"><span id="anelTxt"></span></div>
+<div id="gire"><img src="assets/75lab-lime.png" alt="75 LAB"><div class="tel"></div><h3>Gire o celular</h3><p>A apresentação foi desenhada na horizontal. Deitado, o celular mostra a tela inteira.</p><button class="botao mini" id="verAssim">Ver assim mesmo</button></div>
+
+<script src="assets/sapolio-v3.js?v=20261209125638"></script>
 </body>
 </html>
