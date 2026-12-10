@@ -8,15 +8,30 @@
     var A = +(g.dataset.arco || 0), p = 0, dir = 1;   /* data-arco: só o arco da frente, ±A quadros (as costas nunca aparecem); vai e volta */
     var lista = []; if (A) { for (var j = -A; j <= A; j++) lista.push((j + n) % n); } else { for (var j2 = 0; j2 < n; j2++) lista.push(j2); }
     var tela = g.closest('.tela'), quadros = [], k = 0, carregados = 0, pedido = false, arrasta = null, ultimo = 0, parado = 0;
-    var nome = function (i) { return base + String(i).padStart(3, '0') + '.webp'; };
+    /* planogramas: marcas [data-painel][data-base] dentro do palco; as abas da tela trocam a base e o quadro atual cruza suave */
+    var marcas = [].slice.call(g.querySelectorAll('[data-painel][data-base]')), bases = [base];
+    marcas.forEach(function (m) { if (bases.indexOf(m.dataset.base) < 0) bases.push(m.dataset.base); });
+    var nome = function (i, b) { return (b || g.dataset.base) + String(i).padStart(3, '0') + '.webp'; };
     function carrega() {
       if (pedido) return; pedido = true;
-      lista.forEach(function (i) {
-        var im = new Image(); im.decoding = 'async';
-        im.onload = im.onerror = function () { carregados++; if (barra) { barra.style.width = (carregados / lista.length * 100) + '%'; if (carregados === lista.length) setTimeout(function () { barra.style.opacity = 0; }, 400); } };
-        im.src = nome(i); quadros[i] = im;
+      bases.forEach(function (b, x) {
+        lista.forEach(function (i) {
+          var im = new Image(); im.decoding = 'async';
+          if (!x) im.onload = im.onerror = function () { carregados++; if (barra) { barra.style.width = (carregados / lista.length * 100) + '%'; if (carregados === lista.length) setTimeout(function () { barra.style.opacity = 0; }, 400); } };
+          im.src = nome(i, b); quadros.push(im);
+        });
       });
     }
+    function troca(b) {
+      if (b === g.dataset.base) return;
+      var f = img.cloneNode(); f.className = 'giro-fant'; f.removeAttribute('alt'); img.parentNode.insertBefore(f, img.nextSibling);
+      g.dataset.base = b; img.src = nome(k);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { f.style.opacity = 0; }); });
+      setTimeout(function () { f.remove(); }, 800);
+    }
+    if (marcas.length && window.MutationObserver) new MutationObserver(function () {
+      marcas.forEach(function (m) { if (m.classList.contains('on')) troca(m.dataset.base); });
+    }).observe(g, { subtree: true, attributes: true, attributeFilter: ['class'] });
     function mostra(i) { if (A) { p = Math.max(-A, Math.min(A, i)); k = (p + n) % n; } else { k = ((i % n) + n) % n; p = k; } img.src = nome(k); }
     function auto() { if (!A) return mostra(p + 1); if (p >= A) dir = -1; else if (p <= -A) dir = 1; mostra(p + dir); }
     function passo(t) {

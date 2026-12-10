@@ -515,3 +515,7 @@ body.sap #anel.sobre{background:#C71422}
 
 /* revisão 10/12: no KV a etiqueta e o contador não cobrem o título da arte (as miniaturas já dizem qual é) */
 .kv-claro .m6-palco figcaption,.kv-claro .m6-n{display:none}
+
+/* display: troca de planograma no giro (quadro anterior some por cima do novo) */
+.giro360 .giro-fant{transition:opacity .6s ease;pointer-events:none;z-index:1}
+.m6-54 .m6-planos{margin-top:4px}
