@@ -299,3 +299,25 @@ script{display:none!important}
 .s-kvs .kv-pts li:hover i{background:var(--sap-cl);color:var(--sap-ink)}
 .s-kvs .kv-gr:has(.kv-pts li:nth-child(1):hover) .pt:nth-of-type(1),.s-kvs .kv-gr:has(.kv-pts li:nth-child(2):hover) .pt:nth-of-type(2),
 .s-kvs .kv-gr:has(.kv-pts li:nth-child(3):hover) .pt:nth-of-type(3),.s-kvs .kv-gr:has(.kv-pts li:nth-child(4):hover) .pt:nth-of-type(4){transform:scale(1.25);background:var(--sap-cl);color:var(--sap-ink)}
+
+/* ---------- TEXTOS DOS STOPPERS E FAIXAS (10/12/2026) ---------- */
+.s-txt .caixa{gap:14px}
+.s-txt .pf{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;border-top:2px solid var(--linha-c)}
+.s-txt .lin{display:grid;grid-template-columns:auto 1fr 1fr;grid-template-rows:auto auto;column-gap:30px;row-gap:12px;align-items:start;padding:12px 0;border-bottom:2px solid var(--linha-c)}
+.s-txt .lin:last-child{border-bottom:0;padding-bottom:0}
+.s-txt figure{margin:0;cursor:zoom-in;transition:transform .25s}
+.s-txt figure img{display:block;filter:drop-shadow(0 5px 9px rgba(7,18,38,.16))}
+.s-txt figure:hover{transform:translateY(-3px)}
+.s-txt .stp{grid-row:1 / 3;grid-column:1}
+.s-txt .stp img{height:174px;width:auto}
+.s-txt .reg{grid-row:1;grid-column:2;align-self:center}
+.s-txt .reg img{width:93.4%;height:auto}
+.s-txt .meta{grid-row:1;grid-column:3;align-self:center;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(7,18,38,.62)}
+.s-txt .meta b{color:var(--ink);margin-right:10px}
+.s-txt .fx{grid-row:2}
+.s-txt .fx img{width:100%;height:auto}
+.s-txt .ler{grid-row:2;grid-column:3;align-self:stretch;background:#fff;border:2px solid var(--linha-c);padding:12px 18px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.s-txt .ler .eyebrow{color:var(--sap-azul)}
+.s-txt .ler ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px;line-height:1.35}
+.s-txt .ler b{display:inline-block;min-width:76px;font-family:var(--titulo);font-weight:900;text-transform:uppercase;font-size:17px;letter-spacing:.01em;color:var(--sap-ink)}
+.s-txt .nota{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:rgba(7,18,38,.6)}
