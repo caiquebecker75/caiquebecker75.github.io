@@ -5,27 +5,30 @@
   'use strict';
   document.querySelectorAll('.giro360').forEach(function (g) {
     var n = +g.dataset.n, base = g.dataset.base, img = g.querySelector('img'), barra = g.querySelector('.carga');
+    var A = +(g.dataset.arco || 0), p = 0, dir = 1;   /* data-arco: só o arco da frente, ±A quadros (as costas nunca aparecem); vai e volta */
+    var lista = []; if (A) { for (var j = -A; j <= A; j++) lista.push((j + n) % n); } else { for (var j2 = 0; j2 < n; j2++) lista.push(j2); }
     var tela = g.closest('.tela'), quadros = [], k = 0, carregados = 0, pedido = false, arrasta = null, ultimo = 0, parado = 0;
     var nome = function (i) { return base + String(i).padStart(3, '0') + '.webp'; };
     function carrega() {
       if (pedido) return; pedido = true;
-      for (var i = 0; i < n; i++) (function (i) {
+      lista.forEach(function (i) {
         var im = new Image(); im.decoding = 'async';
-        im.onload = im.onerror = function () { carregados++; if (barra) { barra.style.width = (carregados / n * 100) + '%'; if (carregados === n) setTimeout(function () { barra.style.opacity = 0; }, 400); } };
+        im.onload = im.onerror = function () { carregados++; if (barra) { barra.style.width = (carregados / lista.length * 100) + '%'; if (carregados === lista.length) setTimeout(function () { barra.style.opacity = 0; }, 400); } };
         im.src = nome(i); quadros[i] = im;
-      })(i);
+      });
     }
-    function mostra(i) { k = ((i % n) + n) % n; img.src = nome(k); }
+    function mostra(i) { if (A) { p = Math.max(-A, Math.min(A, i)); k = (p + n) % n; } else { k = ((i % n) + n) % n; p = k; } img.src = nome(k); }
+    function auto() { if (!A) return mostra(p + 1); if (p >= A) dir = -1; else if (p <= -A) dir = 1; mostra(p + dir); }
     function passo(t) {
       if (tela.classList.contains('ativa')) {
         carrega();
-        if (!arrasta && t - parado > 1600 && t - ultimo > 115 && carregados >= n * .6) { ultimo = t; mostra(k + 1); }
+        if (!arrasta && t - parado > 1600 && t - ultimo > 115 && carregados >= lista.length * .6) { ultimo = t; auto(); }
       }
       requestAnimationFrame(passo);
     }
     requestAnimationFrame(passo);
     function xDe(e) { return e.touches ? e.touches[0].clientX : e.clientX; }
-    function inicio(e) { e.stopPropagation(); carrega(); arrasta = { x: xDe(e), k: k }; g.classList.add('arrastando'); }
+    function inicio(e) { e.stopPropagation(); carrega(); arrasta = { x: xDe(e), k: p }; g.classList.add('arrastando'); }
     function move(e) {
       if (!arrasta) return; e.stopPropagation(); if (e.cancelable && e.touches) e.preventDefault();
       var dx = xDe(e) - arrasta.x, px = g.getBoundingClientRect().width / 36;   /* meia largura = meia volta */
@@ -83,7 +86,7 @@
 /* Display em vídeo: a etapa acende conforme o vídeo anda; clicar numa etapa leva o vídeo até ela. */
 (function () {
   'use strict';
-  document.querySelectorAll('.s-dvid').forEach(function (t) {
+  document.querySelectorAll('.s-dvid, .s-kvid').forEach(function (t) {
     var v = t.querySelector('video'), bs = [].slice.call(t.querySelectorAll('.fases button')), ts = bs.map(function (b) { return +b.dataset.t; });
     function marca() { var c = v.currentTime, k = 0; ts.forEach(function (x, i) { if (c >= x - 0.05) k = i; }); bs.forEach(function (b, i) { b.classList.toggle('on', i === k); }); }
     v.addEventListener('timeupdate', marca); v.addEventListener('seeked', marca);
@@ -97,3 +100,34 @@
     marca();
   });
 })();
+
+/* peças de gôndola (10/12/2026): a miniatura ativa (o motor de abas troca com → e ←) diz qual peça está aberta;
+   a aba da esquerda abre a primeira opção da peça. O contador do palco mostra a opção dentro da peça. */
+document.querySelectorAll('.s-pg').forEach(function (t) {
+  var ths = Array.prototype.slice.call(t.querySelectorAll('.pg-ths [data-aba]')), n = t.querySelector('.pg-n'), base = t.querySelector('.pg-base');
+  if (!ths.length || !base) return;
+  function marca() {
+    var b = ths.filter(function (x) { return x.classList.contains('on'); })[0] || ths[0], g = b.closest('.pg-g');
+    var irm = Array.prototype.slice.call(g.querySelectorAll('[data-aba]')), dd = function (v) { return (v < 10 ? '0' : '') + v; };
+    if (t.dataset.g !== g.dataset.g) t.dataset.g = g.dataset.g;
+    if (n) n.textContent = dd(irm.indexOf(b) + 1) + ' / ' + dd(irm.length);
+  }
+  new MutationObserver(marca).observe(base, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  t.querySelectorAll('.pg-lista button').forEach(function (bt) {
+    bt.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var p = t.querySelector('.pg-g[data-g="' + bt.dataset.g + '"] [data-aba]'); if (p) p.click();
+    });
+  });
+  marca();
+});
+
+/* contador do palco (KV, lâmina): opção ativa / total, seguindo as miniaturas que o motor de abas troca com → e ← */
+document.querySelectorAll('.tela .m6-n').forEach(function (n) {
+  var t = n.closest('.tela'), ths = Array.prototype.slice.call(t.querySelectorAll('.m6-ths [data-aba]'));
+  if (!ths.length) return;
+  var dd = function (v) { return (v < 10 ? '0' : '') + v; };
+  function marca() { var i = ths.findIndex(function (b) { return b.classList.contains('on'); }); n.textContent = dd(Math.max(0, i) + 1) + ' / ' + dd(ths.length); }
+  new MutationObserver(marca).observe(t.querySelector('.m6-ths'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+  marca();
+});
