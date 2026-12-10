@@ -1,0 +1,187 @@
+/* SAV044 · Polenghi Profissional · tema por cima da base do Sapólio
+   VOZ: técnica e calorosa, como o transformador fala. IDEIA: a qualidade que ele já conhece chega aos cremes.
+   COR: petróleo 316 C no fundo, vermelho Polenghi como destaque, verde do escudo só em detalhes, creme no papel.
+   TIPO: Afacad nos títulos (como o KV), Inter no texto, Space Mono nos rótulos do modelo 75 LAB. */
+.tela.sap{--titulo:'Afacad','Space Grotesk',sans-serif;--corpo:'Inter','Space Grotesk',system-ui,sans-serif;--vd:#00A44B;--az:#336BB7;--vm:#C71422;font-family:var(--corpo)}
+.tela.sap :is(h1,h2,h3,.num,.specs b,.tab td:first-child,.et b,.kv-pts b,figcaption b,.cota-box .nc,.legenda h3,.s-xloja figcaption b,.cp figcaption b){text-transform:none;font-weight:700;letter-spacing:-.015em}
+.tela.sap .t-lime{color:#FF4A4A}.tela.sap .t-teal{color:#C71422}
+.tela.sap[data-tema=claro] .eyebrow{color:#0E525A}
+.tela.sap[data-tema=escuro] .eyebrow{color:#FF6B6B}
+#stage.sap #rodape .nav button:hover,#stage.sap #btnSumario:hover,#stage.sap #btnCheia:hover{background:#C71422;color:#fff;border-color:#C71422}
+body.sap #anel.sobre{background:#C71422}
+#topo .alp{height:46px;width:auto}
+#topo .marcas img.cl-claro{display:none}
+#stage.t-claro #topo .marcas img.cl-escuro,#stage.t-lime #topo .marcas img.cl-escuro{display:none}
+#stage.t-claro #topo .marcas img.cl-claro,#stage.t-lime #topo .marcas img.cl-claro{display:block}
+.tela.sap .botao.cheio{background:#C71422;border-color:#C71422;color:#fff}
+
+/* capa */
+.s-capa.sap{background:#062E33}
+.s-capa.sap .foto{left:0;background:url(img/capa-polenghi.webp) 50% 50%/cover}
+.s-capa.sap .veu{background:linear-gradient(90deg,rgba(4,30,34,.75) 0%,rgba(4,30,34,.35) 40%,rgba(4,30,34,0) 58%)}
+.s-capa.sap .texto{top:170px;width:700px}
+.s-capa.sap h1{font-size:86px;line-height:.98;margin:20px 0 24px}
+.s-capa.sap h1 span{color:#FF4A4A}
+.s-capa.sap .botao.cheio{background:#C71422;color:#fff;border-color:#C71422}
+.s-capa.sap .botao.cheio:hover,.s-capa.sap .botao:hover{background:#fff;color:#04282C;border-color:#04282C;box-shadow:3px 3px 0 #04282C}
+.s-capa.sap .marquee{background:#C71422;color:#fff}
+.s-capa.sap .marquee span::after{color:#fff}
+.s-capa .selo-novo{position:absolute;left:850px;top:116px;z-index:3;background:#C71422;color:#FFE14D;font:700 30px/1 'Afacad',sans-serif;padding:12px 22px 10px;border-radius:999px;transform:rotate(-6deg);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+
+/* capítulos: 9 */
+.s-cap .trilha-cap{grid-template-columns:repeat(9,1fr)}
+.s-cap .trilha-cap span{font-size:10px}
+
+/* lançamento */
+.s-lanc .caixa{display:grid!important;grid-template-columns:1.05fr 1fr;gap:64px!important;align-items:center}
+.s-lanc .esq{display:flex;flex-direction:column;gap:16px}
+.s-lanc .packs{display:flex;gap:22px;align-items:flex-end;margin-top:10px}
+.s-lanc .packs img{height:300px;width:auto;filter:drop-shadow(0 18px 20px rgba(0,0,0,.4))}
+.s-lanc .tres strong{display:block;font-family:var(--titulo);font-weight:700;font-size:24px;line-height:1.1;margin-bottom:4px;opacity:1}
+.s-lanc .tres b.vm{color:#FF4A4A}.s-lanc .tres b:not(.vm):not(.pt){color:#8FB4F0}.s-lanc .tres b.pt{color:#fff}
+.s-lanc h2{font-size:64px!important;line-height:1}
+.s-lanc .lead{font-size:19px;line-height:1.55;opacity:.88;margin-top:18px}
+.s-lanc .tres{display:flex;flex-direction:column;border-top:2px solid var(--linha-e)}
+.s-lanc .tres div{display:grid;grid-template-columns:130px 1fr;gap:20px;align-items:center;padding:22px 0;border-bottom:2px solid var(--linha-e)}
+.s-lanc .tres b{font-family:var(--titulo);font-weight:700;font-size:56px;line-height:1}
+.s-lanc .tres span{font-size:16px;line-height:1.45;opacity:.86}
+
+/* KV conjunto: a proporção do KV */
+.s-kvs .kvf{width:960px;aspect-ratio:2363/1329}
+.s-kvs .kv-pts b{text-transform:none}
+.s-kvs .pt{background:#C71422}
+.s-kvs .kv-pts i{background:#04282C;border-color:#FF4A4A}
+/* KVs individuais */
+.kv2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.kv2 figure{margin:0;display:flex;flex-direction:column;gap:14px;cursor:zoom-in}
+.kv2 .im{aspect-ratio:2363/1329;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .3s}
+.kv2 figure:hover .im{transform:translateY(-4px)}
+.kv2 img{width:100%;height:100%;object-fit:cover;display:block}
+.kv2 figcaption{font-size:15px;line-height:1.5;opacity:.88}
+.kv2 figcaption b{display:flex;align-items:center;gap:10px;font-family:var(--titulo);font-weight:700;font-size:30px;line-height:1;margin-bottom:6px;text-transform:none}
+.tag-pc{font:700 14px/1 var(--mono);padding:6px 8px 5px;color:#fff}
+.tag-pc.az{background:#336BB7}.tag-pc.vm{background:#C71422}.tag-pc.pt{background:#0E525A}
+
+/* caminhos */
+.cam{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.cam .c{background:#fff;border:2px solid var(--linha-c);display:flex;flex-direction:column;overflow:hidden}
+.cam .c.conj{border-color:#0E525A}
+.cam .topo-c{background:#073A40;color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.cam .topo-c h3{font-size:38px;line-height:1}
+.cam .topo-c small{font:700 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#FF8A8A;text-align:right}
+.cam .pecas{display:flex;gap:12px;align-items:center;padding:20px 22px 14px}
+.cam .pecas img.kv{height:136px;width:auto;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.cam .pecas img.wb{height:112px;width:auto;margin-left:-40px;align-self:flex-end;position:relative;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+.cam .pecas p{font-size:14.5px;line-height:1.45;margin:0 0 0 6px;opacity:.85}
+.cam .pecas p b{font-weight:600}
+.cam ul{list-style:none;margin:10px 0 0;padding:0 22px 18px;display:flex;flex-direction:column;gap:9px;font-size:15.5px;line-height:1.4}
+.cam li{display:grid;grid-template-columns:130px 1fr;gap:12px;border-top:1px solid var(--linha-c);padding-top:11px}
+.cam li b{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#0E525A;padding-top:3px}
+.cam .quando{margin:6px 22px 20px;background:#F4F1EA;padding:12px 14px;font-size:14.5px;line-height:1.45;border-left:3px solid #C71422}
+
+/* enxoval leve: três opções */
+.s-mod .mod .quadro.kit3{background:#F4F1EA;display:block}
+.kit3 .troca{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;padding:30px;align-items:center}
+.kit3 .w{display:grid;place-items:center;height:100%}
+.kit3 .w img{width:100%;height:auto;max-height:100%;object-fit:contain;filter:drop-shadow(0 16px 22px rgba(0,0,0,.25))}
+.kit3 .ph{display:flex;flex-direction:column;gap:14px;align-self:stretch;justify-content:center}
+.ph-c{border:2px dashed rgba(4,40,44,.35);padding:22px;display:flex;flex-direction:column;gap:8px;color:#04282C;background:rgba(255,255,255,.55)}
+.ph-c b{font:700 26px/1 'Afacad',sans-serif}
+.ph-c span{font-size:14px;line-height:1.4;opacity:.75}
+.ph-c i{align-self:flex-start;font:700 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;font-style:normal;background:#04282C;color:#fff;padding:6px 8px 5px}
+.ph-c.ok i{background:#00A44B}
+.s-mod .mod .lado .st{display:inline-block;font:700 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 6px 3px;margin-left:8px;background:#5d7275;color:#fff;vertical-align:2px}
+.s-mod .mod .lado .st.ok{background:#00A44B}
+.s-mod .mod .lado li{margin-bottom:4px}
+
+/* peça por peça em pé: o display */
+.s-pp.vert .pp-gr{grid-template-columns:270px 1fr}
+.s-pp.vert .pp{aspect-ratio:350/840;width:250px;background:#9EA2A3}
+
+/* giro 360 arrastável */
+.giro360{position:relative;flex:none;width:600px;height:100%;background:#969696;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.giro360:active{cursor:grabbing}
+.giro360 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.giro360 .rotulo-v{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(4,40,44,.78);color:#fff;padding:6px 9px;z-index:2}
+.giro360 .carga{position:absolute;left:0;bottom:0;height:3px;background:#C71422;width:0;transition:width .3s;z-index:2}
+.s-xgiro .specs b{color:#FF4A4A}
+
+/* faixas: planograma */
+.quadro.plano{background:#F4F1EA}
+.quadro.plano img{object-fit:contain}
+
+/* montagem e vídeo: lugar pronto */
+.espera{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:repeating-linear-gradient(135deg,#0B444B 0 18px,#093E44 18px 36px);color:#fff;text-align:center;padding:40px}
+.espera b{font:700 40px/1 'Afacad',sans-serif}
+.espera span{font-size:16px;opacity:.82;max-width:520px;line-height:1.5}
+.espera i{font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;font-style:normal;background:#C71422;padding:8px 10px 7px}
+.passos-m{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:2px solid var(--linha-e)}
+.passos-m li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--linha-e);font-size:14.5px;line-height:1.35;opacity:.9}
+.passos-m li i{font:700 12px/1.6 var(--mono);font-style:normal;color:#FF6B6B}
+
+/* realidade aumentada */
+.s-ar2 .caixa{display:grid!important;grid-template-columns:1fr 520px;gap:56px!important;align-items:center}
+.s-ar2 h2{font-size:64px!important;line-height:1}
+.s-ar2 .lead{font-size:18px;line-height:1.55;opacity:.88;margin:18px 0 22px}
+.s-ar2 .qrbox{background:#fff;color:#04282C;padding:26px;display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+.s-ar2 .qrbox img{width:200px;height:200px}
+.s-ar2 .qrbox b{font:700 28px/1 'Afacad',sans-serif;display:block;margin-bottom:8px}
+.s-ar2 .qrbox span{font-size:14px;line-height:1.45;opacity:.8;display:block}
+.s-ar2 .qrbox a{display:inline-block;margin-top:12px;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C71422}
+.s-ar2 .poster{height:640px;display:grid;place-items:center}
+.s-ar2 .poster img{height:100%;width:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.s-ar2 .passos-ar{display:flex;gap:10px;flex-wrap:wrap}
+
+/* sales kit */
+.img-v{position:relative;flex:none;width:640px;height:100%;background:#8f9394;overflow:hidden}
+.img-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.img-v .rotulo-v{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(4,40,44,.78);color:#fff;padding:6px 9px;z-index:2}
+.aviso-k{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.4;background:rgba(255,255,255,.08);border-left:3px solid #C71422;padding:10px 14px}
+
+/* embalagens */
+.s-emb .emb2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.s-emb .e{display:grid;grid-template-columns:240px 1fr;gap:30px;align-items:center}
+.s-emb .e img{height:560px;width:auto;justify-self:center;filter:drop-shadow(0 22px 26px rgba(0,0,0,.28))}
+.s-emb .e h3{font-size:40px;line-height:1;margin-bottom:6px}
+.s-emb .e .pc{font:700 64px/1 'Afacad',sans-serif;margin:10px 0 14px}
+.s-emb .e.cl .pc{color:#336BB7}.s-emb .e.cc .pc{color:#C71422}
+.s-emb .e .pc small{font-size:18px;margin-left:6px;color:#04282C;opacity:.7}
+.s-emb .e ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--linha-c)}
+.s-emb .e li{padding:9px 0;border-bottom:1px solid var(--linha-c);font-size:16px}
+
+/* cases e grade de fotos nas telas da Polenghi */
+.tela.sap .gr-cp .cp figcaption{background:#04282C}
+.tela.sap .gr-cp .cp figcaption b{font-size:20px}
+
+/* fechamento */
+.s-fim .bid{font-weight:600}
+
+/* telas novas: complementos */
+.kv2{align-items:start}
+.cam .quando b{font-weight:700}
+.nota-lado{font-size:13.5px;line-height:1.5;opacity:.7;margin-top:auto;border-top:1px solid var(--linha-e);padding-top:12px}
+[data-tema=claro] .nota-lado{border-color:var(--linha-c)}
+.kit3 .troca{position:absolute;inset:0}
+.kit3 .w{min-height:0}
+/* planogramas lado a lado: a aba acende um */
+.quadro.plano{display:grid!important;grid-template-columns:repeat(3,1fr);gap:18px;padding:18px 26px 12px;align-items:stretch}
+.plano figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.38;transform:scale(.96);transition:opacity .45s,transform .45s;min-height:0}
+.plano figure.on{opacity:1;transform:scale(1)}
+.plano figure img{flex:1;min-height:0;width:100%;object-fit:contain}
+.plano figcaption{font:700 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#04282C;background:#fff;padding:7px 10px 6px}
+.plano figure.on figcaption{background:#C71422;color:#fff}
+/* montagem */
+.s-mont .caixa{flex-direction:row!important;gap:56px!important;align-items:stretch}
+.s-mont .txt{flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.s-mont h2{font-size:60px;line-height:1}
+.s-mont .img-v{width:600px}
+/* realidade aumentada */
+.s-ar2 .caixa{display:flex!important;flex-direction:row!important;gap:56px!important;align-items:stretch}
+.s-ar2 .esq{flex:1;display:flex;flex-direction:column;justify-content:center}
+.s-ar2 .img-v{width:560px}
+/* sales kit */
+.s-kit .img-v{width:600px}
+.s-kit .aviso-k{margin-top:4px}
+/* embalagens */
+.fonte-e{font-size:14px;opacity:.7;line-height:1.5}
+.s-emb .e h3{font-size:40px}
