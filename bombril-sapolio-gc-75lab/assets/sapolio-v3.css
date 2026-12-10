@@ -282,3 +282,20 @@ script{display:none!important}
 .linha-t{margin-top:150px}
 .et b{font-size:32px}
 .et span{font-size:16.5px}
+
+/* ---------- KEY VISUAL (10/12/2026) ---------- */
+.s-kvs .kv-gr{flex:1;min-height:0;display:flex;gap:40px;align-items:center}
+.s-kvs .kvf{position:relative;margin:0;flex:none;width:1000px;aspect-ratio:5828/3223;cursor:zoom-in;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.s-kvs .kvf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.s-kvs .pt,.s-kvs .kv-pts i{font-style:normal;font-family:var(--mono);font-weight:700;font-size:14px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--sap-navy);color:#fff;border:2px solid #fff}
+.s-kvs .pt{position:absolute;margin:-16px 0 0 -16px;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .25s,background .25s,color .25s}
+.s-kvs .kv-pts{list-style:none;margin:0;padding:0;flex:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;border-top:2px solid var(--linha-e)}
+.s-kvs .kv-pts li{display:grid;grid-template-columns:32px 1fr;column-gap:16px;row-gap:6px;padding:16px 0;border-bottom:2px solid var(--linha-e)}
+.s-kvs .kv-pts i{grid-row:span 2;border-color:var(--sap-cl);transition:background .25s,color .25s}
+.s-kvs .kv-pts b{font-family:var(--titulo);font-weight:900;text-transform:uppercase;font-size:28px;line-height:1;color:var(--lime)}
+.s-kvs .kv-pts span{font-size:15px;line-height:1.45;opacity:.86}
+.s-kvs .kv-fim{margin:0;font-size:17px;line-height:1.5;color:rgba(241,245,249,.9);max-width:1180px}
+.s-kvs .kv-fim b{color:var(--lime);font-weight:600}
+.s-kvs .kv-pts li:hover i{background:var(--sap-cl);color:var(--sap-ink)}
+.s-kvs .kv-gr:has(.kv-pts li:nth-child(1):hover) .pt:nth-of-type(1),.s-kvs .kv-gr:has(.kv-pts li:nth-child(2):hover) .pt:nth-of-type(2),
+.s-kvs .kv-gr:has(.kv-pts li:nth-child(3):hover) .pt:nth-of-type(3),.s-kvs .kv-gr:has(.kv-pts li:nth-child(4):hover) .pt:nth-of-type(4){transform:scale(1.25);background:var(--sap-cl);color:var(--sap-ink)}
