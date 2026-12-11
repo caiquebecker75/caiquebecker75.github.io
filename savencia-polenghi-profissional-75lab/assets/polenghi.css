@@ -567,3 +567,8 @@ body.sap #anel.sobre{background:#C71422}
 .cr-m.fim span{margin-left:auto}
 .cr-nota{margin:6px 0 0;max-width:1200px;font-size:15px;line-height:1.5;opacity:.85}
 .cr-nota b{color:#FF8A8A;font-weight:700}
+
+/* 11/12: com o vídeo no palco, as miniaturas somem depois de 2,5 s para não cobrir a base do display; voltam ao passar o mouse */
+@keyframes thsSome{to{opacity:0}}
+.m6-54 .m6-p:has(figure.on video) .m6-ths{animation:thsSome .5s ease 2.5s forwards}
+.m6-54 .m6-p:has(figure.on video):hover .m6-ths{animation:none;opacity:1}
