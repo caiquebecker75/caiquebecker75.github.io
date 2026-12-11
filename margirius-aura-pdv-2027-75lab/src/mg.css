@@ -194,3 +194,4 @@
 /* fundo da página (bordas e cantos) no azul do fundo das telas, não no vinho herdado do molde */
 html{background:var(--ap-vinho2)}
 html:not(.cel) body{background:var(--ap-vinho2)}
+html:not(.cel) #wrap{background:var(--ap-vinho2)}
