@@ -1,0 +1,73 @@
+
+/* ===== v2 (18/11/2026): capa nova com fumaça, KV antes e depois, appeals em loop ===== */
+.capa2{background:var(--am)}
+.capa2 .foto{left:0;width:1600px;height:900px;object-position:center center}
+.capa2 .fumaca{position:absolute;left:850px;top:-60px;width:520px;height:560px;pointer-events:none;filter:blur(.6px);mix-blend-mode:screen}
+.capa2 .texto{left:72px;bottom:120px;width:520px}
+.capa2 .eyebrow{color:var(--vm-2)}
+.capa2 .eyebrow b{color:var(--vm)}
+.capa2 h1{color:#fff;text-shadow:0 3px 0 rgba(150,60,0,.18)}
+.capa2 h1 em{color:var(--vm)!important;text-shadow:none}
+.capa2 .lead{color:var(--ink);opacity:1;font-weight:500}
+.capa2 .botao{color:var(--vm);border-color:var(--vm)}
+.capa2 .marcas .x{color:var(--ink)}
+
+.kvevo{background:var(--paper)}
+.kvevo h2{font-size:56px;max-width:1400px;white-space:nowrap}
+.kvevo h2 em{color:var(--vm)}
+.kvevo .ev-g{position:absolute;left:0;right:0;top:110px;display:grid;grid-template-columns:1fr 56px 1.35fr;align-items:center;gap:18px}
+.kvevo figure{position:relative;margin:0}
+.kvevo figure img{width:100%;height:auto;box-shadow:0 18px 40px rgba(27,10,7,.18)}
+.kvevo .ev-antes img{filter:saturate(.75) brightness(.97)}
+.kvevo .ev-tag{position:absolute;top:-30px;left:0;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.kvevo .ev-depois .ev-tag{color:var(--vm);font-weight:700}
+.kvevo .ev-seta svg{width:44px;height:44px;color:var(--vm)}
+.kvevo .pt{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--vm);color:#fff;font:700 16px/34px var(--mono);text-align:center;font-style:normal;box-shadow:0 0 0 5px rgba(222,39,31,.25);animation:kvpulso 2.2s ease-in-out infinite}
+@keyframes kvpulso{50%{box-shadow:0 0 0 11px rgba(222,39,31,.08)}}
+.kvevo .ev-pontos{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;list-style:none}
+.kvevo .ev-pontos li{border-top:3px solid var(--vm);padding-top:12px}
+.kvevo .ev-pontos b{display:flex;align-items:center;gap:10px;font-size:19px;margin-bottom:6px}
+.kvevo .ev-pontos b i{font:700 13px/26px var(--mono);font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--vm);color:#fff;text-align:center}
+.kvevo .ev-pontos span{font-size:15px;line-height:1.4;opacity:.85}
+
+.kvgif{background:var(--ink)}
+.kvgif .kg-pilha{position:absolute;inset:0}
+.kvgif .kg-pilha img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.kvgif .kg-pilha img.on{visibility:visible}
+.kvgif .kg-leg{position:absolute;right:56px;bottom:46px;background:rgba(27,10,7,.72);padding:10px 16px;color:var(--paper)}
+.kvgif .kg-leg .eyebrow b{color:var(--am)}
+.cel .capa2 .fumaca{display:none}
+.cel .kvevo .ev-g{position:static;grid-template-columns:1fr;margin-top:18px}.cel .kvevo .ev-seta{display:none}
+.cel .kvevo .ev-pontos{position:static;grid-template-columns:1fr 1fr;margin-top:18px}
+.cel .kvgif .kg-pilha{position:relative;height:56vw}
+
+/* v2.1: peças em 3D, balcão em destaque na degustação */
+.pc-3d .peca .arte.a-3d{background:radial-gradient(ellipse at 50% 42%,#fff6dc 0%,#f2e6c6 55%,#d9c9a2 100%);padding:10px}
+.pc-3d .peca .arte.a-3d img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(27,10,7,.25))}
+.pc-3d .peca h3{font-size:19px;line-height:1.05}
+.ativacao .at-img.at-balcao{object-fit:contain;background:radial-gradient(ellipse at 50% 45%,#fff6dc 0%,#efe2bf 70%);padding:14px}
+.plataforma .pl-selos img.selo-novo{height:92px;width:auto;animation:selopulsa 2.8s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes selopulsa{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.07) rotate(-2deg)}}
+
+/* v2.2: uma tela por peça */
+.peca1{background:var(--ink)}
+.peca1 .p1-midia{position:absolute;left:0;top:0;width:900px;height:640px;background:radial-gradient(ellipse at 50% 45%,#fff6dc 0%,#f0e2bd 58%,#cdb98d 100%);display:grid;place-items:center;overflow:hidden}
+.peca1 .p1-main{position:absolute;left:4%;top:3%;width:92%;height:94%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(27,10,7,.28))}
+.peca1 .p1-thumbs{position:absolute;left:0;top:656px;display:flex;gap:10px}
+.peca1 .p1-th{width:96px;height:64px;background:#efe2bf;border:2px solid transparent;padding:3px;cursor:pointer}
+.peca1 .p1-th img{width:100%;height:100%;object-fit:contain}
+.peca1 .p1-th.on{border-color:var(--am)}
+.peca1 .p1-info{position:absolute;left:950px;right:0;top:0;bottom:0;display:flex;flex-direction:column}
+.peca1 .p1-gr{margin-bottom:22px}
+.peca1 .p1-n{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--am)}
+.peca1 h2{font-size:64px;line-height:.95;margin:8px 0 16px}
+.peca1 .p1-res{align-self:flex-start;background:var(--am);color:var(--ink);font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px}
+.peca1 .p1-txt{font-size:18px;line-height:1.45;margin:20px 0 18px;opacity:.92}
+.peca1 .p1-dl{display:grid;grid-template-columns:120px 1fr;border-top:1px solid var(--linha-cl)}
+.peca1 .p1-dl dt,.peca1 .p1-dl dd{padding:9px 0;border-bottom:1px solid var(--linha-cl);font-size:14px}
+.peca1 .p1-dl dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--am);padding-top:12px}
+.peca1 .p1-todas{margin-top:auto;align-self:flex-start}
+.pc-3d .peca[data-ir]{cursor:pointer}
+.cel .peca1 .p1-midia,.cel .peca1 .p1-thumbs,.cel .peca1 .p1-info{position:static;width:100%}
+.cel .peca1 .p1-midia{height:70vw}
+.pecas-t .pc-grupos{grid-template-columns:3fr 4fr 3fr}
