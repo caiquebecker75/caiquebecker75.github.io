@@ -519,3 +519,51 @@ body.sap #anel.sobre{background:#C71422}
 /* display: troca de planograma no giro (quadro anterior some por cima do novo) */
 .giro360 .giro-fant{transition:opacity .6s ease;pointer-events:none;z-index:1}
 .m6-54 .m6-planos{margin-top:4px}
+
+/* ===== R04 (11/12/2026) ===== */
+/* PNG com fundo transparente: a Savencia usa os mockups nas apresentações dela */
+.m6-png,.pg-png{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;margin-top:18px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 18px 9px 13px;transition:background .2s,border-color .2s}
+.m6-png:hover,.pg-png:hover{background:#C71422;border-color:#C71422}
+.m6-png svg,.pg-png svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.m6-png b,.pg-png b{display:block;font:700 11px/1.1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.m6-png small,.pg-png small{display:block;font:400 11px/1.2 var(--mono);letter-spacing:.02em;opacity:.7;margin-top:3px}
+.pg-ficha{grid-template-columns:190px 1fr auto}
+.pg-png{margin:0;align-self:end;padding:8px 14px 8px 11px}
+.pg-png small{display:none}
+/* cronograma */
+.s-crono .cr-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.tela.sap.s-crono h2{font-size:60px;line-height:1;margin:14px 0 0}
+.cr-leg{display:flex;gap:22px;font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding-bottom:8px}
+.cr-leg span{display:flex;align-items:center;gap:8px;opacity:.85}
+.cr-leg i{display:block;width:26px;height:12px;border-radius:3px}
+.cr-leg .lab,.cr-b.lab{background:#F2F1E9}
+.cr-leg .sav,.cr-b.sav{background:#C71422}
+.cr-leg .rec,.cr-b.rec{background:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 5px,rgba(255,255,255,.08) 5px 10px)}
+.cr-gantt{display:grid;grid-template-columns:290px 1fr;margin-top:24px;border-top:1px solid rgba(255,255,255,.2)}
+.cr-l{display:flex;flex-direction:column;justify-content:center;height:54px;border-bottom:1px solid rgba(255,255,255,.1);padding-right:16px}
+.cr-l b{font-family:var(--titulo);font-weight:700;font-size:22px;line-height:1}
+.cr-l small{font:400 11px/1.2 var(--mono);letter-spacing:.04em;opacity:.6;margin-top:5px}
+.cr-t{position:relative;height:54px;border-bottom:1px solid rgba(255,255,255,.1);background:linear-gradient(90deg,rgba(255,255,255,.035),rgba(255,255,255,0))}
+.cr-cab{height:40px;background:none}
+.cr-cab span{position:absolute;top:0;bottom:0;border-left:1px solid rgba(255,255,255,.22);padding:14px 12px 0;font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.8;box-sizing:border-box}
+.cr-b{position:absolute;top:12px;height:30px;border-radius:6px;display:flex;align-items:center;padding:0 12px;box-sizing:border-box;font:700 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;color:#04282C;transform:scaleX(0);transform-origin:left center;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.cr-b.sav{color:#fff}
+.cr-b.feito{background:rgba(255,255,255,.3)}
+.cr-b.feito::after{content:'✓';margin:auto;color:#fff;font-size:15px}
+.s-crono.ativa .cr-b{transform:scaleX(1)}
+.cr-dt{position:absolute;top:21px;font:400 12px/1 var(--mono);letter-spacing:.03em;opacity:.75;white-space:nowrap}
+.cr-hoje{position:absolute;top:8px;height:calc(54px * 7 + 32px);width:2px;margin-left:-1px;background:#FF4A4A;z-index:2;pointer-events:none}
+.cr-hoje em{position:absolute;top:-2px;left:6px;font:700 10px/1 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#FF8A8A}
+.cr-mlab{height:112px;border-bottom:0;justify-content:flex-start;padding-top:22px}
+.cr-marcos{height:112px;border-bottom:0;background:none}
+.cr-m{position:absolute;top:14px;width:190px;margin-left:-9px}
+.cr-m i{display:block;width:16px;height:16px;background:#F2F1E9;transform:rotate(45deg);margin:2px 0 14px 1px}
+.cr-m.manda i{background:#FF4A4A;box-shadow:0 0 0 6px rgba(255,74,74,.25)}
+.cr-m b{display:block;font-family:var(--titulo);font-weight:700;font-size:30px;line-height:1}
+.cr-m small{display:block;font:700 10px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#FF8A8A;margin:6px 0 4px}
+.cr-m span{display:block;font-size:13px;line-height:1.35;opacity:.85;width:182px}
+.cr-m.fim{margin-left:-181px;text-align:right}
+.cr-m.fim i{margin-left:auto;margin-right:1px}
+.cr-m.fim span{margin-left:auto}
+.cr-nota{margin:6px 0 0;max-width:1200px;font-size:15px;line-height:1.5;opacity:.85}
+.cr-nota b{color:#FF8A8A;font-weight:700}
