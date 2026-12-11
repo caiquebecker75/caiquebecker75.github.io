@@ -2566,3 +2566,7 @@ html.cel body{height:auto;overflow:visible;overflow-x:clip;background:var(--pape
 
 /* barra de capítulos removida a pedido do Mauricio (11/12, 17h06) */
 #fio{display:none!important}
+
+/* fundo da página (bordas e cantos) no azul do fundo das telas, não no vinho herdado do molde */
+html{background:var(--ap-vinho2)}
+html:not(.cel) body{background:var(--ap-vinho2)}
