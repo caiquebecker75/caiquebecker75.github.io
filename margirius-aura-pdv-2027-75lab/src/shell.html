@@ -12,7 +12,7 @@
 fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(n){n=(n||'').trim();
 if(n&&n!==v&&new URLSearchParams(location.search).get('v')!==n){var q=new URLSearchParams(location.search);q.set('v',n);location.replace(location.pathname+'?'+q.toString()+location.hash);}}).catch(function(){});})();
 </script>
-<link rel="icon" href="assets/marca/AURA_LOGO_BRANCO.png">
+<link rel="icon" type="image/png" href="assets/marca/MG_FAVICON.png"><link rel="apple-touch-icon" href="assets/marca/MG_APPLE_TOUCH.png">
 <meta name="v2" content="v2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
