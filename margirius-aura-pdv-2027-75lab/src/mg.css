@@ -156,3 +156,34 @@
 .cel .capa6.mg-capa .c6-txt{width:auto}
 .cel .capa6.mg-capa h1{font-size:58px}
 .cel .capa6.mg-capa .c6-veu{background:linear-gradient(180deg,rgba(14,30,38,0) 0,rgba(14,30,38,0) 300px,#173542 470px,#173542 100%)}
+/* transição: fundo branco, MarGirius no azul da marca e 75 LAB preto, com peso equilibrado */
+#wipe .wp-a{background:#2b3b46}
+#wipe .wp-b{background:#fff}
+#wipe .wp-b .par-w{gap:30px}
+#wipe .wp-b .par-w img.mg{height:46px}
+#wipe .wp-b .par-w img.l{height:64px}
+#wipe .wp-b .par-w span{color:#16213b;opacity:.55;font-size:26px}
+/* assinatura no topo da capa */
+.capa6.mg-capa .marcas .par img.bd{height:24px}
+.capa6.mg-capa .marcas .par img.lab{height:22px}
+.capa6.mg-capa .marcas .x{color:#fff;opacity:.8}
+/* tela 3 · KV em fundo branco, texto escuro e título em caixa alta */
+.tela.mg-kv.mg-claro{background:#fff;color:#16212a}
+.mg-claro .marcas .x{color:#16212a;opacity:.5}
+.mg-claro .ap-tag{background:#2b3b46;border:1px solid #2b3b46;color:#fff}
+.mg-claro .ap-eb{color:#3f6b85}
+.mg-kv.mg-claro h2{font-family:var(--aura);font-weight:500;text-transform:uppercase;letter-spacing:.02em;font-size:46px;line-height:1.06;color:#16213b}
+.mg-kv.mg-claro h2 em{font-style:normal;color:#3f6b85}
+.mg-kv.mg-claro .lead{color:#3a4a55}
+.mg-claro .kv-pil li{border-top-color:rgba(43,59,70,.16)}
+.mg-claro .kv-pil b{color:#16212a}
+.mg-claro .kv-pil span{color:#4a5a66}
+.mg-claro .kv-img{box-shadow:0 26px 60px rgba(22,33,42,.22),0 4px 14px rgba(22,33,42,.1)}
+.mg-claro .kv-her span{color:#3f6b85}
+.mg-claro .kv-her b{color:#16212a}
+.mg-claro .kv-her i{color:#4a5a66}
+.mg-claro .fonte{color:#4a5a66}
+[data-fundo="claro"] #fio li.on{background:#2b3b46;color:#fff;border-color:#2b3b46}
+/* títulos em caixa alta no deck inteiro (a tela 2 fica igual à v3) */
+.tela:not(.lab9) h1,.tela:not(.lab9) h2{text-transform:uppercase}
+.capa6.mg-capa h1{font-size:92px}

@@ -167,8 +167,8 @@ PECAS = [
           ('Superfícies', '6 fichas em PS 2 mm: off-white, travertino, carvalho, nogueira, grafite e terracota'),
           ('Acabamento', 'Assinatura em hot stamping prata na luva, alça e fita no verde da marca'), ('Uso', 'Visita a arquiteto, especificador e loja premium')],
       toque=('MALETA-AURA-R02-ABERTURA.mp4', 'Abertura'), fotos=('MALETA', ['M1', 'M2', 'M5'])),
- dict(k='shop', n='07', parte=5, nome='Casa Aura', em='a linha vivida como em casa.', tag='Shop-in-shop', largo=True,
-      grupo='Espaço · 3,6 × 3,0 m',
+ dict(k='shop', n='07', parte=5, nome='Shop in shop Casa Aura', em='a linha vivida como em casa.', tag='Shop in shop', largo=True,
+      grupo='Shop in shop · 3,6 × 3,0 m',
       txt='O ponto de chegada: um canto de loja que se comporta como uma casa. A sala com o sofá virado para a TV, a bancada de especificação com as quatro superfícies, a galeria de parede com as placas em cima e o abastecimento embaixo e, no canto, o totem com o tablet "Casa Aura", que mostra tudo o que está ligado no espaço.',
       dl=[('Medida', '3600 × 3000 mm, altura livre de 2730 mm, piso elevado de 20 mm'), ('Testeira', 'Azul MarGirius #16213b, 600 mm, letra caixa retroiluminada e "Mais que elétrica. Humana."'),
           ('Fundo', 'Ripado com TV de 55" e aura em letra caixa; 4 superfícies com a Aura instalada'),
@@ -277,7 +277,7 @@ def html_enxoval():
     <div class="marcas"><div class="par"><img class="bd" src="assets/marca/MARGIRIUS_WORDMARK_BRANCO.svg" alt="MarGirius"><span class="x">×</span><img class="lab" src="assets/logos/logo-lime.png" alt="Logo 75 LAB"></div><span class="ap-tag">O enxoval</span></div>
     <div class="mg-enx-topo">
       <span class="ap-eb anima">Sete peças, uma linguagem</span>
-      <h2 class="anima d1">Do balcão ao espaço, <em>a mesma Aura.</em></h2>
+      <h2 class="anima d1">Do balcão <em>ao shop in shop.</em></h2>
       <p class="lead anima d2">Seguimos a ordem do briefing e crescemos de escala: começa no balcão, passa pelo chão e pela gôndola, chega na mesa do arquiteto e termina num espaço inteiro.</p>
     </div>
     <div class="mg-ex-g anima d3">{cs}</div>

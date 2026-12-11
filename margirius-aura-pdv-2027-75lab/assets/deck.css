@@ -2297,7 +2297,84 @@ html.cel body{height:auto;overflow:visible;overflow-x:clip;background:var(--pape
 .cel .gd-test img{height:22px!important;width:auto!important}
 .cel .ap-arte.alta,.cel .ap-arte.red{width:auto!important;height:auto!important;max-height:440px;max-width:100%;margin:0 auto;display:block}
 .cel .gd-cab{display:block}.cel .gd-cab span{display:block;margin-top:2px}
-
+/* tela 2 · Quem é a 75 LAB (lab9): regras copiadas do deck.css publicado da v3 */
+/* 02 · quem é a 75 LAB (11/12/2026): sócios em destaque, de/para, números, trabalhos e marcas em esteira */
+.lab9{--lime:#C0EE4E;background:radial-gradient(900px 620px at 80% 40%,rgba(192,238,78,.10),transparent 60%),radial-gradient(700px 500px at 8% 100%,rgba(1,162,144,.10),transparent 65%),#0C0C0F}
+.lab9 .l9-h{position:absolute;left:80px;top:104px;width:820px;margin:0;font-size:60px;line-height:.98;letter-spacing:-.01em}
+.lab9 .l9-h .t-lime{display:block;color:var(--lime)}
+/* de/para */
+.lab9 .l9-de{position:absolute;left:80px;top:262px;width:820px;display:grid;gap:10px}
+.lab9 .l9-lin{position:relative;display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px}
+.lab9 .l9-rot{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(242,241,233,.7)}
+.lab9 .lab .l9-rot{color:var(--lime)}
+.lab9 .l9-seq{display:flex;gap:5px}
+.lab9 .l9-seq span{flex:1;text-align:center;font-family:var(--titulo);font-weight:900;font-size:17px;text-transform:uppercase;padding:10px 4px;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%,11px 50%)}
+.lab9 .trad .l9-seq span{background:rgba(242,241,233,.06);color:rgba(242,241,233,.66)}
+.lab9 .trad .l9-seq .x{background:rgba(232,65,44,.22);color:#ff8a78}
+.lab9 .lab .l9-seq span{background:rgba(192,238,78,.16);color:#F2F1E9}
+.lab9 .lab .l9-seq .ok{background:var(--lime);color:#0C0C0F;box-shadow:0 0 28px rgba(192,238,78,.45)}
+.lab9 .l9-risco{position:absolute;left:162px;right:0;top:50%;height:3px;margin-top:-1px;background:#E8412C;border-radius:2px}
+/* números */
+.lab9 .l9-num{position:absolute;left:80px;top:392px;width:820px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(242,241,233,.14);border-bottom:1px solid rgba(242,241,233,.14)}
+.lab9 .l9-num>div{padding:18px 18px 16px;border-left:1px solid rgba(242,241,233,.1)}
+.lab9 .l9-num>div:first-child{border-left:0;padding-left:0}
+.lab9 .l9-num b{display:block;font-family:var(--titulo);font-weight:900;font-size:62px;line-height:.9;color:var(--lime);letter-spacing:-.02em;margin-bottom:10px}
+.lab9 .l9-num>div>span{display:block;font-size:14px;line-height:1.35;color:rgba(242,241,233,.8)}
+/* esteiras */
+.lab9 .l9-tag{position:absolute;z-index:3;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--lime);color:#0C0C0F;padding:5px 9px}
+.lab9 .l9-trilho{display:flex;gap:10px;width:max-content;animation:l9corre 70s linear infinite}
+.lab9 .l9-trab{position:absolute;left:80px;width:820px;top:568px;height:150px;overflow:hidden;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
+.lab9 .l9-trab .l9-tag{left:0;top:0}
+.lab9 .l9-trab .l9-trilho{padding-top:22px}
+.lab9 .l9-trab img{height:128px;width:auto;border-radius:4px;display:block;filter:saturate(1.05)}
+.lab9 .l9-marcas{position:absolute;left:0;right:0;top:748px;height:84px;background:#F2F1E9;overflow:hidden}
+.lab9 .l9-marcas .l9-tag{left:80px;top:50%;transform:translateY(-50%);background:#0C0C0F;color:var(--lime);padding:9px 12px;max-width:236px;line-height:1.35;box-shadow:24px 0 22px 10px #F2F1E9}
+.lab9 .l9-esteira{position:absolute;left:330px;right:0;top:0;bottom:0;display:flex;align-items:center;overflow:hidden}
+.lab9 .l9-marcas .l9-trilho{gap:46px;align-items:center;animation-duration:80s}
+.lab9 .l9-marcas img{height:44px;width:auto;max-width:130px;object-fit:contain;display:block}
+.lab9 .fonte{bottom:22px;color:rgba(242,241,233,.55)}
+/* sócios */
+.lab9 .l9-duo{position:absolute;left:920px;top:84px;width:680px;height:664px}
+.lab9 .l9-75{position:absolute;left:30px;top:-110px;font-family:var(--titulo);font-weight:900;font-size:600px;line-height:1;letter-spacing:-.05em;color:rgba(192,238,78,.035);-webkit-text-stroke:3px rgba(192,238,78,.5);user-select:none}
+.lab9 .l9-luz{position:absolute;left:150px;top:120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(192,238,78,.30),rgba(192,238,78,.06) 55%,transparent 70%);filter:blur(6px)}
+.lab9 .l9-foto{position:absolute;left:96px;bottom:0;height:640px;width:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+.lab9 .l9-p{position:absolute;width:214px;padding:12px 14px 13px;background:rgba(12,12,15,.82);border:1px solid rgba(192,238,78,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lab9 .l9-p b{display:flex;align-items:baseline;gap:5px;font-family:var(--titulo);font-weight:900;font-size:44px;line-height:.9;color:var(--lime)}
+.lab9 .l9-p b small{font-size:18px;text-transform:uppercase}
+.lab9 .l9-p h3{margin:8px 0 2px;font-family:var(--titulo);font-weight:900;font-size:22px;line-height:1;text-transform:uppercase;color:#F2F1E9}
+.lab9 .l9-p em{display:block;font-style:normal;font-family:var(--mono);font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--lime);margin-bottom:6px}
+.lab9 .l9-p p{margin:0;font-size:13px;line-height:1.4;color:rgba(242,241,233,.82)}
+.lab9 .l9-p.dan{left:-14px;top:392px}
+.lab9 .l9-p.cai{right:2px;top:14px;width:198px}
+.lab9 .l9-fita{position:absolute;left:40px;right:40px;bottom:26px;text-align:center;font-family:var(--titulo);font-weight:900;font-size:21px;text-transform:uppercase;background:var(--lime);color:#0C0C0F;padding:9px 12px;transform:rotate(-1.5deg);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.lab9 .l9-fita i{font-style:normal;opacity:.55}
+.tela.v.lab9 .l9-p[data-a],.tela.v.ativa.lab9 .l9-p[data-a]{clip-path:none!important}
+/* celular */
+.cel .lab9 .l9-duo,.cel .lab9 .l9-h,.cel .lab9 .l9-de,.cel .lab9 .l9-num,.cel .lab9 .l9-trab,.cel .lab9 .l9-marcas{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:auto!important;margin-top:16px}
+.cel .lab9 .l9-duo{height:430px;overflow:hidden}
+.cel .lab9 .l9-75{font-size:300px;right:0;top:0}
+.cel .lab9 .l9-luz{left:10%;top:60px;width:300px;height:300px}
+.cel .lab9 .l9-foto{left:50%!important;margin-left:-175px;height:410px;width:350px!important;max-width:none!important}
+.cel .lab9 .l9-trilho{width:max-content!important;max-width:none!important}
+.cel .lab9 .l9-trilho img{flex:none;max-width:none!important}
+.cel .lab9 .l9-marcas .l9-trilho img{width:auto!important;max-width:130px!important}
+.cel .lab9 .l9-p{display:none}
+.cel .lab9 .l9-fita{font-size:15px;left:6px;right:6px;bottom:8px}
+.cel .lab9 .l9-h{font-size:34px}
+.cel .lab9 .l9-lin{grid-template-columns:1fr}
+.cel .lab9 .l9-seq{flex-wrap:wrap}
+.cel .lab9 .l9-seq span{flex:1 1 40%;font-size:15px}
+.cel .lab9 .l9-risco{display:none}
+.cel .lab9 .l9-num{grid-template-columns:1fr 1fr}
+.cel .lab9 .l9-num>div{padding:14px 10px;border-left:0}
+.cel .lab9 .l9-num b{font-size:44px}
+.cel .lab9 .l9-trab{height:130px}
+.cel .lab9 .l9-trab img{height:100px}
+.cel .lab9 .l9-marcas{height:auto;padding:12px 0}
+.cel .lab9 .l9-marcas .l9-tag{position:static!important;transform:none;display:inline-block;margin:0 12px 10px;box-shadow:none;max-width:none}
+.cel .lab9 .l9-esteira{position:relative;left:auto;height:60px}
+.pdf .lab9 .l9-trilho{animation:none}
+@keyframes l9corre{to{transform:translateX(-50%)}}
 /* ===== MarGirius Aura (MAR001, 11/12/2026): o molde do deck 75 LAB na cor do KV. Verde-cinza #2b3b46, branco e o azul-gelo da luz do KV ===== */
 :root{--ap-vinho:#2b3b46;--ap-vinho2:#16212a;--ap-vm:#4d6e83;--ap-am:#a9d3ee;--mg:#2b3b46;--mg-az:#16213b;--mg-tx:#dbe5eb;--mg-tx2:#f3f7f9;--aura:'Jost','Barlow',Arial,sans-serif}
 .tela.ap{background:radial-gradient(1200px 760px at 72% 18%,#3a4f5d 0%,var(--ap-vinho) 46%,var(--ap-vinho2) 100%);color:var(--mg-tx2)}
@@ -2455,3 +2532,34 @@ html.cel body{height:auto;overflow:visible;overflow-x:clip;background:var(--pape
 .cel .capa6.mg-capa .c6-txt{width:auto}
 .cel .capa6.mg-capa h1{font-size:58px}
 .cel .capa6.mg-capa .c6-veu{background:linear-gradient(180deg,rgba(14,30,38,0) 0,rgba(14,30,38,0) 300px,#173542 470px,#173542 100%)}
+/* transição: fundo branco, MarGirius no azul da marca e 75 LAB preto, com peso equilibrado */
+#wipe .wp-a{background:#2b3b46}
+#wipe .wp-b{background:#fff}
+#wipe .wp-b .par-w{gap:30px}
+#wipe .wp-b .par-w img.mg{height:46px}
+#wipe .wp-b .par-w img.l{height:64px}
+#wipe .wp-b .par-w span{color:#16213b;opacity:.55;font-size:26px}
+/* assinatura no topo da capa */
+.capa6.mg-capa .marcas .par img.bd{height:24px}
+.capa6.mg-capa .marcas .par img.lab{height:22px}
+.capa6.mg-capa .marcas .x{color:#fff;opacity:.8}
+/* tela 3 · KV em fundo branco, texto escuro e título em caixa alta */
+.tela.mg-kv.mg-claro{background:#fff;color:#16212a}
+.mg-claro .marcas .x{color:#16212a;opacity:.5}
+.mg-claro .ap-tag{background:#2b3b46;border:1px solid #2b3b46;color:#fff}
+.mg-claro .ap-eb{color:#3f6b85}
+.mg-kv.mg-claro h2{font-family:var(--aura);font-weight:500;text-transform:uppercase;letter-spacing:.02em;font-size:46px;line-height:1.06;color:#16213b}
+.mg-kv.mg-claro h2 em{font-style:normal;color:#3f6b85}
+.mg-kv.mg-claro .lead{color:#3a4a55}
+.mg-claro .kv-pil li{border-top-color:rgba(43,59,70,.16)}
+.mg-claro .kv-pil b{color:#16212a}
+.mg-claro .kv-pil span{color:#4a5a66}
+.mg-claro .kv-img{box-shadow:0 26px 60px rgba(22,33,42,.22),0 4px 14px rgba(22,33,42,.1)}
+.mg-claro .kv-her span{color:#3f6b85}
+.mg-claro .kv-her b{color:#16212a}
+.mg-claro .kv-her i{color:#4a5a66}
+.mg-claro .fonte{color:#4a5a66}
+[data-fundo="claro"] #fio li.on{background:#2b3b46;color:#fff;border-color:#2b3b46}
+/* títulos em caixa alta no deck inteiro (a tela 2 fica igual à v3) */
+.tela:not(.lab9) h1,.tela:not(.lab9) h2{text-transform:uppercase}
+.capa6.mg-capa h1{font-size:92px}

@@ -56,8 +56,9 @@
   window.__pdfEstado=function(k){const t=telas[atual];grupos.filter(s=>t.contains(s.g)).forEach(st=>{st.para();st.mostra(Math.min(k,st.bts.length-1));});};
 
   const wipe=$('#wipe');let trocando=false;
-  function ir(n){
+  function ir(n,aba){
     n=Math.max(0,Math.min(total-1,n));if(n===atual||trocando)return;
+    window.__abaEntrada=aba||'ini';
     if(atual<0||modoPdf||html.classList.contains('cel')||matchMedia('(prefers-reduced-motion:reduce)').matches){troca(n);return;}
     trocando=true;const cap=telas[n].classList.contains('cap');
     wipe.classList.remove('vai','capitulo');void wipe.offsetWidth;wipe.classList.toggle('capitulo',cap);wipe.classList.add('vai');stage.classList.add('cine');
@@ -85,8 +86,12 @@
   }
   function mostrarFala(){const r=telas[atual].querySelector('aside.roteiro');fala.textContent=r?r.textContent.trim():'';fala.classList.toggle('on',verFala&&!!fala.textContent);}
 
-  $('#ant').addEventListener('click',e=>{e.stopPropagation();ir(atual-1);});
-  $('#prox').addEventListener('click',e=>{e.stopPropagation();ir(atual+1);});
+  /* telas com abas (giro, acende ao toque, fotos, grupos de fotos): avançar passa por cada aba antes de trocar de tela; voltar entra na tela anterior pela última aba */
+  const abasDe=t=>[].slice.call(t.querySelectorAll('.m6-modos .m6-bt'));
+  function avanca(){if(trocando)return;const bs=atual>=0?abasDe(telas[atual]):[];const k=bs.findIndex(b=>b.classList.contains('on'));if(bs.length>1&&k>=0&&k<bs.length-1){bs[k+1].click();return;}ir(atual+1,'ini');}
+  function volta(){if(trocando)return;const bs=atual>=0?abasDe(telas[atual]):[];const k=bs.findIndex(b=>b.classList.contains('on'));if(bs.length>1&&k>0){bs[k-1].click();return;}ir(atual-1,'fim');}
+  $('#ant').addEventListener('click',e=>{e.stopPropagation();volta();});
+  $('#prox').addEventListener('click',e=>{e.stopPropagation();avanca();});
   /* data-ir: número da tela ou o nome em data-tela */
   const alvo=v=>{const k=telas.findIndex(t=>t.dataset.tela===v);if(k>=0)return k;return /^[+-]/.test(v)?atual+(+v):+v;};
   $$('[data-ir]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();ir(alvo(b.dataset.ir));}));
@@ -111,15 +116,15 @@
   addEventListener('keydown',e=>{
     if(caixa.classList.contains('aberta')){if(e.key==='Escape')caixa.classList.remove('aberta');return;}
     if(sum.classList.contains('aberto')){if(e.key==='Escape'||e.key==='m'||e.key==='M')sum.classList.remove('aberto');return;}
-    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();ir(atual+1);}
-    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();ir(atual-1);}
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();avanca();}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();volta();}
     else if(e.key==='Home')ir(0);else if(e.key==='End')ir(total-1);
     else if('nNrR'.includes(e.key)&&e.key.length===1){verFala=!verFala;mostrarFala();}
     else if(e.key==='m'||e.key==='M')sum.classList.add('aberto');
   });
   /* toque: deslizar */
   let x0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
-  addEventListener('touchend',e=>{if(x0===null||html.classList.contains('cel'))return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)ir(dx<0?atual+1:atual-1);x0=null;});
+  addEventListener('touchend',e=>{if(x0===null||html.classList.contains('cel'))return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60){if(dx<0)avanca();else volta();}x0=null;});
 
   /* cursor em dois tons, visível sobre amarelo, vermelho, fotos e fundo escuro */
   if(matchMedia('(pointer:fine)').matches&&!modoPdf){
@@ -237,7 +242,7 @@ document.querySelectorAll('.kg-pilha').forEach(function(pi){
     pl.addEventListener('pointerup',solta);pl.addEventListener('pointercancel',solta);
     ['click','touchstart','touchend'].forEach(function(ev){pl.addEventListener(ev,para,{passive:true});});
     if(pdf)return;
-    quandoAtiva(sec,function(){ativo=true;tUlt=0;if(!bts.length)return;if(!modo)escolhe(bts[0].dataset.modo,bts[0].dataset.grupo);else escolhe(modo,grupo);
+    quandoAtiva(sec,function(){ativo=true;tUlt=0;if(!bts.length)return;var b0=window.__abaEntrada==='fim'?bts[bts.length-1]:bts[0];escolhe(b0.dataset.modo,b0.dataset.grupo);
         Object.keys(seqs).forEach(function(m,i){setTimeout(function(){if(ativo)seqs[m].s.carrega();},1200+i*1500);});raf=requestAnimationFrame(loop);},
       function(){ativo=false;cancelAnimationFrame(raf);icone(false);paraVid();});
   });
