@@ -2563,3 +2563,6 @@ html.cel body{height:auto;overflow:visible;overflow-x:clip;background:var(--pape
 /* títulos em caixa alta no deck inteiro (a tela 2 fica igual à v3) */
 .tela:not(.lab9) h1,.tela:not(.lab9) h2{text-transform:uppercase}
 .capa6.mg-capa h1{font-size:92px}
+
+/* barra de capítulos removida a pedido do Mauricio (11/12, 17h06) */
+#fio{display:none!important}
