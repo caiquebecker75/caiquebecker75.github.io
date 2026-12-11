@@ -141,3 +141,18 @@
 #wipe .wp-b img{filter:none}
 .mg-vazio{background:radial-gradient(120% 90% at 50% 40%,#eef1f3 0%,#d6dde2 100%);z-index:3;text-align:center;padding:0 40px}
 .mg-vazio span{font-size:12px;opacity:.75}
+.ap3d .m6-th[hidden]{display:none!important}
+/* capa no molde da v3 */
+.capa6.mg-capa{background:#173542}
+.capa6.mg-capa .c6-bg{inset:-2%;background:url(../assets/mg/capa.webp) 62% center/cover no-repeat}
+.capa6.mg-capa .c6-veu{background:linear-gradient(90deg,rgba(14,30,38,.9) 0%,rgba(14,30,38,.62) 24%,rgba(14,30,38,0) 42%),linear-gradient(0deg,rgba(14,30,38,.5),rgba(14,30,38,0) 28%)}
+.capa6.mg-capa .c6-txt{width:640px}
+.capa6.mg-capa .eyebrow{color:#dfe8ee}
+.capa6.mg-capa .eyebrow b,.capa6.mg-capa h1 em{color:var(--ap-am)}
+.capa6.mg-capa h1{font-family:var(--titulo);font-size:104px}
+.capa6.mg-capa .lead{color:#dfe8ee;max-width:520px}
+.capa6.mg-capa .botao.cheio{background:var(--ap-am);color:#12202a;border-color:var(--ap-am)}
+.capa6.mg-capa .botao.leve{color:#fff;border-color:rgba(255,255,255,.45)}
+.cel .capa6.mg-capa .c6-txt{width:auto}
+.cel .capa6.mg-capa h1{font-size:58px}
+.cel .capa6.mg-capa .c6-veu{background:linear-gradient(180deg,rgba(14,30,38,0) 0,rgba(14,30,38,0) 300px,#173542 470px,#173542 100%)}

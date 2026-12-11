@@ -150,13 +150,15 @@ PECAS = [
           ('Mídia', 'TV profissional de 32" com o KV em loop por pendrive, acesso por trás'),
           ('Abastecimento', '6 nichos iluminados com caixas kraft por família e 11 produtos expostos'), ('Onde', 'Cabeceira de gôndola de home center, de 0,90 a 1,25 m')],
       toque=('PONTA-ACENDE-AO-TOQUE.mp4', 'Acende ao toque'), fotos=('PONTA', ['P1', 'P3', 'P4'])),
- dict(k='gondola', n='05', parte=3, nome='Enxoval de gôndola', em='a Aura em toda prateleira.', tag='Peças leves',
-      grupo='Gôndola · Faixa, testeira e stopper',
-      txt='Para a linha ser achada também na gôndola regular. A faixa em L corre na canaleta de cada prateleira com as placas saltando acima dela, a testeira recortada marca os dois módulos lá de cima e os stoppers, recortados e impressos frente e verso, saem perpendiculares para parar o olhar de quem vem pelo corredor.',
-      dl=[('Faixa L', 'Na canaleta de preço, com as placas Aura saltando acima da prateleira'), ('Testeira', 'Recortada, cobrindo os 2 módulos no topo da gôndola'),
-          ('Stopper', '150 × 350 mm, recortado, frente e verso, preso na canaleta'), ('Material', 'PS impresso e recortado; aplica sem ferramenta'),
-          ('Onde', 'Gôndola de elétrica, ao lado da ponta Aura')],
-      fotos=('GONDOLA', None)),
+ dict(k='gondola', n='05', parte=3, nome='Peças leves de gôndola', em='a Aura em toda prateleira.', tag='Peças leves',
+      grupo='Gôndola · Testeira, faixa em L e stopper',
+      txt='Para a linha ser achada também na gôndola regular, três peças leves que se aplicam sem ferramenta. A testeira marca o topo da gôndola, a faixa em L deita a aba no topo da prateleira e solta as placas recortadas acima dela, e o stopper, recortado e com frente e verso diferentes, sai perpendicular da canaleta para parar o olhar de quem vem pelo corredor.',
+      dl=[('Testeira', 'Peça única de 1990 × 385 mm em PS 3 mm, faca especial só na foto da direita'),
+          ('Faixa em L', '970 × 123 mm por módulo, aba de 60 mm deitada no topo, placas recortadas saltando'),
+          ('Stopper', '150 × 350 mm, recortado, frente e verso diferentes, preso na canaleta por clip'),
+          ('Material', 'PS impresso e recortado; aplica sem ferramenta'), ('Onde', 'Gôndola de elétrica, ao lado da ponta Aura')],
+      grupos=[('t', 'Testeira', ['T1', 'T2', 'T3']), ('f', 'Faixa em L', ['F1', 'F2', 'F3']), ('s', 'Stopper', ['S1', 'S2', 'S3'])],
+      fotos=('PECAS_LEVES', None)),
  dict(k='maleta', n='06', parte=4, nome='Maleta de especificação', em='a Aura na mesa do arquiteto.', tag='Especificação',
       grupo='Especificação · Arquiteto e lojista',
       txt='Uma caixa-livro rígida, com luva e alça de couro. Abre como um livro: na base, três placas Aura sobre acrílico cristal e a ficha de superfície que corre por baixo, trocando a parede atrás da placa. Na tampa, o fichário com seis superfícies e, por dentro, a assinatura completa do KV.',
@@ -184,7 +186,15 @@ def converte():
         if P.get('ilha'): inf['ilha'] = quadros(os.path.join(AN, P['ilha'][0]), k, 'i', P['ilha'][1], P['ilha'][2])
         if P.get('toque'): inf['video'] = video(os.path.join(EV, P['toque'][0]), P['toque'][0])
         pasta, ordem = P['fotos']
-        fs = fotos_shop() if k == 'shop' else fotos_gondola() if k == 'gondola' else fotos_de(pasta, ordem)
+        gr = []
+        if P.get('grupos'):
+            fs = []
+            for g, nm, cods in P['grupos']:
+                novos = [f for f in fotos_de(pasta, cods, extra=False) if f not in fs]
+                fs += novos; gr += [g] * len(novos)
+        else:
+            fs = fotos_shop() if k == 'shop' else fotos_de(pasta, ordem)
+        with open(os.path.join(d, 'grupos.json'), 'w') as fh: json.dump(gr, fh)
         W, H = (1600, 900) if P.get('largo') else (1200, 960)
         for f in glob.glob(os.path.join(d, 'f[0-9]*.webp')): os.remove(f)
         for i, f in enumerate(fs): foto(f, os.path.join(d, 'f%d.webp' % i), W, H)
@@ -215,10 +225,16 @@ def html_peca(P, total):
     if ng: modos.append(('giro', 'Giro', 'g', ng))
     if ni: modos.append(('ilha', 'Ilha 360', 'i', ni))
     if vid: modos.append(('video', P['toque'][1], '', 0))
-    if nf: modos.append(('fotos', 'Fotos', '', nf))
-    bts = ''.join('<button class="m6-bt%s" data-modo="%s">%s</button>' % (' on' if i == 0 else '', m, nm) for i, (m, nm, l, n) in enumerate(modos))
-    seqs = ''.join('<div class="m6-seq" data-modo="%s" data-base="assets/mg/%s/%s" data-n="%d" data-loop></div>' % (m, k, l, n) for m, nm, l, n in modos if l)
-    ths = ''.join('<button class="m6-th%s" data-src="assets/mg/%s/f%d.webp"><img src="assets/mg/%s/f%d-p.webp" alt="" loading="lazy"></button>' % (' on' if i == 0 else '', k, i, k, i) for i in range(nf))
+    gj = os.path.join(M, k, 'grupos.json')
+    gr = json.load(open(gj)) if P.get('grupos') and os.path.exists(gj) else []
+    gr = gr[:nf] if len(gr) >= nf else []
+    if nf and gr:
+        for g, nm, cods in P['grupos']:
+            if g in gr: modos.append(('fotos', nm, '', nf, g))
+    elif nf: modos.append(('fotos', 'Fotos', '', nf))
+    bts = ''.join('<button class="m6-bt%s" data-modo="%s"%s>%s</button>' % (' on' if i == 0 else '', md[0], ' data-grupo="%s"' % md[4] if len(md) > 4 else '', md[1]) for i, md in enumerate(modos))
+    seqs = ''.join('<div class="m6-seq" data-modo="%s" data-base="assets/mg/%s/%s" data-n="%d" data-loop></div>' % (m, k, l, n) for m, nm, l, n, *_ in modos if l)
+    ths = ''.join('<button class="m6-th%s"%s data-src="assets/mg/%s/f%d.webp"><img src="assets/mg/%s/f%d-p.webp" alt="" loading="lazy"></button>' % (' on' if i == 0 else '', ' data-grupo="%s"' % gr[i] if gr else '', k, i, k, i) for i in range(nf))
     v = '<video class="m6-vid" data-src="%s" muted playsinline loop preload="none"></video>' % vid if vid else ''
     dl = ''.join('<dt>%s</dt><dd>%s</dd>' % (a, b) for a, b in P['dl'])
     g0 = 'assets/mg/%s/g000.webp' % k if ng else ('assets/mg/%s/f0.webp' % k if nf else 'assets/mg/kv.webp')

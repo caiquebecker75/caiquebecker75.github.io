@@ -205,7 +205,7 @@ document.querySelectorAll('.kg-pilha').forEach(function(pi){
     var ctx=cv.getContext('2d'),carga=pl.querySelector('.m6-carga i'),bts=[].slice.call(pl.querySelectorAll('.m6-bt'));
     var seqs={};[].forEach.call(pl.querySelectorAll('.m6-seq'),function(d){seqs[d.dataset.modo]={s:Seq(d.dataset.base,+d.dataset.n),loop:d.hasAttribute('data-loop')};});
     var mont=pl.querySelector('.m6-mont'),rg=mont&&mont.querySelector('input'),play=mont&&mont.querySelector('.m6-play'),ets=mont?[].slice.call(mont.querySelectorAll('.m6-et button')):[];
-    var modo=null,raf=0,ativo=false,fi=0,tUlt=0,tocando=false,dir=1,arr=null,pausaAte=0,ultimo=-1,vid=pl.querySelector('.m6-vid');
+    var modo=null,grupo=null,raf=0,ativo=false,fi=0,tUlt=0,tocando=false,dir=1,arr=null,pausaAte=0,ultimo=-1,vid=pl.querySelector('.m6-vid');
     function paraVid(){if(vid&&!vid.paused)vid.pause();}
     function desenha(s,i){i=Math.max(0,Math.min(s.n-1,Math.round(i)));var j=i;while(j>=0&&!s.pronto(j))j--;if(j<0)return;if(j===ultimo)return;ultimo=j;ctx.drawImage(s.ims[j],0,0,900,720);}
     function marcaEt(s){if(!ets.length)return;var u=fi/(s.n-1),k=-1;ets.forEach(function(b,i){if(u+1e-6>=+b.dataset.t)k=i;});ets.forEach(function(b,i){b.classList.toggle('on',i===k);b.classList.toggle('feito',i<k);});if(rg)rg.value=Math.round(fi);}
@@ -217,15 +217,15 @@ document.querySelectorAll('.kg-pilha').forEach(function(pi){
         desenha(s,fi);marcaEt(s);}}
     function progresso(s){if(modo&&seqs[modo]&&seqs[modo].s===s){carga.style.width=(s.ok/s.n*100)+'%';pl.classList.toggle('pronto',s.ok>=s.n);}}
     Object.keys(seqs).forEach(function(m){seqs[m].s.cb.push(progresso);});
-    function escolhe(m){modo=m;ultimo=-1;bts.forEach(function(b){b.classList.toggle('on',b.dataset.modo===m);});
+    function escolhe(m,g){modo=m;grupo=g||null;ultimo=-1;bts.forEach(function(b){b.classList.toggle('on',b.dataset.modo===m&&(b.dataset.grupo||null)===grupo);});
       pl.classList.remove('giro','ilha','mont','fotos','seq','pronto','video');pl.classList.add(m);
       if(m==='video'&&vid){if(!vid.src)vid.src=vid.dataset.src;vid.currentTime=0;var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){});return;}
       paraVid();
-      if(m==='fotos'){var th=pl.querySelector('.m6-th.on')||pl.querySelector('.m6-th');if(th)img.src=th.dataset.src;return;}
+      if(m==='fotos'){var tt=[].slice.call(pl.querySelectorAll('.m6-th'));tt.forEach(function(x){x.hidden=!!grupo&&x.dataset.grupo!==grupo;});var vis=tt.filter(function(x){return !x.hidden;});var th=vis.filter(function(x){return x.classList.contains('on');})[0]||vis[0];if(th){tt.forEach(function(x){x.classList.toggle('on',x===th);});img.src=th.dataset.src;}return;}
       var q=seqs[m];if(!q)return;pl.classList.add('seq');q.s.carrega();progresso(q.s);
       if(q.loop){fi=0;}else{fi=0;dir=1;icone(true);}
       desenha(q.s,fi);}
-    bts.forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();escolhe(b.dataset.modo);});});
+    bts.forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();escolhe(b.dataset.modo,b.dataset.grupo);});});
     [].forEach.call(pl.querySelectorAll('.m6-th'),function(b){b.addEventListener('click',function(e){e.stopPropagation();[].forEach.call(pl.querySelectorAll('.m6-th'),function(x){x.classList.toggle('on',x===b);});img.src=b.dataset.src;});});
     if(rg){rg.addEventListener('input',function(e){e.stopPropagation();icone(false);fi=+rg.value;});rg.addEventListener('click',para);rg.addEventListener('pointerdown',para);}
     if(play)play.addEventListener('click',function(e){e.stopPropagation();var s=seqs.mont.s;if(tocando){icone(false);return;}if(fi>=s.n-1)fi=0;dir=1;icone(true);});
@@ -237,7 +237,7 @@ document.querySelectorAll('.kg-pilha').forEach(function(pi){
     pl.addEventListener('pointerup',solta);pl.addEventListener('pointercancel',solta);
     ['click','touchstart','touchend'].forEach(function(ev){pl.addEventListener(ev,para,{passive:true});});
     if(pdf)return;
-    quandoAtiva(sec,function(){ativo=true;tUlt=0;if(!bts.length)return;if(!modo)escolhe(bts[0].dataset.modo);else escolhe(modo);
+    quandoAtiva(sec,function(){ativo=true;tUlt=0;if(!bts.length)return;if(!modo)escolhe(bts[0].dataset.modo,bts[0].dataset.grupo);else escolhe(modo,grupo);
         Object.keys(seqs).forEach(function(m,i){setTimeout(function(){if(ativo)seqs[m].s.carrega();},1200+i*1500);});raf=requestAnimationFrame(loop);},
       function(){ativo=false;cancelAnimationFrame(raf);icone(false);paraVid();});
   });

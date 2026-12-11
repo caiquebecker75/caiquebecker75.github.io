@@ -6,7 +6,7 @@
 <title>MarGirius × 75 LAB · Linha Aura no PDV 2027</title>
 <meta name="description" content="Projeto de PDV da 75 LAB para a linha MarGirius Aura em 2027: KV, displays de balcão, display de chão, ponta de gôndola, enxoval de gôndola, maleta de especificação e shop-in-shop.">
 <meta name="robots" content="noindex">
-<meta name="versao" id="versaoDeck" content="20261211164405">
+<meta name="versao" id="versaoDeck" content="20261211165110">
 <script>
 (function(){var v=document.getElementById('versaoDeck').content;
 fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(n){n=(n||'').trim();
@@ -17,7 +17,7 @@ if(n&&n!==v&&new URLSearchParams(location.search).get('v')!==n){var q=new URLSea
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/deck.css?v=20261211164405">
+<link rel="stylesheet" href="assets/deck.css?v=20261211165110">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -27,11 +27,18 @@ if(n&&n!==v&&new URLSearchParams(location.search).get('v')!==n){var q=new URLSea
 <symbol id="i-mao" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.3 14a1.6 1.6 0 0 1 2.6-1.8L9 15"/></symbol>
 </svg>
 <div id="wrap"><div id="stage">
-  <!-- 01 · capa: a capa do Mauricio (ESTUDOS/CAPA.psd, convertida para sRGB por fonte/mg.py) -->
-  <section class="tela ap mg-capa" data-tela="capa" data-parte="1" data-titulo="Capa · MarGirius Aura" data-capitulo="Abertura">
-    <div class="mg-capa-bg" role="img" aria-label="Capa MarGirius Aura · PDV 2027"></div>
-    <button class="botao cheio seta mg-comecar anima d4" data-ir="2">Começar</button>
-    <aside class="roteiro" hidden>Este é o projeto de PDV da 75 LAB para a linha Aura da MarGirius em 2027. Vamos apresentar o KV e depois as peças, na ordem do briefing: começamos pelos dois displays de balcão e crescemos de escala até o shop-in-shop.</aside>
+  <!-- 01 · capa no molde da v3: texto à esquerda sobre o véu verde-cinza, a arte CAPA (ESTUDOS/CAPA.psd, em sRGB por fonte/mg.py) à direita -->
+  <section class="tela ap capa6 mg-capa" data-tela="capa" data-parte="1" data-titulo="Capa · MarGirius Aura" data-capitulo="Abertura">
+    <div class="c6-bg mg-capa-bg" role="img" aria-label="Linha Aura: placas Branco Siena, Carbon Black e Níquel com a luz do KV"></div>
+    <div class="c6-veu" aria-hidden="true"></div>
+    <div class="marcas"><div class="par"><img class="bd" src="assets/marca/MARGIRIUS_WORDMARK_BRANCO.svg" alt="MarGirius"><span class="x">×</span><img class="lab" src="assets/logos/logo-lime.png" alt="Logo 75 LAB"></div></div>
+    <div class="c6-txt">
+      <span class="eyebrow anima"><b>(PDV 2027)</b> MarGirius · Linha Aura</span>
+      <h1 class="anima d1">Do balcão <em>ao espaço.</em></h1>
+      <p class="lead anima d2">Sete peças para a linha Aura no ponto de venda: dois displays de balcão, coluna galeria, ponta de gôndola, peças leves de gôndola, maleta de especificação e o espaço Casa Aura. Tudo em 3D em escala real, na cor da marca, com a luz que acende ao toque.</p>
+      <div class="c6-acoes anima d4"><button class="botao cheio seta" data-ir="2">Começar</button><button class="botao leve" data-ir="shop">Ver o espaço</button></div>
+    </div>
+    <aside class="roteiro" hidden>Este é o projeto de PDV da 75 LAB para a linha Aura da MarGirius em 2027. São sete peças, do balcão ao espaço: os dois displays de balcão, a coluna galeria, a ponta de gôndola, as peças leves de gôndola, a maleta de especificação e o espaço Casa Aura. Tudo em 3D em escala real, na cor da marca, com a luz que acende ao toque. Vamos apresentar o KV e depois as peças, na ordem do briefing.</aside>
   </section>
 
   <!-- 02 · quem é a 75 LAB (uma tela, molde da casa) -->
@@ -97,7 +104,7 @@ if(n&&n!==v&&new URLSearchParams(location.search).get('v')!==n){var q=new URLSea
       <h2 class="anima d1">Do balcão ao espaço, <em>a mesma Aura.</em></h2>
       <p class="lead anima d2">Seguimos a ordem do briefing e crescemos de escala: começa no balcão, passa pelo chão e pela gôndola, chega na mesa do arquiteto e termina num espaço inteiro.</p>
     </div>
-    <div class="mg-ex-g anima d3"><button class="mg-ex" data-ir="essencial"><img src="assets/mg/essencial/f0.webp" alt="" loading="lazy"><span class="n">01</span><b>Aura Essencial</b><span>Display de balcão · V1</span></button><button class="mg-ex" data-ir="galeria"><img src="assets/mg/galeria/f0.webp" alt="" loading="lazy"><span class="n">02</span><b>Aura Galeria</b><span>Display de balcão · V2</span></button><button class="mg-ex" data-ir="coluna"><img src="assets/mg/coluna/f0.webp" alt="" loading="lazy"><span class="n">03</span><b>Coluna galeria</b><span>Display de chão</span></button><button class="mg-ex" data-ir="ponta"><img src="assets/mg/ponta/f0.webp" alt="" loading="lazy"><span class="n">04</span><b>Ponta de gôndola</b><span>Ponta de gôndola</span></button><button class="mg-ex" data-ir="gondola"><img src="assets/mg/gondola/f0.webp" alt="" loading="lazy"><span class="n">05</span><b>Enxoval de gôndola</b><span>Peças leves</span></button><button class="mg-ex" data-ir="maleta"><img src="assets/mg/maleta/f0.webp" alt="" loading="lazy"><span class="n">06</span><b>Maleta de especificação</b><span>Especificação</span></button><button class="mg-ex" data-ir="shop"><img src="assets/mg/shop/f0.webp" alt="" loading="lazy"><span class="n">07</span><b>Casa Aura</b><span>Shop-in-shop</span></button></div>
+    <div class="mg-ex-g anima d3"><button class="mg-ex" data-ir="essencial"><img src="assets/mg/essencial/f0.webp" alt="" loading="lazy"><span class="n">01</span><b>Aura Essencial</b><span>Display de balcão · V1</span></button><button class="mg-ex" data-ir="galeria"><img src="assets/mg/galeria/f0.webp" alt="" loading="lazy"><span class="n">02</span><b>Aura Galeria</b><span>Display de balcão · V2</span></button><button class="mg-ex" data-ir="coluna"><img src="assets/mg/coluna/f0.webp" alt="" loading="lazy"><span class="n">03</span><b>Coluna galeria</b><span>Display de chão</span></button><button class="mg-ex" data-ir="ponta"><img src="assets/mg/ponta/f0.webp" alt="" loading="lazy"><span class="n">04</span><b>Ponta de gôndola</b><span>Ponta de gôndola</span></button><button class="mg-ex" data-ir="gondola"><img src="assets/mg/kv.webp" alt="" loading="lazy"><span class="n">05</span><b>Peças leves de gôndola</b><span>Peças leves</span></button><button class="mg-ex" data-ir="maleta"><img src="assets/mg/maleta/f0.webp" alt="" loading="lazy"><span class="n">06</span><b>Maleta de especificação</b><span>Especificação</span></button><button class="mg-ex" data-ir="shop"><img src="assets/mg/shop/f0.webp" alt="" loading="lazy"><span class="n">07</span><b>Casa Aura</b><span>Shop-in-shop</span></button></div>
     <aside class="roteiro" hidden>São sete peças com uma linguagem só. Começamos pelos dois displays de balcão, o Essencial e o Galeria, passamos pela coluna galeria de chão, pela ponta de gôndola e pelo enxoval de gôndola, chegamos na maleta de especificação e terminamos no shop-in-shop Casa Aura.</aside>
   </section>
 
@@ -185,25 +192,25 @@ if(n&&n!==v&&new URLSearchParams(location.search).get('v')!==n){var q=new URLSea
     <aside class="roteiro" hidden>Ponta de gôndola. Fica de pé sozinha na frente da cabeceira e não depende da gôndola de cada rede: funciona em qualquer loja, sem adaptação. No balcão de travertino, o console com touch e dimmer reais acende os grupos de LED. A TV de 32" roda o KV em loop e, embaixo, seis nichos iluminados guardam as caixas por família. Medida: 1200 × 500 × 2200 mm, com a testeira. Estrutura: mDF em laca verde-cinza e rodapé de aço no mesmo tom; desmonta em corpo e testeira. Interação: touch 3 botões e dimmer ligados direto em 3 grupos de LED 24 V, sem hub e sem internet.</aside>
   </section>
 
-  <!-- Peça 05 · Enxoval de gôndola (gerada por fonte/mg.py) -->
-  <section class="tela ap ap3d mg-peca" data-tela="gondola" data-parte="3" data-titulo="Peças leves · Enxoval de gôndola" data-capitulo="As peças">
+  <!-- Peça 05 · Peças leves de gôndola (gerada por fonte/mg.py) -->
+  <section class="tela ap ap3d mg-peca" data-tela="gondola" data-parte="3" data-titulo="Peças leves · Peças leves de gôndola" data-capitulo="As peças">
     <div class="marcas"><div class="par"><img class="bd" src="assets/marca/MARGIRIUS_WORDMARK_BRANCO.svg" alt="MarGirius"><span class="x">×</span><img class="lab" src="assets/logos/logo-lime.png" alt="Logo 75 LAB"></div><span class="ap-tag">Peça 05 de 07 · Peças leves</span></div>
     <div class="m6-palco anima d1" data-palco>
-      <img class="m6-img" src="assets/mg/gondola/f0.webp" alt="Enxoval de gôndola em 3D" draggable="false">
+      <img class="m6-img" src="assets/mg/kv.webp" alt="Peças leves de gôndola em 3D" draggable="false">
       
-      <div class="m6-fotos"><button class="m6-th on" data-src="assets/mg/gondola/f0.webp"><img src="assets/mg/gondola/f0-p.webp" alt="" loading="lazy"></button><button class="m6-th" data-src="assets/mg/gondola/f1.webp"><img src="assets/mg/gondola/f1-p.webp" alt="" loading="lazy"></button><button class="m6-th" data-src="assets/mg/gondola/f2.webp"><img src="assets/mg/gondola/f2-p.webp" alt="" loading="lazy"></button><button class="m6-th" data-src="assets/mg/gondola/f3.webp"><img src="assets/mg/gondola/f3-p.webp" alt="" loading="lazy"></button></div>
+      <div class="m6-fotos"></div>
       <div class="m6-dica"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>Arraste para girar</div>
-      <div class="m6-modos"><button class="m6-bt on" data-modo="fotos">Fotos</button></div>
+      <div class="m6-modos"></div><div class="mg-vazio"><b>Em produção</b><span>As artes chegaram e o 3D está renderizando.</span></div>
       <div class="m6-carga"><i></i></div>
     </div>
     <div class="m6-info">
-      <span class="m6-gr anima">Gôndola · Faixa, testeira e stopper</span>
-      <h2 class="anima d1">Enxoval de gôndola, <em>a Aura em toda prateleira.</em></h2>
-      <p class="anima d2">Para a linha ser achada também na gôndola regular. A faixa em L corre na canaleta de cada prateleira com as placas saltando acima dela, a testeira recortada marca os dois módulos lá de cima e os stoppers, recortados e impressos frente e verso, saem perpendiculares para parar o olhar de quem vem pelo corredor.</p>
-      <dl class="m6-dl anima d3"><dt>Faixa L</dt><dd>Na canaleta de preço, com as placas Aura saltando acima da prateleira</dd><dt>Testeira</dt><dd>Recortada, cobrindo os 2 módulos no topo da gôndola</dd><dt>Stopper</dt><dd>150 × 350 mm, recortado, frente e verso, preso na canaleta</dd><dt>Material</dt><dd>PS impresso e recortado; aplica sem ferramenta</dd><dt>Onde</dt><dd>Gôndola de elétrica, ao lado da ponta Aura</dd></dl>
+      <span class="m6-gr anima">Gôndola · Testeira, faixa em L e stopper</span>
+      <h2 class="anima d1">Peças leves de gôndola, <em>a Aura em toda prateleira.</em></h2>
+      <p class="anima d2">Para a linha ser achada também na gôndola regular, três peças leves que se aplicam sem ferramenta. A testeira marca o topo da gôndola, a faixa em L deita a aba no topo da prateleira e solta as placas recortadas acima dela, e o stopper, recortado e com frente e verso diferentes, sai perpendicular da canaleta para parar o olhar de quem vem pelo corredor.</p>
+      <dl class="m6-dl anima d3"><dt>Testeira</dt><dd>Peça única de 1990 × 385 mm em PS 3 mm, faca especial só na foto da direita</dd><dt>Faixa em L</dt><dd>970 × 123 mm por módulo, aba de 60 mm deitada no topo, placas recortadas saltando</dd><dt>Stopper</dt><dd>150 × 350 mm, recortado, frente e verso diferentes, preso na canaleta por clip</dd><dt>Material</dt><dd>PS impresso e recortado; aplica sem ferramenta</dd><dt>Onde</dt><dd>Gôndola de elétrica, ao lado da ponta Aura</dd></dl>
     </div>
     <p class="fonte">3D em escala real, com os produtos Aura modelados pelas medidas oficiais e a cor da marca conferida no render. Medidas confirmadas no projeto executivo.</p>
-    <aside class="roteiro" hidden>Enxoval de gôndola. Para a linha ser achada também na gôndola regular. A faixa em L corre na canaleta de cada prateleira com as placas saltando acima dela, a testeira recortada marca os dois módulos lá de cima e os stoppers, recortados e impressos frente e verso, saem perpendiculares para parar o olhar de quem vem pelo corredor. Faixa L: na canaleta de preço, com as placas Aura saltando acima da prateleira. Testeira: recortada, cobrindo os 2 módulos no topo da gôndola. Stopper: 150 × 350 mm, recortado, frente e verso, preso na canaleta.</aside>
+    <aside class="roteiro" hidden>Peças leves de gôndola. Para a linha ser achada também na gôndola regular, três peças leves que se aplicam sem ferramenta. A testeira marca o topo da gôndola, a faixa em L deita a aba no topo da prateleira e solta as placas recortadas acima dela, e o stopper, recortado e com frente e verso diferentes, sai perpendicular da canaleta para parar o olhar de quem vem pelo corredor. Testeira: peça única de 1990 × 385 mm em PS 3 mm, faca especial só na foto da direita. Faixa em L: 970 × 123 mm por módulo, aba de 60 mm deitada no topo, placas recortadas saltando. Stopper: 150 × 350 mm, recortado, frente e verso diferentes, preso na canaleta por clip.</aside>
   </section>
 
   <!-- Peça 06 · Maleta de especificação (gerada por fonte/mg.py) -->
@@ -233,7 +240,7 @@ if(n&&n!==v&&new URLSearchParams(location.search).get('v')!==n){var q=new URLSea
     <div class="m6-palco anima d1" data-palco>
       <img class="m6-img" src="assets/mg/shop/f0.webp" alt="Casa Aura em 3D" draggable="false">
       
-      <div class="m6-fotos"><button class="m6-th on" data-src="assets/mg/shop/f0.webp"><img src="assets/mg/shop/f0-p.webp" alt="" loading="lazy"></button><button class="m6-th" data-src="assets/mg/shop/f1.webp"><img src="assets/mg/shop/f1-p.webp" alt="" loading="lazy"></button><button class="m6-th" data-src="assets/mg/shop/f2.webp"><img src="assets/mg/shop/f2-p.webp" alt="" loading="lazy"></button><button class="m6-th" data-src="assets/mg/shop/f3.webp"><img src="assets/mg/shop/f3-p.webp" alt="" loading="lazy"></button></div>
+      <div class="m6-fotos"><button class="m6-th on" data-src="assets/mg/shop/f0.webp"><img src="assets/mg/shop/f0-p.webp" alt="" loading="lazy"></button><button class="m6-th" data-src="assets/mg/shop/f1.webp"><img src="assets/mg/shop/f1-p.webp" alt="" loading="lazy"></button><button class="m6-th" data-src="assets/mg/shop/f2.webp"><img src="assets/mg/shop/f2-p.webp" alt="" loading="lazy"></button><button class="m6-th" data-src="assets/mg/shop/f3.webp"><img src="assets/mg/shop/f3-p.webp" alt="" loading="lazy"></button><button class="m6-th" data-src="assets/mg/shop/f4.webp"><img src="assets/mg/shop/f4-p.webp" alt="" loading="lazy"></button><button class="m6-th" data-src="assets/mg/shop/f5.webp"><img src="assets/mg/shop/f5-p.webp" alt="" loading="lazy"></button><button class="m6-th" data-src="assets/mg/shop/f6.webp"><img src="assets/mg/shop/f6-p.webp" alt="" loading="lazy"></button></div>
       <div class="m6-dica"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>Arraste para girar</div>
       <div class="m6-modos"><button class="m6-bt on" data-modo="fotos">Fotos</button></div>
       <div class="m6-carga"><i></i></div>
@@ -301,6 +308,6 @@ if(n&&n!==v&&new URLSearchParams(location.search).get('v')!==n){var q=new URLSea
 </div></div>
 <div id="caixa" role="dialog" aria-label="Imagem ampliada"><button class="fechar">Fechar</button><img id="cxImg" alt=""></div>
 <div id="cursor"></div><div id="anel"></div>
-<script src="assets/deck.js?v=20261211164405"></script>
+<script src="assets/deck.js?v=20261211165110"></script>
 </body>
 </html>
