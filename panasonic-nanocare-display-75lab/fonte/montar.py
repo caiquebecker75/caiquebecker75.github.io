@@ -130,7 +130,7 @@ T.append('''<section id="comparativo" class="tela v2-split n" data-tema="claro" 
       <div>%s</div><div>%s</div><div>%s</div>
     </div></div></section>''' % (fig('premium-3q-esq', 'Versão Premium'), fig('medium-3q-esq', 'Versão Medium'), fig('lowcost-3q-esq', 'Versão LowCost')))
 # ---------------------------------------------------------------- 04 · do 3D à loja
-T.append(cap('04', 'Do 3D à loja', 'A peça já nasce pensada para ser fabricada, ligada e reposta.', ['Como é construída', 'Próximos passos']))
+T.append(cap('04', 'Do 3D à loja', 'A peça já nasce pensada para ser fabricada, ligada e reposta.', ['Como é construída', 'Proteção antifurto', 'Próximos passos']))
 T.append('''<section id="construcao" class="tela v2-split n" data-tema="escuro" data-titulo="Como é construída" data-cap="(04) Do 3D à loja">
   <div class="caixa"><div class="cn-kv inv">
     %s
@@ -142,6 +142,14 @@ T.append('''<section id="construcao" class="tela v2-split n" data-tema="escuro" 
         <li><b>Uma tomada só</b>Uma fonte de 12 V alimenta tudo. A chave e a entrada ficam atrás, com tampa de acesso para manutenção.</li>
       </ul></div>
   </div></div></section>''' % fig('sem-secador-suportes', 'Os suportes do secador, sem o produto'))
+# revisão de dezembro de 2026: antifurto por cabo de aço retrátil (secador e três bicos) e pezinhos de borracha na base
+T.append(core('antifurto', '(04) Do 3D à loja', 'Proteção antifurto', 'Proteção antifurto', 'Pode pegar e testar. <span class="t-lime">Só não dá para levar.</span>',
+    'O secador e os três bicos ficam presos ao display por cabos de aço retráteis, como nas bancadas de celular. Para levar uma peça, seria preciso carregar o display inteiro.',
+    [('Tira e põe', ('vid', 'antifurto', 'antifurto-poster'), 'O cabo de aço acompanha o secador e os bicos e recolhe sozinho na volta. No vídeo ele está mais grosso que o real, só para aparecer.'),
+     ('Laço no secador', 'antifurto-laco', 'Um laço de aço abraça o alto da pega e é travado por um bloco com parafuso. Mesmo com o fio de força cortado, o secador continua preso.'),
+     ('Por dentro da base', 'antifurto-raiox', 'Um carretel com mola para cada peça, parafusado por dentro da base. Por fora aparece só um cabo fino.'),
+     ('Pezinhos de borracha', 'antifurto-pes', 'Quatro pés de borracha apoiam o display. Ele não arrasta e não precisa ser parafusado no balcão.')],
+    [('Peças presas', 'secador e os três bicos'), ('Cabo', 'aço retrátil, com carretel de mola'), ('Base', '4 pés de borracha, sem furar o balcão')]))
 T.append('''<section id="passos" class="tela v2-split n" data-tema="claro" data-titulo="Próximos passos" data-cap="(04) Do 3D à loja">
   <div class="caixa"><span class="eyebrow anima"><b>Próximos passos</b></span><h2 class="anima">Da aprovação <span class="onda t-teal">ao balcão.</span></h2>
     <div class="v2-nums anima d1" style="grid-template-columns:repeat(4,1fr)">
@@ -166,7 +174,7 @@ def inst(arq):
     s = s.replace('(06) Por que a 75 LAB', '(05) Por que a 75 LAB')
     return ['<section ' + x for x in s.split('<section ')[1:]]
 T += inst('inst.html')
-ORDEM = ['capa', 'cap-01', 'desafio', 'traducao', 'jornada', 'cap-02', 'impacto', 'protagonista', 'comunicacao', 'acessorios', 'premium', 'cap-03', 'versoes', 'comparativo', 'cap-04', 'construcao', 'passos', 'fim', 'cap-05', 'proposito', 'diferencial', 'vantagens', 'numeros', 'clientes', 'cases-pdv', 'depoimento', 'contato']
+ORDEM = ['capa', 'cap-01', 'desafio', 'traducao', 'jornada', 'cap-02', 'impacto', 'protagonista', 'comunicacao', 'acessorios', 'premium', 'cap-03', 'versoes', 'comparativo', 'cap-04', 'construcao', 'antifurto', 'passos', 'fim', 'cap-05', 'proposito', 'diferencial', 'vantagens', 'numeros', 'clientes', 'cases-pdv', 'depoimento', 'contato']
 ID = lambda t: re.search(r'<section id="([^"]+)"', t).group(1)
 assert sorted(ID(t) for t in T) == sorted(ORDEM), sorted(set(ID(t) for t in T) ^ set(ORDEM))
 T.sort(key=lambda t: ORDEM.index(ID(t)))
@@ -193,8 +201,8 @@ def corpo(TT): return ICONES + '\n<div id="wrap"><div id="stage" class="t-foto c
 # Artifact: os depoimentos em vídeo só entram se os arquivos estiverem na pasta (a página não pode buscar vídeo de outro site)
 IA = [t for t in inst('inst_art.html') if ID(t) != 'depoimento' or TEM('75lab/video/boticario.mp4')]
 TA = [t for t in T if ID(t) in ORDEM[:ORDEM.index('cap-05') + 1]] + IA
-# versão enxuta (02/12/2026): 13 telas, sem as capas de capítulo e sem as telas que repetiam conteúdo
-ENXUTA = ['capa', 'desafio', 'impacto', 'comunicacao', 'premium', 'versoes', 'comparativo', 'construcao', 'passos', 'diferencial', 'numeros', 'clientes', 'contato']
+# versão enxuta (02/12/2026): sem as capas de capítulo e sem as telas que repetiam conteúdo; em 14/12/2026 entrou a tela do antifurto
+ENXUTA = ['capa', 'desafio', 'impacto', 'comunicacao', 'premium', 'versoes', 'comparativo', 'construcao', 'antifurto', 'passos', 'diferencial', 'numeros', 'clientes', 'contato']
 TA = [t for t in TA if ID(t) in ENXUTA]
 assert [ID(t) for t in TA] == ENXUTA, [ID(t) for t in TA]
 if not TEM('75lab/video/boticario.mp4'): TA = [t.replace('<li><i>07</i>Depoimentos em vídeo</li>', '') if ID(t) == 'cap-05' else t for t in TA]
