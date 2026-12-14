@@ -146,3 +146,12 @@ document.querySelectorAll('.tela .m6-n').forEach(function (n) {
   new MutationObserver(marca).observe(t.querySelector('.m6-ths'), { subtree: true, attributes: true, attributeFilter: ['class'] });
   marca();
 });
+
+/* 14/12 · animação das faixas no palco do display: recomeça do início sempre que a aba dela abre */
+document.querySelectorAll('.pg-im figure.pg-video').forEach(function (f) {
+  var v = f.querySelector('video'), on = f.classList.contains('on');
+  new MutationObserver(function () {
+    var agora = f.classList.contains('on'); if (agora === on) return; on = agora;
+    if (agora) { if (!v.src) v.src = v.dataset.src; try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); } else v.pause();
+  }).observe(f, { attributes: true, attributeFilter: ['class'] });
+});
