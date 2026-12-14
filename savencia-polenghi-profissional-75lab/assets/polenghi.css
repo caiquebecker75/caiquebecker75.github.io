@@ -572,3 +572,4 @@ body.sap #anel.sobre{background:#C71422}
 @keyframes thsSome{to{opacity:0}}
 .m6-54 .m6-p:has(figure.on video) .m6-ths{animation:thsSome .5s ease 2.5s forwards}
 .m6-54 .m6-p:has(figure.on video):hover .m6-ths{animation:none;opacity:1}
+.s-pg[data-g="v1"] .pg-lista [data-g="v1"],.s-pg[data-g="v2"] .pg-lista [data-g="v2"]{background:#C71422;color:#fff;padding-left:18px}
