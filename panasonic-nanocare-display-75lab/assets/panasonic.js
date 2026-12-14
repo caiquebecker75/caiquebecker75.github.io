@@ -21,4 +21,29 @@
     var vis=t&&t.classList.contains('ativa')&&(!p||p.classList.contains('on'));
     if(vis){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else{v.pause();}});}
   new MutationObserver(videos).observe(st,{subtree:true,attributes:true,attributeFilter:['class']});videos();
+  /* os botões de aba avançam sozinhos em todas as telas, com tempo para ler e a barrinha de tempo no botão,
+     como o deck base já faz na primeira tela de cada tipo (as demais ficavam paradas).
+     O primeiro clique da pessoa na tela para o avanço até ela sair e voltar. No modo PDF não roda. */
+  (function(){
+    if(document.documentElement.classList.contains('pdf'))return;
+    var timer=null,telaAuto=null;
+    function leitura(txt){return Math.max(4500,Math.min(12000,3000+String(txt||'').replace(/\s+/g,' ').trim().length*45))+2500;}
+    function para(){clearTimeout(timer);timer=null;document.querySelectorAll('.relogio-auto.pn-auto').forEach(function(r){r.remove();});}
+    function liga(t){
+      para();if(!t)return;
+      var bts=[].slice.call(t.querySelectorAll('[data-aba]')),pns=t.querySelectorAll('[data-painel]');
+      if(bts.length<2||document.querySelector('.'+t.classList[1])===t)return;      /* a primeira tela de cada tipo já é do deck base */
+      var i=Math.max(0,bts.findIndex(function(b){return b.classList.contains('on');}));
+      function espera(){
+        var d=leitura(pns[i]?pns[i].textContent:''),b=bts[i];
+        if(getComputedStyle(b).position==='static')b.style.position='relative';
+        var r=document.createElement('i');r.className='relogio-auto pn-auto';b.appendChild(r);r.style.transitionDuration=d+'ms';void r.offsetWidth;r.classList.add('corre');
+        timer=setTimeout(function(){para();i=(i+1)%bts.length;bts[i].click();espera();},d);
+      }
+      espera();
+    }
+    function troca(){var t=st.querySelector('.tela.ativa');if(t!==telaAuto){telaAuto=t;liga(t);}}
+    new MutationObserver(troca).observe(st,{subtree:true,attributes:true,attributeFilter:['class']});troca();
+    st.addEventListener('pointerdown',function(e){if(e.isTrusted&&e.target.closest('.tela.ativa'))para();},true);
+  })();
 })();
