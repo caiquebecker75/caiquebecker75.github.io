@@ -33,21 +33,24 @@ body.sap #anel.sobre{background:var(--sap-cl)}
 .chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px 5px;border:2px solid currentColor}
 
 /* ---------- CAPA ---------- */
-.s-capa.sap{background:#1D63C6}
+/* capa em azulejo branco (14/12/2026): texto marinho da marca sobre a parede clara, como no KV V2 */
+.s-capa.sap{background:#EEF2F5;color:#0B1B33}
 .s-capa.sap .foto{left:0;background:url(img/capa-sapolio.webp) 50% 50%/cover}
-.s-capa.sap .veu{background:linear-gradient(90deg,rgba(8,36,96,.62) 0%,rgba(8,36,96,.34) 34%,rgba(8,36,96,0) 56%),linear-gradient(0deg,rgba(8,30,80,.35),transparent 26%)}
+.s-capa.sap .veu{background:linear-gradient(90deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.38) 34%,rgba(255,255,255,0) 54%)}
 .s-capa.sap .texto{top:178px;width:760px}
-.s-capa.sap h1{font-size:100px;line-height:.98;margin:22px 0 26px;color:#fff}
-.s-capa.sap h1 span{color:#fff;display:block}
-.s-capa.sap .eyebrow b{color:#fff}
-.s-capa.sap .lead{opacity:.95;max-width:600px;line-height:1.6}
-.s-capa.sap .botao.cheio{background:#fff;color:var(--sap-ink);border-color:#fff}
+.s-capa.sap h1{font-size:100px;line-height:.98;margin:22px 0 26px;color:#002473}
+.s-capa.sap h1 span{color:#002473;display:block}
+.s-capa.sap .eyebrow{color:#0B1B33}
+.s-capa.sap .eyebrow b{color:var(--sap-azul)}
+.s-capa.sap .lead{opacity:1;max-width:600px;line-height:1.6;color:#0B1B33}
+.s-capa.sap .botao{color:#002473;border-color:#002473}
+.s-capa.sap .botao.cheio{background:#002473;color:#fff;border-color:#002473}
 .s-capa.sap .botao.cheio:hover{background:var(--sap-cl);color:var(--sap-ink);border-color:var(--sap-ink)}
 .s-capa.sap .botao:hover{background:var(--sap-cl);color:var(--sap-ink);border-color:var(--sap-ink);box-shadow:3px 3px 0 var(--sap-ink)}
-.s-capa.sap .marquee{background:#fff;color:var(--sap-ink);bottom:70px;height:48px}
+.s-capa.sap .marquee{background:#002473;color:#fff;bottom:70px;height:48px}
 .s-capa.sap .marquee div{font-size:25px;animation-duration:60s}
-.s-capa.sap .marquee span::after{color:var(--sap-azul)}
-.s-capa.sap .rot{top:230px}
+.s-capa.sap .marquee span::after{color:var(--sap-cl)}
+.s-capa.sap .rot{top:230px;color:#0B1B33}
 
 /* ---------- CAPÍTULO ---------- */
 .s-cap .lead br{display:block}
