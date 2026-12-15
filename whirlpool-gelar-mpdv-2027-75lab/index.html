@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projeto MPDV Gelar 2027 · Whirlpool · Brastemp · 75 LAB</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Apresentação interna 75 LAB: Projeto MPDV Gelar 2027, Whirlpool, parte 1 Brastemp.">
+<link rel="icon" href="marca/75lab.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css?v=3">
+</head>
+<!--
+  COMO EDITAR (veja também o LEIAME.md desta pasta)
+  · Cada <section class="slide"> é um slide, na ordem em que aparece aqui. O endereço #N abre o slide N.
+  · data-cap="Nome" no slide abre um capítulo no menu do topo.
+  · Slides 3D (class "s3d") leem: data-cena (tour, enche, giro, estrutura), data-cam (enquadramento),
+    data-portas="refrigerador,freezer" (0 fechada, 1 aberta) e data-plano="area=ID,ID;area=ID" (troca peças da área).
+  · Slides de destaque: data-cena="giro" data-giro="ID". Nome, medida, local e resolução entram sozinhos.
+  · data-lista="area,area" escreve sozinho a lista de peças daquela área, com as medidas.
+-->
+<body data-marca="b">
+
+<div id="veu"></div>
+<svg id="cotas" aria-hidden="true">
+  <g id="cw"><line class="l"/><line class="t1"/><line class="t2"/><rect class="fundo" rx="4"/><text text-anchor="middle"></text></g>
+  <g id="ch"><line class="l"/><line class="t1"/><line class="t2"/><rect class="fundo" rx="4"/><text></text></g>
+</svg>
+<div id="labels"></div>
+<div id="espera">Preparando o 3D…</div>
+
+<header id="topo">
+  <div class="assin"><img src="marca/75lab.svg" alt="75 LAB"><span class="x">×</span><span>Whirlpool</span></div>
+  <nav id="caps" aria-label="Capítulos"></nav>
+  <div class="parte"><span>Parte 1</span><img src="marca/b_vinho.png" alt="Brastemp"></div>
+</header>
+
+<main id="deck">
+
+<!-- 1 · CAPA -->
+<section class="slide html escuro" id="capa" data-tema="escuro" data-cap="Capa">
+  <div class="txt anim">
+    <div class="kick">WHI002 · 75 LAB × Whirlpool · <b>Apresentação interna R01</b></div>
+    <h1>Projeto MPDV<br>Gelar 2027<br><em>Brastemp</em></h1>
+    <p class="lead">Comidas, potes, garrafas e embalagens impressas em PETG cristal, de frente e em escala real, dentro da geladeira Brastemp exposta na loja. Parte 1 de 2: a Consul vem depois, no mesmo racional.</p>
+    <div class="acoes">
+      <button class="btn o" data-vai="2">Começar <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="btn l" data-vai-cap="Na geladeira">Ir para a geladeira</button>
+    </div>
+    <div class="nums">
+      <div><strong data-conta="itens">17</strong><span>peças</span></div>
+      <div><strong data-conta="destaques">7</strong><span>destaques</span></div>
+      <div><strong>1:1</strong><span>escala real</span></div>
+      <div><strong>176</strong><span>cm de geladeira</span></div>
+    </div>
+  </div>
+  <div class="vit" aria-hidden="true">
+    <div class="col v"><div class="fita" data-ids="B09,B20,B14,B11,B17,B05,B12,B13"></div><div class="selo"><img src="marca/b_laranja.png" alt=""></div></div>
+    <div class="col l"><div class="fita" data-ids="B03,B06,B02,B07,B16,B08,B18,B01,B19"></div><div class="selo"><img src="marca/b_vinho.png" alt=""></div></div>
+  </div>
+</section>
+
+<!-- 2 · O PROJETO -->
+<section class="slide s3d" data-cap="Projeto" data-cena="tour" data-cam="fechada" data-portas="0,0" data-plano="pr0=B07">
+  <div class="painel anim">
+    <div class="kick">01 · O projeto</div>
+    <h2>A geladeira da loja <em>já chega abastecida.</em></h2>
+    <p class="lead">Peças de PETG cristal com comida de verdade impressa de frente, na medida real de cada produto. O shopper abre a porta e encontra a Brastemp em uso, cheia, e não vazia.</p>
+    <ol class="linhas">
+      <li><span>01</span><b>Escala real 1:1</b><p>Cada peça tem a medida do produto de verdade e respeita a altura livre do espaço onde fica.</p></li>
+      <li><span>02</span><b>PETG cristal com branco seletivo</b><p>A arte fica recortada no contorno do produto; o resto do material desaparece no vidro da prateleira.</p></li>
+      <li><span>03</span><b>Monta em segundos</b><p>Sai plana da caixa, dobra nos vincos e fica em pé, sem ferramenta.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3 · ABRE A PORTA (as peças entram uma a uma) -->
+<section class="slide s3d" data-cena="enche" data-cam="aberta" data-portas="1,1" data-plano="pr0=B07">
+  <div class="painel anim">
+    <div class="kick">01 · O projeto</div>
+    <h2>Abre a porta: <em><span data-conta="itens">17</span> peças</em> no lugar.</h2>
+    <p class="lead">Brastemp Frost Free Duplex inox, 176 × 62,1 cm, modelada nas medidas reais. As peças ocupam prateleiras, porta, gaveta e freezer, cada uma dentro da altura livre do seu espaço.</p>
+    <ol class="linhas">
+      <li><span>04</span><b>Prateleiras e gaveta</b><p>Saladas, potes da semana, jarra de suco e o hortifrúti em pé atrás da frente da gaveta.</p></li>
+      <li><span>05</span><b>Porta</b><p>Garrafas de suco, água e leite; temperos e geleia nos compartimentos de cima.</p></li>
+      <li><span>06</span><b>Freezer</b><p>Congelados caseiros, sorvete e, na porta, a pizza e a batata.</p></li>
+    </ol>
+    <div class="dica"><span class="mouse">Arraste para girar · role para aproximar</span><span class="toque">Arraste para girar · pince para aproximar</span></div>
+  </div>
+</section>
+
+<!-- 4 · CONCEITO BRASTEMP -->
+<section class="slide html" data-cap="Brastemp">
+  <div class="sh">
+    <div class="conceito">
+      <div class="txt anim">
+        <div class="kick">02 · A linha Brastemp</div>
+        <h2>Comida de verdade,<br><em>feita em casa.</em></h2>
+        <p class="lead">A Brastemp fala com quem cozinha e cuida do que guarda. A geladeira mostra vidro, bambu, conservas e as refeições da semana prontas, em vez de embalagem genérica de mercado.</p>
+        <div class="pilares">
+          <div><b>Vidro e bambu</b><p>Potes, garrafas e jarras de vidro; tampas de bambu nas saladas.</p></div>
+          <div><b>Feito em casa</b><p>Geleia, azeitonas, molho de pimenta e congelados caseiros.</p></div>
+          <div><b>A cor da marca</b><p>Rótulos e tampas em marsala e laranja, com o B= nos rótulos.</p></div>
+          <div><b>Fotografia real</b><p>Cada item conferido em close a 100%: nada com cara de imagem gerada.</p></div>
+        </div>
+        <div class="paleta">
+          <span><i style="background:#7A2A45"></i>Marsala · #7A2A45</span>
+          <span><i style="background:#DF6211"></i>Laranja · #DF6211</span>
+          <span><i style="background:linear-gradient(135deg,#f2f3f4,#9da2a6)"></i>Inox</span>
+        </div>
+      </div>
+      <div class="mosaico anim" data-mosaico="B06,B12,B17,B09"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · ESTRUTURA -->
+<section class="slide s3d" data-cap="Estrutura" data-cena="estrutura" data-cam="palco" data-giro="B13,B12">
+  <div class="painel anim">
+    <div class="kick">03 · Estrutura</div>
+    <h2>Uma faca só, <em>em pé a 90°.</em></h2>
+    <p class="lead">PETG cristal de 0,5 a 0,75 mm, impressão UV 4x0 com branco seletivo no verso. A própria peça dobra para trás e vira o apoio, fixado com fita dupla face. Acima de 25 cm de largura, dois apoios.</p>
+    <div class="seg" id="estr"><button data-v="tri" class="on">Triângulo · 3 vincos</button><button data-v="quad">Quadrado · 4 vincos</button></div>
+    <div class="faca">
+      <svg viewBox="0 0 320 250" aria-label="Planificado das duas opções de apoio">
+        <g font-family="Lexend,system-ui,sans-serif" font-size="10" fill="#3c4044">
+          <text x="10" y="14" font-weight="600" fill="#17191b">Triângulo · 3 vincos</text>
+          <rect x="22" y="24" width="64" height="104" rx="14" fill="#efd9cf" stroke="#17191b" stroke-width="1.4"/>
+          <text x="54" y="80" text-anchor="middle" font-size="9">arte</text>
+          <path d="M44 128 V220 H64 V128" fill="none" stroke="#17191b" stroke-width="1.4"/>
+          <g stroke="#2a6df4" stroke-width="1.2" stroke-dasharray="4 3"><line x1="44" y1="128" x2="64" y2="128"/><line x1="44" y1="152" x2="64" y2="152"/><line x1="44" y1="204" x2="64" y2="204"/></g>
+          <rect x="44" y="204" width="20" height="16" fill="#ffd84d" opacity=".75"/>
+          <text x="70" y="143">base</text><text x="70" y="180">apoio inclinado</text><text x="70" y="215">fita dupla face</text>
+          <text x="170" y="14" font-weight="600" fill="#17191b">Quadrado · 4 vincos</text>
+          <rect x="182" y="24" width="64" height="104" rx="14" fill="#f4dfcf" stroke="#17191b" stroke-width="1.4"/>
+          <text x="214" y="80" text-anchor="middle" font-size="9">arte</text>
+          <path d="M204 128 V236 H224 V128" fill="none" stroke="#17191b" stroke-width="1.4"/>
+          <g stroke="#2a6df4" stroke-width="1.2" stroke-dasharray="4 3"><line x1="204" y1="128" x2="224" y2="128"/><line x1="204" y1="154" x2="224" y2="154"/><line x1="204" y1="180" x2="224" y2="180"/><line x1="204" y1="206" x2="224" y2="206"/></g>
+          <rect x="204" y="220" width="20" height="16" fill="#ffd84d" opacity=".75"/>
+          <text x="230" y="144">base</text><text x="230" y="170">fundo</text><text x="230" y="196">topo</text><text x="230" y="231">fita</text>
+        </g>
+      </svg>
+      <p>Linha cheia: corte · tracejado azul: vinco. Carga: só o peso próprio, até 85 g na maior peça (gaveta, 47 cm, em 0,75 mm).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · TODOS OS ITENS -->
+<section class="slide html" data-cap="Itens" id="s-itens">
+  <div class="sh">
+    <div class="cab anim">
+      <div class="txt">
+        <div class="kick">04 · Itens</div>
+        <h2><span data-conta="itens">17</span> peças, <em>todas em escala real.</em></h2>
+      </div>
+      <div class="legenda">
+        <span class="estrela">★ Destaque</span><span class="kick" style="font-size:11px">gira na apresentação, com zoom livre</span>
+        <div class="seg" id="vista"><button data-v="grade" class="on">Grade</button><button data-v="escala">Escala real</button></div>
+      </div>
+    </div>
+    <div id="grade" class="anim"></div>
+    <div id="escala"></div>
+  </div>
+</section>
+
+<!-- 7 · DIVISOR DESTAQUES -->
+<section class="slide html escuro divisor" data-tema="escuro" data-cap="Destaques">
+  <div class="sh anim">
+    <div class="num">05</div>
+    <div class="kick">Destaques</div>
+    <h2>As peças que <em>giram.</em></h2>
+    <p class="lead">Estas ganham tela própria: giram 180° para mostrar o verso com o apoio, e a câmera fica livre para aproximar. As demais aparecem na geladeira.</p>
+    <div class="tira" data-tira="destaques"></div>
+  </div>
+</section>
+
+<!-- 8–14 · DESTAQUES (um slide por peça; troque o data-giro para mudar a peça) -->
+<section class="slide s3d" data-cena="giro" data-cam="palco" data-giro="B06">
+  <div class="painel anim">
+    <div class="kick">05 · Destaque <b data-n></b></div>
+    <h2 data-nome></h2>
+    <div class="medida" data-medida></div>
+    <p class="lead">O pote de vidro com tampa de bambu resume a linha: comida de verdade, montada em casa e guardada com cuidado.</p>
+    <dl class="meta" data-meta></dl>
+    <div class="dica"><span class="mouse">Arraste para girar · role para aproximar</span><span class="toque">Arraste para girar · pince para aproximar</span></div>
+  </div>
+</section>
+<section class="slide s3d" data-cena="giro" data-cam="palco" data-giro="B09">
+  <div class="painel anim">
+    <div class="kick">05 · Destaque <b data-n></b></div>
+    <h2 data-nome></h2>
+    <div class="medida" data-medida></div>
+    <p class="lead">Três refeições da semana em potes de vidro empilhados, com as tampas no laranja da Brastemp.</p>
+    <dl class="meta" data-meta></dl>
+    <div class="dica"><span class="mouse">Arraste para girar · role para aproximar</span><span class="toque">Arraste para girar · pince para aproximar</span></div>
+  </div>
+</section>
+<section class="slide s3d" data-cena="giro" data-cam="palco" data-giro="B12">
+  <div class="painel anim">
+    <div class="kick">05 · Destaque <b data-n></b></div>
+    <h2 data-nome></h2>
+    <div class="medida" data-medida></div>
+    <p class="lead">Suco natural em garrafa de vidro, com o rótulo da linha Brastemp. É a peça que abre a porta de bebidas.</p>
+    <dl class="meta" data-meta></dl>
+    <div class="dica"><span class="mouse">Arraste para girar · role para aproximar</span><span class="toque">Arraste para girar · pince para aproximar</span></div>
+  </div>
+</section>
+<section class="slide s3d" data-cena="giro" data-cam="palco" data-giro="B13">
+  <div class="painel anim">
+    <div class="kick">05 · Destaque <b data-n></b></div>
+    <h2 data-nome></h2>
+    <div class="medida" data-medida></div>
+    <p class="lead">A peça mais alta da geladeira: 30 cm em pé no compartimento de garrafas da porta.</p>
+    <dl class="meta" data-meta></dl>
+    <div class="dica"><span class="mouse">Arraste para girar · role para aproximar</span><span class="toque">Arraste para girar · pince para aproximar</span></div>
+  </div>
+</section>
+<section class="slide s3d" data-cena="giro" data-cam="palco" data-giro="B17">
+  <div class="painel anim">
+    <div class="kick">05 · Destaque <b data-n></b></div>
+    <h2 data-nome></h2>
+    <div class="medida" data-medida></div>
+    <p class="lead">Pote pequeno de geleia feita em casa, com o rótulo no laranja exato da marca, conferido pixel a pixel.</p>
+    <dl class="meta" data-meta></dl>
+    <div class="dica"><span class="mouse">Arraste para girar · role para aproximar</span><span class="toque">Arraste para girar · pince para aproximar</span></div>
+  </div>
+</section>
+<section class="slide s3d" data-cena="giro" data-cam="palco" data-giro="B20">
+  <div class="painel anim">
+    <div class="kick">05 · Destaque <b data-n></b></div>
+    <h2 data-nome></h2>
+    <div class="medida" data-medida></div>
+    <p class="lead">Refeições congeladas em casa, com a carne embalada a vácuo por cima. Sem rótulo: a marca aparece só no laranja das tampas.</p>
+    <dl class="meta" data-meta></dl>
+    <div class="dica"><span class="mouse">Arraste para girar · role para aproximar</span><span class="toque">Arraste para girar · pince para aproximar</span></div>
+  </div>
+</section>
+<section class="slide s3d" data-cena="giro" data-cam="palco" data-giro="B03">
+  <div class="painel anim">
+    <div class="kick">05 · Destaque <b data-n></b></div>
+    <h2 data-nome></h2>
+    <div class="medida" data-medida></div>
+    <p class="lead">A caixa de pizza marsala fica em pé na porta do freezer, no lugar da lasanha e do risoto da rodada anterior.</p>
+    <dl class="meta" data-meta></dl>
+    <div class="dica"><span class="mouse">Arraste para girar · role para aproximar</span><span class="toque">Arraste para girar · pince para aproximar</span></div>
+  </div>
+</section>
+
+<!-- 15 · DIVISOR GELADEIRA -->
+<section class="slide html escuro divisor" data-tema="escuro" data-cap="Na geladeira">
+  <div class="sh anim">
+    <div class="num">06</div>
+    <div class="kick">Na geladeira</div>
+    <h2>Área por área, <em>com a porta aberta.</em></h2>
+    <p class="lead">Um passeio pela Brastemp na ordem em que o shopper olha. As opções de cada área trocam na frente da câmera; a qualquer momento dá para girar e aproximar.</p>
+    <div class="tira areas"><div>Saladas</div><div>Potes e jarra</div><div>Porta · bebidas</div><div>Porta · temperos</div><div>Gaveta</div><div>Freezer</div><div>Porta do freezer</div></div>
+  </div>
+</section>
+
+<!-- 16–28 · TOUR -->
+<section class="slide s3d" data-cena="tour" data-cam="pr1" data-portas="1,0" data-plano="pr1=B06,B08">
+  <div class="painel anim">
+    <div class="kick">06 · Na geladeira · prateleira do meio</div>
+    <h2>Saladas, <em>opção 1</em></h2>
+    <p class="lead" data-lista="pr1"></p>
+    <div class="opcoes"><i class="on"></i><i></i><i></i><span>avance para trocar</span></div>
+  </div>
+</section>
+<section class="slide s3d" data-cena="tour" data-cam="pr1" data-portas="1,0" data-plano="pr1=B07,B08">
+  <div class="painel anim">
+    <div class="kick">06 · Na geladeira · prateleira do meio</div>
+    <h2>Saladas, <em>opção 2</em></h2>
+    <p class="lead" data-lista="pr1"></p>
+    <div class="opcoes"><i></i><i class="on"></i><i></i><span>avance para trocar</span></div>
+  </div>
+</section>
+<section class="slide s3d" data-cena="tour" data-cam="pr1" data-portas="1,0" data-plano="pr1=B06,B07">
+  <div class="painel anim">
+    <div class="kick">06 · Na geladeira · prateleira do meio</div>
+    <h2>Saladas, <em>opção 3</em></h2>
+    <p class="lead" data-lista="pr1"></p>
+    <div class="opcoes"><i></i><i></i><i class="on"></i><span>as três cabem na mesma prateleira</span></div>
+  </div>
+</section>
+<section class="slide s3d" data-cena="tour" data-cam="pr2" data-portas="1,0">
+  <div class="painel anim">
+    <div class="kick">06 · Na geladeira · prateleira de cima</div>
+    <h2>Potes da semana <em>e a jarra de suco</em></h2>
+    <p class="lead" data-lista="pr2"></p>
+    <dl class="meta"><dt>Altura livre</dt><dd data-livre="pr2"></dd></dl>
+  </div>
+</section>
+<section class="slide s3d" data-cena="tour" data-cam="pp0" data-portas="1,0" data-plano="pp0=B12">
+  <div class="painel anim">
+    <div class="kick">06 · Na geladeira · porta</div>
+    <h2>Porta, <em>suco</em></h2>
+    <p class="lead" data-lista="pp0"></p>
+    <div class="opcoes"><i class="on"></i><i></i><i></i><i></i><span>avance para trocar</span></div>
+  </div>
+</section>
+<section class="slide s3d" data-cena="tour" data-cam="pp0" data-portas="1,0" data-plano="pp0=B13">
+  <div class="painel anim">
+    <div class="kick">06 · Na geladeira · porta</div>
+    <h2>Porta, <em>água</em></h2>
+    <p class="lead" data-lista="pp0"></p>
+    <div class="opcoes"><i></i><i class="on"></i><i></i><i></i><span>avance para trocar</span></div>
+  </div>
+</section>
+<section class="slide s3d" data-cena="tour" data-cam="pp0" data-portas="1,0" data-plano="pp0=B14">
+  <div class="painel anim">
+    <div class="kick">06 · Na geladeira · porta</div>
+    <h2>Porta, <em>leite</em></h2>
+    <p class="lead" data-lista="pp0"></p>
+    <div class="opcoes"><i></i><i></i><i class="on"></i><i></i><span>avance para trocar</span></div>
+  </div>
+</section>
+<section class="slide s3d" data-cena="tour" data-cam="pp0" data-portas="1,0">
+  <div class="painel anim">
+    <div class="kick">06 · Na geladeira · porta</div>
+    <h2>Porta, <em>todas as garrafas</em></h2>
+    <p class="lead" data-lista="pp0"></p>
+    <div class="opcoes"><i></i><i></i><i></i><i class="on"></i><span>as três juntas</span></div>
+  </div>
+</section>
+<section class="slide s3d" data-cena="tour" data-cam="pp12" data-portas="1,0">
+  <div class="painel anim">
+    <div class="kick">06 · Na geladeira · porta</div>
+    <h2>Porta, <em>temperos e geleia</em></h2>
+    <p class="lead" data-lista="pp1,pp2"></p>
+  </div>
+</section>
+<section class="slide s3d" data-cena="tour" data-cam="gav" data-portas="1,0">
+  <div class="painel anim">
+    <div class="kick">06 · Na geladeira · gaveta</div>
+    <h2>Gaveta de <em>hortifrúti</em></h2>
+    <p class="lead"><span data-lista="gav"></span> A peça fica em pé atrás da frente transparente da gaveta e leva dois apoios, por ter mais de 25 cm.</p>
+  </div>
+</section>
+<section class="slide s3d" data-cena="tour" data-cam="fz" data-portas="1,1">
+  <div class="painel anim">
+    <div class="kick">06 · Na geladeira · freezer</div>
+    <h2>Freezer, <em>congelados de casa</em></h2>
+    <p class="lead" data-lista="fzs,fzf"></p>
+    <dl class="meta"><dt>Destaque</dt><dd>A comida congelada caseira vai na frente, com as tampas no laranja Brastemp.</dd></dl>
+  </div>
+</section>
+<section class="slide s3d" data-cena="tour" data-cam="fp0" data-portas="1,1">
+  <div class="painel anim">
+    <div class="kick">06 · Na geladeira · porta do freezer</div>
+    <h2>Porta do freezer, <em>pizza e batata</em></h2>
+    <p class="lead" data-lista="fp0"></p>
+    <dl class="meta"><dt>Altura livre</dt><dd data-livre="fp0"></dd></dl>
+  </div>
+</section>
+<section class="slide s3d" data-cena="tour" data-cam="completa" data-portas="1,1" data-plano="pr0=B07">
+  <div class="painel anim">
+    <div class="kick">06 · Na geladeira</div>
+    <h2>Brastemp <em>completa.</em></h2>
+    <p class="lead">Todas as áreas abastecidas, com a segunda salada na prateleira de baixo. A câmera está livre: gire e aproxime de qualquer peça.</p>
+    <div class="dica"><span class="mouse">Arraste para girar · role para aproximar</span><span class="toque">Arraste para girar · pince para aproximar</span></div>
+  </div>
+</section>
+
+<!-- 29 · PLANOGRAMA -->
+<section class="slide html" data-cap="Planograma">
+  <div class="sh">
+    <div class="plano">
+      <div class="elev anim" id="elev"></div>
+      <div class="anim" style="display:flex;flex-direction:column;gap:18px">
+        <div class="kick">07 · Planograma</div>
+        <h2>Cada peça <em>no seu lugar.</em></h2>
+        <p class="lead">Elevação da Brastemp com a porta aberta ao lado, tudo na mesma escala. A lista mostra o que vai em cada área.</p>
+        <dl class="areas-lista" id="areas"></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 30 · PRÓXIMOS PASSOS -->
+<section class="slide html" data-cap="Próximos passos">
+  <div class="sh">
+    <div class="passos">
+      <div class="txt anim">
+        <div class="kick">08 · Próximos passos</div>
+        <h2>Brastemp aprovada,<br><em>Consul no mesmo racional.</em></h2>
+        <p class="lead">Tudo o que for decidido aqui vale para a Consul: mesma estrutura, mesma lógica de destaques e o mesmo passeio pela geladeira.</p>
+      </div>
+      <ol class="trilha anim">
+        <li class="ag"><span>01</span><b>Aprovar a Brastemp</b><i>agora</i><p>Itens, destaques, apoio (triângulo ou quadrado) e posição de cada peça.</p></li>
+        <li><span>02</span><b>Consul completa</b><i>depois da 01</i><p>Mesma apresentação, com a geladeira Consul de 183 cm e o verde da marca.</p></li>
+        <li><span>03</span><b>Artes finais</b><i>em paralelo</i><p>Ampliar as imagens abaixo de 150 dpi em escala real e conferir a cor de cada rótulo e tampa por pixel.</p></li>
+        <li><span>04</span><b>Executivo da faca e cotação</b><i>após aprovação</i><p>Planificado com cortes e vincos por peça, lista de material e caderno de cotação.</p></li>
+        <li><span>05</span><b>Prova na geladeira real</b><i>antes do lote</i><p>Impressão de teste em PETG, montagem e foto dentro de uma Brastemp de loja.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 31 · FIM -->
+<section class="slide html escuro fim" data-tema="escuro">
+  <div class="sh anim">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div class="kick">Projeto MPDV Gelar 2027 · Whirlpool</div>
+      <h2>Obrigado.</h2>
+      <p class="lead">Parte 1 · Brastemp. Apresentação interna R01, 15/12/2026.</p>
+    </div>
+    <div class="cartela">
+      <img src="marca/75lab.svg" alt="75 LAB">
+      <b>75 LAB Estratégia, Design e Produção Ltda.</b>
+      <span>CNPJ 55.470.982/0001-77</span>
+      <span>Av. das Nações Unidas, 12.901, 12º andar · São Paulo · SP · CEP 04578-910</span>
+      <span>Rua Jurubatuba, 1.350, cj. 911 · São Bernardo do Campo · SP · CEP 09725-630</span>
+      <span>(11) 5026-7313 · 75lab.com.br · contato@75lab.com.br · @setecincolab</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="base">
+  <div class="info">Projeto MPDV Gelar 2027 · Whirlpool · Brastemp · uso interno</div>
+  <div class="ctl">
+    <button id="enquadra" title="Voltar ao enquadramento (R)" aria-label="Voltar ao enquadramento"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+    <button id="prev" title="Voltar (←)" aria-label="Slide anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <span id="cnt">01 / 31</span>
+    <button id="next" title="Avançar (→)" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button id="tela" title="Tela cheia (F)" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</footer>
+<div id="bar"><i></i></div>
+<div id="carga">Carregando o 3D…</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="deck.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,825 @@
+// Projeto MPDV Gelar 2027 · Whirlpool · deck em slides com 3D em tempo real (three.js r170) · 75 LAB
+// Medidas em metros. Brastemp Frost Free Duplex inox 176 × 62,1 cm; Consul Frost Free Duplex 183,4 × 62,1 cm.
+// Os textos dos slides ficam no index.html. Aqui ficam a geladeira, as peças, as câmeras, a navegação e o verificador.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MARCA = document.body.dataset.marca || 'b'; // 'b' Brastemp · 'c' Consul
+const MARCA_JSON = { b: 'brastemp', c: 'consul' }[MARCA];
+const OPEN = THREE.MathUtils.degToRad(112);
+const fmt = (n) => String(Math.round(n * 10) / 10).replace('.', ',');
+const dois = (n) => String(n).padStart(2, '0');
+
+// ---------- planograma base (peças por área) ----------
+// Áreas: pr0/pr1/pr2 prateleiras de baixo, meio e cima · gav gaveta · pp0–pp3 compartimentos da porta (de baixo para cima)
+// fzf/fzs freezer embaixo e em cima · fp0/fp1 porta do freezer. Cada slide pode trocar áreas com data-plano.
+const PLANO = {
+  b: { pr0: [], pr1: ['B06', 'B08'], pr2: ['B11', 'B09'], gav: ['B19'], pp0: ['B12', 'B13', 'B14'], pp1: ['B16', 'B18'], pp2: ['B17'], pp3: [],
+       fzf: ['B20', 'B02'], fzs: ['B01'], fp0: ['B03', 'B05'], fp1: [] },
+  // Consul: conferir no verificador quando a parte 2 entrar
+  c: { pr0: [], pr1: ['C06', 'C20'], pr2: ['C08', 'C07'], gav: ['C18'], pp0: ['C10', 'C11', 'C13', 'C12'], pp1: ['C15', 'C16'], pp2: ['C14'], pp3: [],
+       fzf: ['C21', 'C02'], fzs: ['C01'], fp0: ['C03', 'C04'], fp1: [] },
+};
+const AREA = {
+  pr2: 'Prateleira de cima', pr1: 'Prateleira do meio', pr0: 'Prateleira de baixo', gav: 'Gaveta de hortifrúti',
+  pp0: 'Porta · garrafas', pp1: 'Porta · temperos', pp2: 'Porta · potes pequenos', pp3: 'Porta · alto',
+  fzs: 'Freezer · em cima', fzf: 'Freezer · embaixo', fp0: 'Porta do freezer', fp1: 'Porta do freezer · alto',
+};
+const ORDEM_AREAS = ['fzs', 'fzf', 'fp1', 'fp0', 'pr2', 'pr1', 'pr0', 'gav', 'pp3', 'pp2', 'pp1', 'pp0'];
+const parsePlano = (s) => Object.fromEntries((s || '').split(';').filter(Boolean).map((p) => { const [a, ids] = p.split('='); return [a.trim(), ids ? ids.split(',').map((x) => x.trim()).filter(Boolean) : []]; }));
+
+// ---------- renderer / cena ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 0.92;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.VSMShadowMap;
+renderer.domElement.id = 'gl';
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const BG = new THREE.Color('#c6c9cc');
+scene.background = BG;
+scene.fog = new THREE.Fog(BG, 7, 18);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.02, 60);
+camera.position.set(-2, 1.4, 4.2);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 0.25;
+controls.maxDistance = 9;
+controls.maxPolarAngle = Math.PI * 0.53;
+controls.target.set(0, 0.9, 0);
+
+scene.add(new THREE.HemisphereLight('#ffffff', '#8b8f93', 0.7));
+const sol = new THREE.DirectionalLight('#ffffff', 1.9);
+sol.position.set(-1.4, 6, 4.6);
+sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048);
+Object.assign(sol.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2.6, near: 0.5, far: 14 });
+sol.shadow.radius = 6; sol.shadow.blurSamples = 16;
+sol.shadow.bias = -0.0004;
+sol.shadow.normalBias = 0.02;
+scene.add(sol, sol.target);
+const fill = new THREE.DirectionalLight('#eef3ff', 0.6);
+fill.position.set(3, 2.2, 4);
+scene.add(fill);
+
+// chão e parede de estúdio, cinza e vazio
+const chao = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.MeshStandardMaterial({ color: '#b9bcbf', roughness: 0.92 }));
+chao.rotation.x = -Math.PI / 2; chao.position.z = 5; chao.receiveShadow = true; scene.add(chao);
+const parede = new THREE.Mesh(new THREE.PlaneGeometry(60, 8), new THREE.MeshStandardMaterial({ color: '#c3c6c9', roughness: 0.95 }));
+parede.position.set(0, 4, -2.4); parede.receiveShadow = true; scene.add(parede);
+
+// ---------- texturas geradas ----------
+function canvasTex(w, h, draw, srgb = true) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+const escovado = canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#8c8c8c'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1400; i++) {
+    const v = 95 + Math.random() * 90; g.strokeStyle = `rgba(${v},${v},${v},0.35)`;
+    g.lineWidth = Math.random() < 0.8 ? 1 : 2; const x = Math.random() * w;
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x + (Math.random() - 0.5) * 3, h); g.stroke();
+  }
+}, false);
+escovado.wrapS = escovado.wrapT = THREE.RepeatWrapping; escovado.repeat.set(2, 1);
+const sombraTex = canvasTex(128, 128, (g, w, h) => {
+  const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+  r.addColorStop(0, 'rgba(0,0,0,0.85)'); r.addColorStop(0.55, 'rgba(0,0,0,0.35)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = r; g.fillRect(0, 0, w, h);
+});
+const painelTex = canvasTex(256, 512, (g, w, h) => {
+  g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#e8f6ff'; g.textAlign = 'center'; g.font = '300 64px Lexend, system-ui, sans-serif';
+  g.fillText('4°', w / 2, 150); g.fillText('-18°', w / 2, 300);
+  g.font = '400 22px Lexend, system-ui, sans-serif'; g.fillStyle = '#9fd3ff';
+  g.fillText('REFRIGERADOR', w / 2, 185); g.fillText('FREEZER', w / 2, 335);
+  g.strokeStyle = '#9fd3ff'; g.lineWidth = 3;
+  for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(w / 2 - 60 + i * 60, 420, 16, 0, Math.PI * 2); g.stroke(); }
+});
+
+// ---------- materiais ----------
+const M = {
+  inox: new THREE.MeshPhysicalMaterial({ color: '#e4e7e9', metalness: 0.92, roughness: 0.3, roughnessMap: escovado, envMapIntensity: 2.2 }),
+  inoxLat: new THREE.MeshStandardMaterial({ color: '#c2c6ca', metalness: 0.6, roughness: 0.4, envMapIntensity: 1.6 }),
+  branco: new THREE.MeshPhysicalMaterial({ color: '#f1f2f0', roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.12 }),
+  brancoLat: new THREE.MeshStandardMaterial({ color: '#e9eae8', roughness: 0.45 }),
+  liner: new THREE.MeshStandardMaterial({ color: '#f5f6f7', roughness: 0.42 }),
+  linerEsc: new THREE.MeshStandardMaterial({ color: '#e3e6e8', roughness: 0.5 }),
+  gaxeta: new THREE.MeshStandardMaterial({ color: '#4a4e52', roughness: 0.85 }),
+  rodape: new THREE.MeshStandardMaterial({ color: '#2b2d30', roughness: 0.7 }),
+  vidro: new THREE.MeshPhysicalMaterial({ color: '#dcefed', roughness: 0.04, metalness: 0, transparent: true, opacity: 0.3, depthWrite: false }),
+  perfil: new THREE.MeshStandardMaterial({ color: '#dfe2e4', roughness: 0.35 }),
+  plast: new THREE.MeshPhysicalMaterial({ color: '#e6f0f1', roughness: 0.2, transparent: true, opacity: 0.34, depthWrite: false }),
+  plastBase: new THREE.MeshStandardMaterial({ color: '#eef1f2', roughness: 0.4 }),
+  plastBorda: new THREE.MeshPhysicalMaterial({ color: '#f4f8f8', roughness: 0.15, transparent: true, opacity: 0.45, depthWrite: false }),
+  vidroPreto: new THREE.MeshPhysicalMaterial({ color: '#0c0d0f', roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03 }),
+  painel: new THREE.MeshStandardMaterial({ color: '#000', emissive: '#ffffff', emissiveMap: painelTex, emissiveIntensity: 1.3, roughness: 0.1 }),
+  puxCinza: new THREE.MeshStandardMaterial({ color: '#8d9196', roughness: 0.45 }),
+  led: new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#f3f7ff', emissiveIntensity: 0 }),
+  petg: new THREE.MeshPhysicalMaterial({ color: '#e7f3f2', roughness: 0.12, metalness: 0, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false }),
+  petgAresta: new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.75 }),
+  fita: new THREE.MeshStandardMaterial({ color: '#f6f2d6', roughness: 0.6, transparent: true, opacity: 0.85 }),
+  pedestal: new THREE.MeshStandardMaterial({ color: '#eceeef', roughness: 0.55 }),
+};
+
+// só o alfa da textura, com cor própria (logo em baixo-relevo, verso branco seletivo)
+function alfaMat(tex, cor, lit = true, extra = {}) {
+  const m = lit ? new THREE.MeshStandardMaterial({ color: cor, map: tex, roughness: 0.5, transparent: true, alphaTest: 0.05, ...extra })
+    : new THREE.MeshBasicMaterial({ color: cor, map: tex, transparent: true, alphaTest: 0.05, ...extra });
+  m.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>',
+      '#ifdef USE_MAP\n diffuseColor.a *= texture2D( map, vMapUv ).a;\n#endif');
+  };
+  return m;
+}
+
+function caixa(w, h, d, mat, x, y, z, pai, sombra = false) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); m.castShadow = sombra; pai.add(m); return m;
+}
+
+// ---------- geladeira ----------
+const SPEC = {
+  b: { nome: 'Brastemp', H: 1.76, W: 0.621, D: 0.66, frY: [0.10, 1.12], fzY: [1.235, 1.70], prat: [0.34, 0.58, 0.82], fzPrat: 1.505,
+       split: 1.18, bins: [0.12, 0.50, 0.74, 0.96], fzBins: [1.27, 1.53], x: 0 },
+  c: { nome: 'Consul', H: 1.834, W: 0.621, D: 0.64, frY: [0.10, 1.15], fzY: [1.27, 1.77], prat: [0.34, 0.60, 0.86], fzPrat: 1.54,
+       split: 1.21, bins: [0.12, 0.52, 0.76, 1.00], fzBins: [1.30, 1.565], x: 0 },
+};
+const T = 0.045, ZPRAT = -0.15;
+const fridges = {};
+const relatorio = [];
+
+function buildFridge(k) {
+  const s = SPEC[k], g = new THREE.Group(); g.position.x = s.x; scene.add(g);
+  const { H, W, D } = s, iw = W - 2 * T;
+  const ext = k === 'b' ? M.inoxLat : M.brancoLat, L = M.liner;
+  const lat = (sx) => {
+    const mats = sx < 0 ? [L, ext, ext, ext, ext, ext] : [ext, L, ext, ext, ext, ext];
+    const m = new THREE.Mesh(new THREE.BoxGeometry(T, H - 0.004, D), mats);
+    m.position.set(sx * (W / 2 - T / 2), H / 2, -D / 2); m.castShadow = true; m.receiveShadow = true; g.add(m);
+  };
+  lat(-1); lat(1);
+  const topo = new THREE.Mesh(new THREE.BoxGeometry(iw, H - s.fzY[1], D), [ext, ext, ext, L, ext, ext]);
+  topo.position.set(0, (H + s.fzY[1]) / 2, -D / 2); topo.castShadow = true; g.add(topo);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(iw, s.frY[0], D), [ext, ext, L, ext, M.rodape, ext]);
+  base.position.set(0, s.frY[0] / 2, -D / 2); base.castShadow = true; g.add(base);
+  const fundo = new THREE.Mesh(new THREE.BoxGeometry(iw, H, 0.05), [ext, ext, ext, ext, L, ext]);
+  fundo.position.set(0, H / 2, -D + 0.025); fundo.castShadow = true; g.add(fundo);
+  const mull = new THREE.Mesh(new THREE.BoxGeometry(iw, s.fzY[0] - s.frY[1], D - 0.05), [L, L, L, L, ext, L]);
+  mull.position.set(0, (s.fzY[0] + s.frY[1]) / 2, -(D - 0.05) / 2); g.add(mull);
+  caixa(0.13, 0.5, 0.012, M.linerEsc, 0, s.frY[1] - 0.3, -D + 0.056, g);
+  caixa(0.13, 0.22, 0.012, M.linerEsc, 0, s.fzY[1] - 0.14, -D + 0.056, g);
+  const led = caixa(0.22, 0.006, 0.04, M.led.clone(), 0, s.frY[1] - 0.003, -0.3, g);
+  const ledFz = caixa(0.16, 0.006, 0.03, M.led.clone(), 0, s.fzY[1] - 0.003, -0.25, g);
+  const pd = ZPRAT + D - 0.05;
+  const prat = (y, mat = M.vidro) => {
+    caixa(iw - 0.004, 0.006, pd, mat, 0, y - 0.003, ZPRAT - pd / 2, g);
+    caixa(iw - 0.004, 0.02, 0.012, M.perfil, 0, y - 0.006, ZPRAT + 0.006, g);
+    caixa(0.012, 0.01, pd, M.perfil, -iw / 2 + 0.008, y - 0.011, ZPRAT - pd / 2, g);
+    caixa(0.012, 0.01, pd, M.perfil, iw / 2 - 0.008, y - 0.011, ZPRAT - pd / 2, g);
+  };
+  s.prat.forEach((y) => prat(y));
+  prat(s.fzPrat, M.plast);
+  const gy0 = s.frY[0] + 0.004, gy1 = s.prat[0] - 0.014, gh = gy1 - gy0, gz = ZPRAT - 0.012, gd = pd - 0.03;
+  caixa(iw - 0.014, gh, 0.006, M.plast, 0, gy0 + gh / 2, gz, g);
+  caixa(iw - 0.014, 0.024, 0.012, M.perfil, 0, gy1 - 0.012, gz + 0.003, g);
+  caixa(0.006, gh, gd, M.plast, -iw / 2 + 0.01, gy0 + gh / 2, gz - gd / 2, g);
+  caixa(0.006, gh, gd, M.plast, iw / 2 - 0.01, gy0 + gh / 2, gz - gd / 2, g);
+  caixa(iw - 0.014, 0.004, gd, M.plastBase, 0, gy0, gz - gd / 2, g);
+  [[W / 2 - 0.05, H + 0.008]].forEach(([x, y]) => caixa(0.07, 0.016, 0.09, k === 'b' ? M.inoxLat : M.brancoLat, x, y, -0.03, g, true));
+
+  const portas = {};
+  const porta = (nome, y0, y1, liY0, liY1, bins) => {
+    const h = y1 - y0, pg = new THREE.Group(); pg.position.set(W / 2, y0, 0.002); g.add(pg);
+    const corpo = new THREE.Mesh(new RoundedBoxGeometry(W, h, 0.058, 3, 0.006), k === 'b' ? M.inox : M.branco);
+    corpo.position.set(-W / 2, h / 2, 0.029); corpo.castShadow = true; corpo.receiveShadow = true; pg.add(corpo);
+    const gw = 0.02, gi = 0.01;
+    caixa(W - 2 * gi, gw, 0.0035, M.gaxeta, -W / 2, gi + gw / 2, -0.00175, pg);
+    caixa(W - 2 * gi, gw, 0.0035, M.gaxeta, -W / 2, h - gi - gw / 2, -0.00175, pg);
+    caixa(gw, h - 2 * gi, 0.0035, M.gaxeta, -gi - gw / 2, h / 2, -0.00175, pg);
+    caixa(gw, h - 2 * gi, 0.0035, M.gaxeta, -W + gi + gw / 2, h / 2, -0.00175, pg);
+    const lw = iw - 0.014, ly0 = liY0 - y0, ly1 = liY1 - y0;
+    caixa(lw, ly1 - ly0, 0.03, M.liner, -W / 2, (ly0 + ly1) / 2, -0.015, pg).userData.interno = true;
+    const bw = lw - 0.02;
+    bins.forEach((by) => {
+      const ly = by - y0;
+      [caixa(bw, 0.006, 0.11, M.plastBase, -W / 2, ly, -0.03 - 0.055, pg),
+       caixa(bw, 0.038, 0.005, M.plast, -W / 2, ly + 0.019, -0.1425, pg),
+       caixa(bw, 0.004, 0.007, M.plastBorda, -W / 2, ly + 0.038, -0.1425, pg),
+       caixa(0.005, 0.07, 0.11, M.plast, -W / 2 - bw / 2, ly + 0.035, -0.085, pg),
+       caixa(0.005, 0.07, 0.11, M.plast, -W / 2 + bw / 2, ly + 0.035, -0.085, pg)].forEach((m) => (m.userData.interno = true));
+    });
+    portas[nome] = { g: pg, a: 0, alvo: 0, y0 };
+    return pg;
+  };
+  const pfr = porta('fr', 0.03, s.split - 0.004, s.frY[0] + 0.01, s.frY[1] - 0.01, s.bins);
+  const pfz = porta('fz', s.split + 0.004, H, s.fzY[0] + 0.01, s.fzY[1] - 0.01, s.fzBins);
+  if (k === 'b') {
+    const fw = 0.058, hz = H - s.split - 0.004;
+    caixa(fw, hz - 0.012, 0.004, M.vidroPreto, -W + fw / 2 + 0.006, hz / 2, 0.0595, pfz);
+    const disp = new THREE.Mesh(new THREE.PlaneGeometry(0.04, 0.08), M.painel);
+    disp.position.set(-W + fw / 2 + 0.006, hz * 0.62, 0.0618); pfz.add(disp);
+    const hf = s.split - 0.034;
+    caixa(fw, 0.30, 0.004, M.vidroPreto, -W + fw / 2 + 0.006, hf - 0.156, 0.0595, pfr);
+    caixa(0.022, 0.24, 0.03, M.inoxLat, -W + 0.075, 0.13, 0.073, pfz, true);
+    caixa(0.022, 0.34, 0.03, M.inoxLat, -W + 0.075, hf - 0.19, 0.073, pfr, true);
+  } else {
+    const pz = new THREE.Mesh(new RoundedBoxGeometry(0.03, 0.24, 0.035, 2, 0.01), M.puxCinza);
+    pz.position.set(-W + 0.04, 0.14, 0.072); pz.castShadow = true; pfz.add(pz);
+    const pr = new THREE.Mesh(new RoundedBoxGeometry(0.03, 0.34, 0.035, 2, 0.01), M.puxCinza);
+    pr.position.set(-W + 0.04, s.split - 0.034 - 0.2, 0.072); pr.castShadow = true; pfr.add(pr);
+  }
+  const logoTex = k === 'b' ? TEX.marcaB : TEX.marcaC;
+  const lw = k === 'b' ? 0.06 : 0.11, lh = lw * logoTex.image.height / logoTex.image.width;
+  const logo = new THREE.Mesh(new THREE.PlaneGeometry(lw, lh), alfaMat(logoTex, k === 'b' ? '#3b3e42' : '#8f959a', true, { metalness: 0.3, roughness: 0.4 }));
+  logo.position.set(-W / 2, s.split - 0.034 - 0.07, 0.0587); pfr.add(logo);
+
+  const luzFr = new THREE.PointLight('#f2f6ff', 0, 1.6, 2); luzFr.position.set(0, s.frY[1] - 0.06, -0.2); g.add(luzFr);
+  const luzFz = new THREE.PointLight('#f2f6ff', 0, 1.0, 2); luzFz.position.set(0, s.fzY[1] - 0.05, -0.2); g.add(luzFz);
+
+  // fileiras de peças (âncora, largura útil, altura livre, profundidade máx. do apoio)
+  const fil = {};
+  const fileira = (nome, pai, x, y, z, larg, hmax, dmax, vira) => {
+    const a = new THREE.Group(); a.position.set(x, y, z); if (vira) a.rotation.y = Math.PI; pai.add(a);
+    fil[nome] = new Fileira(nome, k, a, larg, hmax, dmax);
+  };
+  const ZF = -0.205;
+  fileira('pr0', g, 0, s.prat[0] + 0.0005, ZF, iw - 0.03, s.prat[1] - s.prat[0] - 0.012, 0.12);
+  fileira('pr1', g, 0, s.prat[1] + 0.0005, ZF, iw - 0.03, s.prat[2] - s.prat[1] - 0.012, 0.12);
+  fileira('pr2', g, 0, s.prat[2] + 0.0005, ZF, iw - 0.03, s.frY[1] - s.prat[2] - 0.012, 0.12);
+  fileira('gav', g, 0, s.frY[0] + 0.007, -0.215, iw - 0.05, s.prat[0] - s.frY[0] - 0.03, 0.1);
+  fileira('fzf', g, 0, s.fzY[0] + 0.0005, ZF, iw - 0.03, s.fzPrat - s.fzY[0] - 0.012, 0.12);
+  fileira('fzs', g, 0, s.fzPrat + 0.0005, ZF, iw - 0.03, s.fzY[1] - s.fzPrat - 0.012, 0.12);
+  const fy0 = 0.03, zY0 = s.split + 0.004, bw = iw - 0.014 - 0.02 - 0.02;
+  s.bins.forEach((by, i) => fileira('pp' + i, pfr, -W / 2, by - fy0 + 0.003, -0.122, bw, (s.bins[i + 1] ?? s.split) - by - 0.012, 0.085, true));
+  s.fzBins.forEach((by, i) => fileira('fp' + i, pfz, -W / 2, by - zY0 + 0.003, -0.122, bw, (s.fzBins[i + 1] ?? s.fzY[1]) - by - 0.012, 0.085, true));
+
+  fridges[k] = { s, g, portas, luzFr, luzFz, led, ledFz, fil, pfr, pfz };
+}
+
+// ---------- peça de PETG (arte na frente, branco seletivo no verso, apoio dobrado) ----------
+let APOIO = 'tri';
+const ITENS = {}, TEX = {};
+
+function apoio(w, h, tipo, dmax) {
+  // peça larga (acima de 25 cm) leva dois apoios a 1/4 e 3/4 da largura, para não envergar nas pontas
+  const g = new THREE.Group(), tk = 0.0012, ws = Math.min(0.55 * w, 0.06);
+  const xs = w > 0.25 ? [-w * 0.27, w * 0.27] : [0];
+  const add = (geo, x, y, z, rx = 0) => {
+    const m = new THREE.Mesh(geo, M.petg); m.position.set(x, y, z); m.rotation.x = rx; g.add(m);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), M.petgAresta); e.position.copy(m.position); e.rotation.x = rx; g.add(e);
+  };
+  const fita = (x, y, hh) => { const f = new THREE.Mesh(new THREE.BoxGeometry(ws * 0.8, hh, 0.0008), M.fita); f.position.set(x, y, -0.0006); g.add(f); };
+  for (const x of xs) {
+    if (tipo === 'tri') {
+      const d = Math.min(0.32 * h, dmax), hs = Math.min(0.55 * h, 0.16), L = Math.hypot(d, hs);
+      add(new THREE.BoxGeometry(ws, tk, d), x, tk / 2, -d / 2);
+      add(new THREE.BoxGeometry(ws, L, tk), x, hs / 2, -d / 2, Math.atan2(d, hs));
+      add(new THREE.BoxGeometry(ws, 0.025, tk), x, hs, -0.0016);
+      fita(x, hs, 0.018);
+    } else {
+      const d = Math.min(0.3 * h, dmax, 0.09), hq = d;
+      add(new THREE.BoxGeometry(ws, tk, d), x, tk / 2, -d / 2);
+      add(new THREE.BoxGeometry(ws, hq, tk), x, hq / 2, -d);
+      add(new THREE.BoxGeometry(ws, tk, d), x, hq, -d / 2);
+      add(new THREE.BoxGeometry(ws, 0.022, tk), x, hq - 0.011, -0.0016);
+      fita(x, hq - 0.011, 0.016);
+    }
+  }
+  return g;
+}
+
+function peca(id, dmax) {
+  const it = ITENS[id], tex = TEX[id], w = it.w / 100, h = it.h / 100;
+  const g = new THREE.Group(); g.userData = { id, w, h };
+  const geo = new THREE.PlaneGeometry(w, h); geo.translate(0, h / 2, 0);
+  const frente = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.04, toneMapped: false, color: '#fbfbfb' }));
+  frente.position.z = 0.0007; frente.renderOrder = 2; g.add(frente);
+  const verso = new THREE.Mesh(geo, alfaMat(tex, '#f1f1ee', true, { alphaTest: 0.04 }));
+  verso.rotation.y = Math.PI; verso.position.z = -0.0007; g.add(verso);
+  g.add(apoio(w, h, APOIO, dmax));
+  const sw = w + 0.03, sd = Math.min(0.32 * h, dmax) + 0.05;
+  const sm = new THREE.Mesh(new THREE.PlaneGeometry(sw, sd), new THREE.MeshBasicMaterial({ map: sombraTex, transparent: true, depthWrite: false, opacity: 0.55, color: '#000' }));
+  sm.rotation.x = -Math.PI / 2; sm.position.set(0, 0.0012, -sd / 2 + 0.02); sm.renderOrder = 1; sm.userData.sombra = true; g.add(sm);
+  return g;
+}
+
+class Fileira {
+  constructor(nome, marca, ancora, larg, hmax, dmax, gap = 0.014) {
+    Object.assign(this, { nome, marca, ancora, larg, hmax, dmax, gap, ids: [], pecas: [] });
+  }
+  monta(ids) {
+    this.pecas.forEach((p) => this.ancora.remove(p));
+    this.ids = ids.slice();
+    const ws = ids.map((id) => ITENS[id].w / 100);
+    const tot = ws.reduce((a, b) => a + b, 0) + this.gap * Math.max(0, ids.length - 1);
+    let x = -tot / 2;
+    this.pecas = ids.map((id, i) => {
+      const p = peca(id, this.dmax); p.position.x = x + ws[i] / 2; x += ws[i] + this.gap;
+      this.ancora.add(p); return p;
+    });
+    // verificador: largura útil e altura livre
+    const msg = (t) => { if (!relatorio.includes(t)) relatorio.push(t); };
+    if (tot > this.larg + 1e-4) msg(`${this.marca}.${this.nome}: largura ${(tot * 100).toFixed(1)} > ${(this.larg * 100).toFixed(1)} cm`);
+    ids.forEach((id) => { const h = ITENS[id].h / 100; if (h > this.hmax + 1e-4) msg(`${this.marca}.${this.nome}: ${id} altura ${(h * 100).toFixed(1)} > ${(this.hmax * 100).toFixed(1)} cm`); });
+  }
+  troca(ids, anima = true) {
+    if (ids.join() === this.ids.join() && this.pecas.length === ids.length) return;
+    if (!anima || REDUZ || !this.pecas.length) { this.monta(ids); return; }
+    const velhas = this.pecas;
+    tween(0.32, (k) => velhas.forEach((p) => (p.rotation.y = k * Math.PI / 2)), () => {
+      this.monta(ids);
+      this.pecas.forEach((p) => (p.rotation.y = -Math.PI / 2));
+      tween(0.4, (k) => this.pecas.forEach((p) => (p.rotation.y = -Math.PI / 2 * (1 - k))));
+    });
+  }
+  refaz() { this.monta(this.ids); }
+}
+
+// ---------- palco dos giros ----------
+const PX = 7.0;
+const palco = new THREE.Group(); palco.position.set(PX, 0, 0); scene.add(palco);
+const ped = new THREE.Mesh(new RoundedBoxGeometry(2.6, 0.86, 0.56, 3, 0.012), M.pedestal);
+ped.position.set(0, 0.43, -0.1); ped.castShadow = true; ped.receiveShadow = true; palco.add(ped);
+const tampo = new THREE.Mesh(new THREE.BoxGeometry(2.62, 0.008, 0.58), M.vidro); tampo.position.set(0, 0.864, -0.1); palco.add(tampo);
+const PY = 0.868;
+const ancGiro = new THREE.Group(); ancGiro.position.set(0, PY, 0.05); palco.add(ancGiro);
+const giro = new Fileira('giro', 'palco', ancGiro, 2.4, 1, 0.12, 0.06);
+
+// ---------- animação ----------
+const tweens = new Set();
+const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
+const backOut = (k) => 1 + 2.70158 * (k - 1) ** 3 + 1.70158 * (k - 1) ** 2;
+function tween(dur, fn, fim, curva = ease) { const t = { t0: performance.now(), dur: REDUZ ? 0.001 : dur, fn, fim, curva }; tweens.add(t); return t; }
+
+let camTw = null;
+function voa(pos, alvo, dur = 1.8) {
+  if (camTw) tweens.delete(camTw);
+  const p0 = camera.position.clone(), a0 = controls.target.clone();
+  controls.enabled = false;
+  camTw = tween(dur, (k) => { camera.position.lerpVectors(p0, pos, k); controls.target.lerpVectors(a0, alvo, k); },
+    () => { controls.enabled = true; camTw = null; });
+}
+
+function portas(e) {
+  const f = fridges[MARCA];
+  for (const n of ['fz', 'fr']) {
+    const p = f.portas[n], de = p.a, para = (e[n] || 0) * OPEN;
+    clearTimeout(p.to);
+    if (Math.abs(de - para) < 1e-3) { if (p.tw) { tweens.delete(p.tw); p.tw = null; } continue; }
+    const atraso = n === 'fr' && para > de ? 0.25 : 0;
+    if (p.tw) tweens.delete(p.tw);
+    p.to = setTimeout(() => { const de2 = p.a; p.tw = tween(1.5, (q) => { p.a = de2 + (para - de2) * q; }, () => { p.tw = null; }); }, atraso * 1000);
+  }
+}
+
+// ---------- textos automáticos ----------
+const nome = (id) => ITENS[id].nome;
+const medida = (id) => `${fmt(ITENS[id].w)} × ${fmt(ITENS[id].h)} cm`;
+const lista = (ids) => ids.map((id) => `${nome(id)} (${medida(id)})`).join(', ');
+let PLANO_COMPLETO = {};
+const areaDe = (id) => Object.keys(PLANO_COMPLETO).find((a) => PLANO_COMPLETO[a].includes(id));
+
+// ---------- slides ----------
+const slides = $$('.slide');
+const N = slides.length;
+let atual = -1, cenaAtual = '', pronto = false, ver3d = false, fadeAte = 0, aspEf = 1;
+let timers = [], tweensEnche = [];
+
+function cfg(sec) {
+  if (sec._cfg) return sec._cfg;
+  const d = sec.dataset, c = { tipo: sec.classList.contains('s3d') ? '3d' : 'html', cena: d.cena, cam: d.cam };
+  c.giro = d.giro ? d.giro.split(',').map((x) => x.trim()) : null;
+  const [fr, fz] = (d.portas || '0,0').split(',').map(Number); c.portas = { fr, fz };
+  c.plano = { ...PLANO[MARCA], ...parsePlano(d.plano) };
+  return (sec._cfg = c);
+}
+
+// enquadramento com o painel de texto: a cena fica centrada na área livre (à direita no desktop, em cima no celular)
+function layout() {
+  const W = innerWidth, H = innerHeight, lado = W >= 900 && W / H >= 1.05;
+  const pw = lado ? Math.round(Math.min(600, Math.max(400, W * 0.37))) : 0;
+  const ph = lado ? 0 : Math.round(H * 0.44);
+  document.body.classList.toggle('lado', lado);
+  document.documentElement.style.setProperty('--pw', pw + 'px');
+  document.documentElement.style.setProperty('--ph', ph + 'px');
+  renderer.setSize(W, H);
+  const fw = W - pw, fh = H - ph;
+  camera.aspect = fw / fh;
+  camera.setViewOffset(fw, fh, -pw, 0, W, H);
+  camera.updateProjectionMatrix();
+  aspEf = fw / fh;
+}
+
+// recuo da câmera conforme a área livre: planos gerais dependem da altura; closes, da largura da prateleira
+const GERAIS = ['fechada', 'aberta', 'completa'];
+function aspectoK(nomeCam) { const a = aspEf; return GERAIS.includes(nomeCam) ? (a < 0.75 ? 0.75 / a : 1) : Math.min(2.4, Math.max(1, 1.45 / a)); }
+function cam(nomeCam) {
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  if (nomeCam === 'palco') return palcoCam();
+  const f = fridges[MARCA], s = f.s, fx = s.x;
+  const porta = (n, lx, ly, lz, dist, dy = 0.015) => {
+    const p = f.portas[n].g, sv = p.rotation.y; p.rotation.y = OPEN; p.updateMatrixWorld(true);
+    const alvo = p.localToWorld(V(lx, ly, lz)); const n0 = p.localToWorld(V(lx, ly, lz - 1)).sub(alvo).normalize();
+    p.rotation.y = sv; p.updateMatrixWorld(true);
+    return [alvo.clone().addScaledVector(n0, dist).add(V(0, dy, 0)), alvo];
+  };
+  switch (nomeCam) {
+    case 'fechada': return [V(fx - 2.02, 1.26, 4.3), V(fx - 0.08, 0.9, -0.2)];
+    case 'aberta': return [V(fx - 0.6, 1.27, 4.72), V(fx - 0.12, 0.9, -0.15)];
+    case 'completa': return [V(fx - 1.26, 1.33, 4.55), V(fx - 0.1, 0.9, -0.15)];
+    case 'pr1': return [V(fx - 0.08, s.prat[1] + 0.2, 0.72), V(fx, s.prat[1] + 0.085, -0.22)];
+    case 'pr2': return [V(fx - 0.08, s.prat[2] + 0.24, 0.78), V(fx, s.prat[2] + 0.11, -0.22)];
+    case 'gav': return [V(fx - 0.05, s.prat[0] + 0.2, 0.72), V(fx, s.frY[0] + 0.1, -0.2)];
+    case 'fz': return [V(fx - 0.08, s.fzY[0] + 0.3, 0.95), V(fx, s.fzY[0] + 0.2, -0.22)];
+    case 'pp0': return porta('fr', -s.W / 2, s.bins[0] - 0.03 + 0.15, -0.12, 0.78);
+    case 'pp12': return porta('fr', -s.W / 2, s.bins[1] - 0.03 + 0.14, -0.12, 0.8);
+    case 'fp0': return porta('fz', -s.W / 2, s.fzBins[0] - s.split + 0.1, -0.12, 0.7, 0.02);
+  }
+  return [V(fx - 2.05, 1.4, 4.15), V(fx - 0.14, 0.88, -0.1)];
+}
+function palcoCam() {
+  const ps = giro.pecas; if (!ps.length) return [new THREE.Vector3(PX, 1.1, 2), new THREE.Vector3(PX, 1, 0)];
+  let x0 = Infinity, x1 = -Infinity, hm = 0;
+  ps.forEach((p) => { const { w, h } = p.userData; x0 = Math.min(x0, p.position.x - w / 2); x1 = Math.max(x1, p.position.x + w / 2); hm = Math.max(hm, h); });
+  const um = ps.length === 1;
+  const W = x1 - x0 + (um ? 0.2 : 0.12), H = hm + (um ? 0.2 : 0.16), t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const dist = Math.max(H / (2 * t) * 1.45, W / (2 * t * aspEf) * 1.12, 0.55);
+  const cx = PX + (x0 + x1) / 2 + (um ? 0.02 : 0), cy = PY + hm * 0.5;
+  return [new THREE.Vector3(cx - dist * 0.12, cy + dist * 0.16, 0.05 + dist), new THREE.Vector3(cx, cy - 0.01, 0.0)];
+}
+
+function enquadra(c, dur) {
+  const [p, a] = cam(c.cam);
+  const k = c.cam === 'palco' ? 1 : aspectoK(c.cam); p.sub(a).multiplyScalar(k).add(a);
+  const longe = camera.position.distanceTo(p) > 4;
+  voa(p, a, dur ?? (longe ? 1.0 : c.cena === 'giro' ? 1.1 : 1.8));
+  sol.position.set(a.x - 1.4, 6, 4.6); sol.target.position.set(a.x, 0.8, 0);
+}
+
+function aplicaPlano(plano, anima) {
+  const f = fridges[MARCA].fil;
+  for (const n in f) f[n].troca(plano?.[n] ?? [], anima);
+}
+
+function limpaEnche() {
+  timers.forEach(clearTimeout); timers = [];
+  tweensEnche.forEach((t) => tweens.delete(t)); tweensEnche = [];
+  const f = fridges[MARCA].fil;
+  for (const n in f) f[n].pecas.forEach((p) => p.scale.setScalar(1));
+}
+// as peças entram uma a uma, depois que as portas começam a abrir
+function enche() {
+  const f = fridges[MARCA].fil;
+  const ordem = ['pr2', 'pr1', 'pr0', 'gav', 'fzs', 'fzf', 'pp0', 'pp1', 'pp2', 'pp3', 'fp0', 'fp1'];
+  let n = 0;
+  ordem.forEach((a) => (f[a]?.pecas || []).forEach((p) => {
+    p.scale.setScalar(0.0001);
+    const t0 = REDUZ ? 0 : 1000 + n++ * 140;
+    timers.push(setTimeout(() => { tweensEnche.push(tween(0.6, (k) => p.scale.setScalar(Math.max(0.0001, k)), null, backOut)); }, t0));
+  }));
+}
+
+function aplica3d(c, anima) {
+  limpaEnche();
+  if (c.cena === 'tour' || c.cena === 'enche') {
+    aplicaPlano(c.plano, anima && c.cena === 'tour' && cenaAtual === 'tour');
+    if (c.cena === 'enche') enche();
+  }
+  if (c.cena === 'giro' || c.cena === 'estrutura') {
+    giro.gap = c.cena === 'estrutura' ? 0.22 : 0.06; giro.monta(c.giro);
+    if (c.cena === 'estrutura') montaEstrutura();
+  }
+  montaRotulos(c);
+  cenaAtual = c.cena;
+  portas(c.cena === 'tour' || c.cena === 'enche' ? c.portas : { fr: 0, fz: 0 });
+  enquadra(c, anima ? undefined : 0.001);
+}
+
+function vai(i, anima = true) {
+  i = Math.max(0, Math.min(N - 1, i));
+  const ant = atual; if (i === ant) return;
+  atual = i;
+  slides.forEach((s, j) => { s.classList.toggle('ativo', j === i); s.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
+  const sec = slides[i], c = cfg(sec);
+  document.body.classList.toggle('escuro', sec.dataset.tema === 'escuro');
+  $('#cnt').textContent = `${dois(i + 1)} / ${dois(N)}`;
+  $('#bar i').style.width = `${((i + 1) / N) * 100}%`;
+  const caps = $$('#caps button');
+  caps.forEach((b) => b.classList.toggle('on', +b.dataset.i <= i && +b.dataset.f > i));
+  try { history.replaceState(null, '', `#${i + 1}`); } catch (err) { /* sandbox */ }
+  if (c.tipo === '3d') {
+    mostra3d(true);
+    if (pronto) aplica3d(c, anima && Math.abs(i - ant) === 1);
+  } else {
+    mostra3d(false);
+    [...$('#labels').children].forEach((d) => d.remove());
+  }
+  if (sec.id === 's-itens') escala();
+}
+
+function mostra3d(on) {
+  if (!on && ver3d) fadeAte = performance.now() + 800;
+  ver3d = on;
+  document.body.classList.toggle('ver3d', on);
+  document.body.classList.toggle('carregando', on && !pronto);
+  controls.enabled = on && !camTw;
+}
+
+// rótulos sobre as peças da estrutura
+function montaRotulos(c) {
+  const box = $('#labels'); [...box.children].forEach((d) => d.remove());
+  if (c.cena !== 'estrutura') return;
+  giro.pecas.forEach((p, i) => {
+    const d = document.createElement('div');
+    const b = document.createElement('b'); b.textContent = i === 0 ? 'Triângulo' : 'Quadrado';
+    const s = document.createElement('span'); s.textContent = medida(p.userData.id);
+    d.append(b, s); d._p = p; box.append(d);
+  });
+}
+function montaEstrutura() {
+  giro.pecas.forEach((p, i) => { p.remove(p.children[2]); p.add(apoio(p.userData.w, p.userData.h, i === 0 ? 'tri' : 'quad', 0.12)); });
+}
+
+// ---------- cotas da peça em destaque ----------
+const vtmp = new THREE.Vector3();
+const proj = (x, y, z) => { vtmp.set(x, y, z).project(camera); return [(vtmp.x * 0.5 + 0.5) * innerWidth, (-vtmp.y * 0.5 + 0.5) * innerHeight]; };
+function cota(g, A, B, txt, lado, o) {
+  g.style.opacity = o; if (o <= 0.01) return;
+  const [l, t1, t2, r, tx] = g.children;
+  const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L * 6, ny = dx / L * 6;
+  const set = (el, a, b, c, d) => { el.setAttribute('x1', a); el.setAttribute('y1', b); el.setAttribute('x2', c); el.setAttribute('y2', d); };
+  set(l, A[0], A[1], B[0], B[1]); set(t1, A[0] - nx, A[1] - ny, A[0] + nx, A[1] + ny); set(t2, B[0] - nx, B[1] - ny, B[0] + nx, B[1] + ny);
+  const mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+  tx.textContent = txt;
+  const px = lado === 'baixo' ? mx : mx + 12, py = lado === 'baixo' ? my + 22 : my + 4;
+  tx.setAttribute('x', px); tx.setAttribute('y', py);
+  const bb = tx.getBBox();
+  r.setAttribute('x', bb.x - 6); r.setAttribute('y', bb.y - 3); r.setAttribute('width', bb.width + 12); r.setAttribute('height', bb.height + 6);
+}
+function cotas() {
+  const gw = $('#cw'), gh = $('#ch');
+  const e = slides[atual] && cfg(slides[atual]);
+  if (!ver3d || !e || e.cena !== 'giro' || giro.pecas.length !== 1 || camTw) { gw.style.opacity = 0; gh.style.opacity = 0; return; }
+  const p = giro.pecas[0], { w, h, id } = p.userData; p.getWorldPosition(vtmp);
+  const x = vtmp.x, y = vtmp.y, z = vtmp.z, o = Math.max(0, Math.cos(p.rotation.y)) ** 10;
+  const A = proj(x - w / 2, y + 0.002, z + 0.05), B = proj(x + w / 2, y + 0.002, z + 0.05);
+  const C = proj(x + w / 2 + 0.03, y, z), D = proj(x + w / 2 + 0.03, y + h, z);
+  cota(gw, A, B, `${fmt(ITENS[id].w)} cm`, 'baixo', o);
+  cota(gh, C, D, `${fmt(ITENS[id].h)} cm`, 'lado', o);
+}
+
+// ---------- verificador de interseção (portas fechadas, todos os slides 3D) ----------
+function caixaDe(o) {
+  const b = new THREE.Box3(); o.updateWorldMatrix(true, true);
+  o.traverse((m) => { if (m.isMesh && !m.userData.sombra) { m.geometry.computeBoundingBox(); b.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)); } });
+  return b;
+}
+function encolhe(b, e = 0.0008) { return b.clone().expandByScalar(-e); }
+function verificaGeladeira(k) {
+  const f = fridges[k], sv = [f.portas.fr.a, f.portas.fz.a];
+  f.pfr.rotation.y = 0; f.pfz.rotation.y = 0; f.g.updateWorldMatrix(true, true);
+  const fixas = [], internas = [];
+  f.g.children.forEach((c) => { if (c.isMesh) fixas.push({ n: 'gabinete', b: caixaDe(c) }); });
+  [f.pfr, f.pfz].forEach((p) => p.children.forEach((c) => { if (c.isMesh && c.userData.interno) internas.push({ n: 'porta', b: caixaDe(c) }); }));
+  let n = 0;
+  internas.forEach((a) => fixas.forEach((b) => { if (encolhe(a.b).intersectsBox(b.b)) { n++; relatorio.push(`${k}: peça da porta cruza o gabinete`); } }));
+  const planos = slides.map(cfg).filter((c) => c.cena === 'tour' || c.cena === 'enche').map((c) => c.plano);
+  planos.forEach((pl) => {
+    const cx = [];
+    for (const nomeF in f.fil) { const r = f.fil[nomeF]; r.monta(pl[nomeF] ?? []); r.pecas.forEach((p) => cx.push({ n: `${nomeF}:${p.userData.id}`, b: caixaDe(p) })); }
+    cx.forEach((a, i) => {
+      fixas.concat(internas).forEach((b) => { if (encolhe(a.b).intersectsBox(b.b)) { n++; relatorio.push(`${k}: ${a.n} cruza ${b.n}`); } });
+      cx.slice(i + 1).forEach((b) => { if (encolhe(a.b).intersectsBox(b.b)) { n++; relatorio.push(`${k}: ${a.n} cruza ${b.n}`); } });
+    });
+  });
+  for (const nomeF in f.fil) { f.fil[nomeF].monta([]); }
+  f.portas.fr.a = sv[0]; f.portas.fz.a = sv[1];
+  f.pfr.rotation.y = sv[0]; f.pfz.rotation.y = sv[1];
+  console.log(`VERIFICADOR ${SPEC[k].nome}: ${n} interseções em ${planos.length} slides`);
+  return n;
+}
+
+// ---------- conteúdo HTML gerado a partir dos itens ----------
+const CAT = { saladas: 'Saladas', potes: 'Potes e refeições', bebidas: 'Bebidas', temperos: 'Temperos e molhos', congelados: 'Congelados', gaveta: 'Hortifrúti' };
+const img = (id, extra = '') => `<img src="${ITENS[id].img}" alt="${nome(id)}" ${extra}>`;
+let DESTAQUES = [];
+
+function preencheHTML() {
+  const meus = Object.values(ITENS).filter((it) => it.marca === MARCA_JSON);
+  PLANO_COMPLETO = { ...cfg(slides.find((s) => cfg(s).cena === 'enche') || slides[0]).plano };
+  DESTAQUES = slides.map(cfg).filter((c) => c.cena === 'giro').map((c) => c.giro[0]);
+  $$('[data-conta=itens]').forEach((el) => (el.textContent = meus.length));
+  $$('[data-conta=destaques]').forEach((el) => (el.textContent = DESTAQUES.length));
+  // capa: colunas de produtos (o dobro, para o laço contínuo)
+  $$('.fita[data-ids]').forEach((el) => { const h = el.dataset.ids.split(',').filter((id) => ITENS[id]).map((id) => `<div class="peca">${img(id, 'decoding="async"')}</div>`).join(''); el.innerHTML = h + h; });
+  $$('[data-mosaico]').forEach((el) => (el.innerHTML = el.dataset.mosaico.split(',').map((id) => `<div>${img(id)}</div>`).join('')));
+  $$('[data-tira=destaques]').forEach((el) => (el.innerHTML = DESTAQUES.map((id) => `<div>${img(id)}</div>`).join('')));
+  // grade de itens, por categoria
+  const ordem = Object.keys(CAT);
+  const lst = meus.slice().sort((a, b) => ordem.indexOf(a.cat) - ordem.indexOf(b.cat) || a.id.localeCompare(b.id));
+  $('#grade').innerHTML = lst.map((it) => {
+    const d = DESTAQUES.includes(it.id);
+    return `<div class="card${d ? ' d' : ''}">${d ? '<span class="estrela">★</span>' : ''}<div class="im">${img(it.id, 'loading="lazy"')}</div><b>${it.nome}</b><span>${CAT[it.cat] || it.cat} · ${medida(it.id)}</span></div>`;
+  }).join('');
+  $('#escala').innerHTML = lst.map((it) => `<div class="e${DESTAQUES.includes(it.id) ? ' d' : ''}" style="--h:${it.h}">${img(it.id, 'loading="lazy"')}<span>${it.id} · ${fmt(it.h)} cm</span></div>`).join('');
+  // destaques: nome, medida, local e resolução
+  const ds = slides.filter((s) => cfg(s).cena === 'giro');
+  ds.forEach((sec, i) => {
+    const id = cfg(sec).giro[0], it = ITENS[id]; if (!it) return;
+    $$('[data-n]', sec).forEach((el) => (el.textContent = `${i + 1}/${ds.length}`));
+    $$('[data-nome]', sec).forEach((el) => { if (!el.textContent.trim()) el.textContent = it.nome; });
+    $$('[data-medida]', sec).forEach((el) => (el.innerHTML = `${fmt(it.w)} × ${fmt(it.h)}<small>cm</small>`));
+    const a = areaDe(id), baixa = it.dpi < 150;
+    $$('[data-meta]', sec).forEach((el) => (el.innerHTML = `<dt>Local</dt><dd>${a ? AREA[a] : '—'}</dd><dt>Categoria</dt><dd>${CAT[it.cat] || it.cat}</dd><dt>Material</dt><dd>PETG cristal · UV 4x0 + branco seletivo</dd><dt>Arte 1:1</dt><dd class="${baixa ? 'alerta' : ''}">${it.dpi} dpi${baixa ? ' · ampliar antes da arte final' : ''}</dd>`));
+  });
+  // listas de peças por área
+  $$('[data-lista]').forEach((el) => { const c = cfg(el.closest('.slide')); const ids = el.dataset.lista.split(',').flatMap((a) => c.plano[a.trim()] || []); el.textContent = ids.length ? lista(ids) + '.' : ''; });
+  montaPlanograma();
+}
+
+// altura livre de cada área (depois que a geladeira existe)
+function preenche3D() {
+  $$('[data-livre]').forEach((el) => { const r = fridges[MARCA].fil[el.dataset.livre]; if (r) el.textContent = `${fmt(r.hmax * 100)} cm (peça mais alta: ${fmt(Math.max(0, ...(cfg(el.closest('.slide')).plano[el.dataset.livre] || []).map((id) => ITENS[id].h)))} cm)`; });
+}
+
+// vista "escala real": todas as peças na mesma escala, em duas fileiras
+function escala() {
+  const box = $('#escala'); if (!box || !box.offsetParent) return;
+  const its = Object.values(ITENS).filter((it) => it.marca === MARCA_JSON);
+  const somaW = its.reduce((s, it) => s + it.w, 0), cw = box.clientWidth;
+  const k = Math.min((2 * cw - its.length * 18) / somaW * 0.92, (innerHeight - 330) / 2 / 30);
+  box.style.setProperty('--k', Math.max(2, k).toFixed(2));
+}
+
+// planograma em elevação, gabinete e porta na mesma escala
+function montaPlanograma() {
+  const el = $('#elev'); if (!el) return;
+  const s = SPEC[MARCA], P = PLANO_COMPLETO, H = s.H, W = s.W;
+  const pct = (y) => `${(y / H) * 100}%`;
+  const fila = (ids, y, larg, base) => {
+    const ws = ids.map((id) => ITENS[id].w / 100), gap = 0.014, tot = ws.reduce((a, b) => a + b, 0) + gap * Math.max(0, ids.length - 1);
+    let x = (W - tot) / 2;
+    return ids.map((id, i) => { const cx = x + ws[i] / 2; x += ws[i] + gap; return `<img src="${ITENS[id].img}" alt="${nome(id)}" style="left:${(cx / W) * 100}%;bottom:${pct(y)};height:${pct(ITENS[id].h / 100)}">`; }).join('');
+  };
+  let gab = '';
+  gab += `<div class="div" style="bottom:${pct(s.frY[1])};height:${pct(s.fzY[0] - s.frY[1])}"></div>`;
+  gab += `<div class="div" style="bottom:0;height:${pct(s.frY[0])};background:#2b2d30"></div>`;
+  gab += `<div class="div" style="bottom:${pct(s.fzY[1])};top:0"></div>`;
+  [...s.prat, s.fzPrat].forEach((y) => (gab += `<div class="lin" style="bottom:${pct(y)}"></div>`));
+  gab += `<div class="gav" style="bottom:${pct(s.frY[0] + 0.004)};height:${pct(s.prat[0] - 0.014 - s.frY[0] - 0.004)}"></div>`;
+  gab += fila(P.pr0, s.prat[0]) + fila(P.pr1, s.prat[1]) + fila(P.pr2, s.prat[2]) + fila(P.gav, s.frY[0] + 0.007) + fila(P.fzf, s.fzY[0]) + fila(P.fzs, s.fzPrat);
+  let pt = `<div class="div" style="bottom:${pct(s.split - 0.004)};height:${pct(0.008)};background:#9aa0a5"></div>`;
+  s.bins.forEach((by) => (pt += `<div class="bin" style="bottom:${pct(by)}"></div>`));
+  s.fzBins.forEach((by) => (pt += `<div class="bin" style="bottom:${pct(by)}"></div>`));
+  s.bins.forEach((by, i) => (pt += fila(P['pp' + i] || [], by + 0.003)));
+  s.fzBins.forEach((by, i) => (pt += fila(P['fp' + i] || [], by + 0.003)));
+  el.innerHTML = `<figure><div class="movel">${gab}</div><figcaption>Gabinete · ${fmt(W * 100)} cm</figcaption></figure><figure><div class="movel">${pt}</div><figcaption>Porta aberta</figcaption></figure>`;
+  $('#areas').innerHTML = ORDEM_AREAS.filter((a) => (P[a] || []).length).map((a) => `<div><dt>${AREA[a]}</dt><dd>${P[a].map((id) => `${nome(id)} <span style="color:#8b8e92">${medida(id)}</span>`).join('<br>')}</dd></div>`).join('');
+}
+
+// ---------- UI ----------
+function montaUI() {
+  // ordem das animações de entrada
+  $$('.anim').forEach((a) => [...a.children].forEach((c, i) => c.style.setProperty('--i', i)));
+  // capítulos
+  const caps = slides.map((s, i) => (s.dataset.cap ? { n: s.dataset.cap, i } : null)).filter(Boolean);
+  const nav = $('#caps');
+  caps.forEach((c, j) => {
+    const b = document.createElement('button'); b.textContent = c.n; b.dataset.i = c.i; b.dataset.f = caps[j + 1]?.i ?? N;
+    b.onclick = () => vai(c.i); nav.append(b);
+  });
+  $$('[data-vai]').forEach((b) => (b.onclick = () => vai(+b.dataset.vai - 1)));
+  $$('[data-vai-cap]').forEach((b) => (b.onclick = () => { const c = caps.find((x) => x.n === b.dataset.vaiCap); if (c) vai(c.i); }));
+  $('#next').onclick = () => vai(atual + 1);
+  $('#prev').onclick = () => vai(atual - 1);
+  $('#enquadra').onclick = () => { if (pronto && cfg(slides[atual]).tipo === '3d') enquadra(cfg(slides[atual])); };
+  const tela = () => { const pr = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); pr?.catch?.(() => {}); };
+  $('#tela').onclick = tela;
+  addEventListener('keydown', (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(ev.key)) { ev.preventDefault(); vai(atual + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(ev.key)) { ev.preventDefault(); vai(atual - 1); }
+    else if (ev.key === 'Home') vai(0);
+    else if (ev.key === 'End') vai(N - 1);
+    else if (ev.key === 'f' || ev.key === 'F') tela();
+    else if (ev.key === 'r' || ev.key === 'R') $('#enquadra').click();
+  });
+  // deslizar o dedo sobre o texto troca de slide (sobre o 3D, gira a câmera)
+  let tx = 0, ty = 0;
+  $('#deck').addEventListener('touchstart', (ev) => { tx = ev.touches[0].clientX; ty = ev.touches[0].clientY; }, { passive: true });
+  $('#deck').addEventListener('touchend', (ev) => {
+    const dx = ev.changedTouches[0].clientX - tx, dy = ev.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) vai(atual + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  // apoio triângulo/quadrado vale para todas as peças
+  $('#estr').addEventListener('click', (ev) => {
+    const v = ev.target.closest('button')?.dataset.v; if (!v || v === APOIO) return; APOIO = v;
+    $$('#estr button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
+    if (!pronto) return;
+    for (const n in fridges[MARCA].fil) fridges[MARCA].fil[n].refaz();
+    giro.refaz(); if (cfg(slides[atual]).cena === 'estrutura') montaEstrutura();
+    montaRotulos(cfg(slides[atual]));
+  });
+  // grade ou escala real
+  $('#vista').addEventListener('click', (ev) => {
+    const v = ev.target.closest('button')?.dataset.v; if (!v) return;
+    $$('#vista button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
+    $('#s-itens').classList.toggle('modo-escala', v === 'escala'); escala();
+  });
+  addEventListener('resize', () => {
+    layout(); escala();
+    const sec = slides[atual]; if (!pronto || !sec || cfg(sec).tipo !== '3d') return;
+    enquadra(cfg(sec), 0.001);
+  });
+  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n && n - 1 !== atual) vai(n - 1, false); });
+}
+
+// ---------- laço ----------
+const relogio = new THREE.Clock();
+function loop() {
+  requestAnimationFrame(loop);
+  const now = performance.now(), tt = now / 1000;
+  relogio.getDelta();
+  for (const t of tweens) {
+    let k = (now - t.t0) / (t.dur * 1000); if (k >= 1) k = 1;
+    t.fn(t.curva(k)); if (k === 1) { tweens.delete(t); t.fim && t.fim(); }
+  }
+  if (!pronto) { if (ver3d) { controls.update(); renderer.render(scene, camera); } return; }
+  const f = fridges[MARCA];
+  f.portas.fr.g.rotation.y = f.portas.fr.a; f.portas.fz.g.rotation.y = f.portas.fz.a;
+  const ofr = f.portas.fr.a / OPEN, ofz = f.portas.fz.a / OPEN;
+  f.luzFr.intensity = 1.6 * Math.min(1, ofr * 3); f.luzFz.intensity = 0.9 * Math.min(1, ofz * 3);
+  f.led.material.emissiveIntensity = 2.2 * Math.min(1, ofr * 3); f.ledFz.material.emissiveIntensity = 2.2 * Math.min(1, ofz * 3);
+  const e = slides[atual] && cfg(slides[atual]);
+  if (e && (e.cena === 'giro' || e.cena === 'estrutura')) {
+    giro.pecas.forEach((p, i) => {
+      if (e.cena === 'estrutura') { p.rotation.y = REDUZ ? -0.9 : tt * 0.55 + i * 1.2; return; }
+      const c = 8.5, q = ((tt + i * 0.35) % c) / c; // segura a frente, gira 180°, segura o verso, volta
+      const s = (a, b) => Math.min(1, Math.max(0, (q - a) / (b - a)));
+      p.rotation.y = REDUZ ? 0 : Math.PI * (ease(s(0.42, 0.58)) - ease(s(0.86, 1.0)));
+    });
+    [...$('#labels').children].forEach((d) => {
+      if (!d._p) return; d._p.getWorldPosition(vtmp); vtmp.y -= 0.012; vtmp.z += 0.06; vtmp.project(camera);
+      d.style.left = `${(vtmp.x * 0.5 + 0.5) * innerWidth}px`; d.style.top = `${(-vtmp.y * 0.5 + 0.5) * innerHeight + 8}px`;
+    });
+  }
+  controls.update();
+  if (ver3d || now < fadeAte) renderer.render(scene, camera);
+  cotas();
+}
+
+// ---------- carga ----------
+async function inicia() {
+  const carga = $('#carga');
+  const lst = await (await fetch('itens.json?v=1')).json();
+  lst.forEach((it) => (ITENS[it.id] = it));
+  layout();
+  preencheHTML();
+  montaUI();
+  const h = parseInt(location.hash.slice(1), 10);
+  vai(h ? h - 1 : 0, false);
+  loop();
+
+  // texturas e geladeira em segundo plano (a capa já aparece)
+  const meus = lst.filter((it) => it.marca === MARCA_JSON);
+  const tl = new THREE.TextureLoader();
+  const pega = (url) => new Promise((ok, erro) => tl.load(url, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); ok(t); }, undefined, erro));
+  let n = 0; const tot = meus.length + 1;
+  const conta = () => { n++; carga.textContent = `Carregando o 3D · ${n} de ${tot}`; };
+  await Promise.all([
+    ...meus.map((it) => pega(it.img).then((t) => { TEX[it.id] = t; conta(); })),
+    pega(MARCA === 'b' ? 'marca/b_vinho.png' : 'marca/consul.png').then((t) => { TEX[MARCA === 'b' ? 'marcaB' : 'marcaC'] = t; conta(); }),
+  ]);
+  buildFridge(MARCA);
+  // verificador: monta todos os slides com as portas fechadas e confere larguras, alturas e interseções
+  const nInter = verificaGeladeira(MARCA);
+  preenche3D();
+  pronto = true;
+  carga.textContent = '3D pronto'; setTimeout(() => carga.classList.add('fim'), 900);
+  document.body.classList.remove('carregando');
+  const c = cfg(slides[atual]);
+  if (c.tipo === '3d') aplica3d(c, false);
+  else { camera.position.set(-3.2, 1.75, 6.6); controls.target.set(-0.14, 0.88, -0.1); }
+  window.__deck = { relatorio, interseções: nInter, vai, fridges, camera, controls, verificaGeladeira, giro, cfg, slides };
+  console.log(relatorio.length ? 'VERIFICADOR: ' + relatorio.join(' | ') : 'VERIFICADOR: 0 conflitos');
+}
+inicia().catch((err) => { $('#carga').textContent = 'Não foi possível carregar o 3D: ' + err.message; console.error(err); });
