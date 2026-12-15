@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=5">
+<link rel="stylesheet" href="deck.css?v=6">
 </head>
 <!--
   COMO EDITAR (veja também o LEIAME.md desta pasta)
@@ -307,14 +307,16 @@
   </div>
 </section>
 
-<!-- 17 · CUBO NA GELADEIRA (data-area = área da geladeira; data-face = face que fica de frente; data-cam = close da câmera) -->
-<section class="slide s3d" data-cena="cuboGel" data-cam="aberta" data-portas="1,1" id="s-cubogel">
+<!-- 17 · CUBO NA GELADEIRA (geladeira vazia, só o cubo; data-area = área, data-face = face de frente, data-cam = close da câmera) -->
+<section class="slide s3d" data-cena="cuboGel" data-cam="aberta" data-portas="1,1" id="s-cubogel"
+  data-plano="pr0=;pr1=;pr2=;gav=;pp0=;pp1=;pp2=;pp3=;fzf=;fzs=;fp0=;fp1=">
   <div class="painel anim">
     <div class="kick">04 · Cubo giratório <i></i> <b>Na geladeira</b></div>
-    <h2>Sobrou espaço, <em>o cubo completa.</em></h2>
-    <p class="lead">Com 16 cm de altura, ele cabe em qualquer prateleira e no freezer, com a face que combina com o lugar.</p>
+    <h2>Cabe em qualquer <em>lugar da geladeira.</em></h2>
+    <p class="lead">Com 16 cm de altura, o cubo entra em todas as prateleiras e no freezer, sempre com a face que combina com o lugar.</p>
     <ul class="pecas lugares" data-lugares>
-      <li data-area="pr1" data-face="2" data-cam="pr1"><div class="im"><img src="cubo/f2.jpg" alt=""></div><b>Prateleira do meio</b><span>Face Refeições</span></li>
+      <li data-area="pr2" data-face="2" data-cam="pr2"><div class="im"><img src="cubo/f2.jpg" alt=""></div><b>Prateleira de cima</b><span>Face Refeições</span></li>
+      <li data-area="pr1" data-face="3" data-cam="pr1"><div class="im"><img src="cubo/f3.jpg" alt=""></div><b>Prateleira do meio</b><span>Face Suco</span></li>
       <li data-area="pr0" data-face="0" data-cam="pr0"><div class="im"><img src="cubo/f0.jpg" alt=""></div><b>Prateleira de baixo</b><span>Face Salada</span></li>
       <li data-area="fzs" data-face="1" data-cam="fzs"><div class="im"><img src="cubo/f1.jpg" alt=""></div><b>Freezer</b><span>Face Carnes congeladas</span></li>
     </ul>
@@ -357,6 +359,6 @@
 <div id="carga">Carregando o 3D…</div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="deck.js?v=5"></script>
+<script type="module" src="deck.js?v=6"></script>
 </body>
 </html>
