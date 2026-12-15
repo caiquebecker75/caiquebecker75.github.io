@@ -21,8 +21,7 @@ const dois = (n) => String(n).padStart(2, '0');
 const PLANO = {
   b: { pr0: ['B07'], pr1: ['B06', 'B08'], pr2: ['B11', 'B09'], gav: ['B19'], pp0: ['B12', 'B13', 'B14'], pp1: ['B16', 'B18'], pp2: ['B17'], pp3: [],
        fzf: ['B20', 'B02'], fzs: ['B01'], fp0: ['B03', 'B05'], fp1: [] },
-  // Consul: conferir no verificador quando a parte 2 entrar
-  c: { pr0: [], pr1: ['C06', 'C20'], pr2: ['C08', 'C07'], gav: ['C18'], pp0: ['C10', 'C11', 'C13', 'C12'], pp1: ['C15', 'C16'], pp2: ['C14'], pp3: [],
+  c: { pr0: ['C19'], pr1: ['C06', 'C20'], pr2: ['C08', 'C07'], gav: ['C18'], pp0: ['C10', 'C11', 'C13', 'C12'], pp1: ['C15', 'C16'], pp2: ['C14'], pp3: [],
        fzf: ['C21', 'C02'], fzs: ['C01'], fp0: ['C03', 'C04'], fp1: [] },
 };
 const AREA = {
@@ -311,6 +310,7 @@ function apoio(w, h, tipo, dmax) {
 // As faces vêm de cubo/ (geradas por _SCRIPTS/cubo_faces.py). Com o corpo girando +90°, a face de -x vem para a frente,
 // então f0 fica em +z, f1 em -x, f2 em -z e f3 em +x.
 const CUBO = { L: 0.16 };
+const CUBO_DIR = MARCA === 'b' ? 'cubo' : 'cubo-consul';
 let CUBO_MAT = null;
 function cubo() {
   const L = CUBO.L, g = new THREE.Group(); g.userData = { id: 'CUBO', w: L, h: L };
@@ -737,7 +737,8 @@ function preencheHTML() {
   $$('[data-conta=itens]').forEach((el) => (el.textContent = meus.length));
   $$('[data-conta=brastemp],[data-conta=consul]').forEach((el) => (el.textContent = Object.values(ITENS).filter((it) => it.marca === el.dataset.conta).length));
   // capa: uma coluna por marca (o dobro, para o laço contínuo)
-  $$('.fita[data-marca]').forEach((el) => { const h = Object.values(ITENS).filter((it) => it.marca === el.dataset.marca).map((it) => `<div class="peca">${img(it.id, 'decoding="async"')}</div>`).join(''); el.innerHTML = h + h; });
+  // data-metade="1" ou "2": a coluna leva metade das peças (capa da Consul, com duas colunas da mesma marca)
+  $$('.fita[data-marca]').forEach((el) => { const h = Object.values(ITENS).filter((it) => it.marca === el.dataset.marca).filter((it, i) => !el.dataset.metade || i % 2 === +el.dataset.metade - 1).map((it) => `<div class="peca">${img(it.id, 'decoding="async"')}</div>`).join(''); el.innerHTML = h + h; });
   $$('[data-mosaico]').forEach((el) => (el.innerHTML = el.dataset.mosaico.split(',').map((id) => `<div>${img(id)}</div>`).join('')));
   $$('[data-tira=cats]').forEach((el) => (el.innerHTML = ordem.map((c) => [c, meus.filter((it) => it.cat === c).length]).filter(([, n]) => n).map(([c, n]) => `<div>${CAT[c]}<b>${n}</b></div>`).join('')));
   // área por área: peças com foto e medida; contador das áreas
@@ -896,7 +897,7 @@ async function inicia() {
   const carga = $('#carga');
   const lst = await (await fetch('itens.json?v=1')).json();
   lst.forEach((it) => (ITENS[it.id] = it));
-  ITENS.CUBO = { id: 'CUBO', nome: 'Cubo giratório', marca: 'cubo', cat: 'cubo', w: CUBO.L * 100, h: CUBO.L * 100, img: 'cubo/f0.jpg' };
+  ITENS.CUBO = { id: 'CUBO', nome: 'Cubo giratório', marca: 'cubo', cat: 'cubo', w: CUBO.L * 100, h: CUBO.L * 100, img: `${CUBO_DIR}/f0.jpg` };
   layout();
   preencheHTML();
   montaUI();
@@ -913,7 +914,7 @@ async function inicia() {
   await Promise.all([
     ...meus.map((it) => pega(it.img).then((t) => { TEX[it.id] = t; conta(); })),
     pega(MARCA === 'b' ? 'marca/b_vinho.png' : 'marca/consul.png').then((t) => { TEX[MARCA === 'b' ? 'marcaB' : 'marcaC'] = t; conta(); }),
-    Promise.all(['f0', 'f1', 'f2', 'f3', 'topo', 'base'].map((f) => pega(`cubo/${f}.jpg`))).then((ts) => { TEX.cubo = ts; conta(); }),
+    Promise.all(['f0', 'f1', 'f2', 'f3', 'topo', 'base'].map((f) => pega(`${CUBO_DIR}/${f}.jpg`))).then((ts) => { TEX.cubo = ts; conta(); }),
   ]);
   buildFridge(MARCA);
   // verificador: monta todos os slides com as portas fechadas e confere larguras, alturas e interseções

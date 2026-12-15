@@ -305,3 +305,30 @@ ul.faces .im,ul.lugares .im{width:46px;height:46px;background:none;box-shadow:0 
 ul.faces .im img,ul.lugares .im img{inset:0;width:100%;height:100%;object-fit:cover;filter:none}
 ul.faces li.on .im,ul.lugares li.on .im{box-shadow:0 0 0 2px #fff}
 #s-cubo .medida{margin-top:4px}
+
+/* ---------- parte 2 · Consul: verdes medidos em consul.com.br em 15/12/2026 ----------
+   verde #0A6560 (botões do site) no lugar do laranja e do marsala · verde-escuro #003837 (cabeçalho do site)
+   lima #ADFF36 (destaques) sobre verde e sobre fundo escuro · os produtos seguem no verde #8DB241 aprovado */
+body[data-marca="c"]{--bv:#0A6560;--bo:#0A6560;--acc:#0A6560;--acc2:#0A6560;--cg:#ADFF36;--ce:#003837;--cl:#ADFF36}
+body[data-marca="c"] #topo .parte{background:var(--ce)}
+body[data-marca="c"] #topo .parte img{background:none;padding:0 8px 0 2px;height:16px}
+body[data-marca="c"] #bar i{background:linear-gradient(90deg,var(--bo),var(--cl))}
+body[data-marca="c"].escuro h2 em,body[data-marca="c"] .s3d .painel h2 em{color:var(--cl)}
+body[data-marca="c"].escuro ol.linhas li>span{color:var(--cl)}
+body[data-marca="c"] .painel{box-shadow:18px 0 50px rgba(0,40,38,.16)}
+body[data-marca="c"]:not(.lado) .painel{box-shadow:0 -10px 30px rgba(0,40,38,.18)}
+body[data-marca="c"]:not(.lado).ver3d #base{background:linear-gradient(0deg,var(--bo) 62%,rgba(10,101,96,0))}
+body[data-marca="c"] #capa::after{background:radial-gradient(circle at 12% 88%,rgba(10,101,96,.5),transparent 42%)}
+body[data-marca="c"] .col.ce{background:linear-gradient(180deg,#00292a 0%,var(--ce) 55%,#0a4f4c 100%)}
+body[data-marca="c"] .col.ct{background:linear-gradient(180deg,#07524e 0%,var(--bo) 60%,#14807a 100%)}
+body[data-marca="c"] .col.ct .fita{animation-duration:70s;animation-direction:reverse}
+body[data-marca="c"] .col.ce .selo{background:linear-gradient(0deg,#00292a 0%,#00292a 45%,rgba(0,41,42,0) 100%)}
+body[data-marca="c"] .col.ct .selo{background:linear-gradient(0deg,#064a46 0%,#064a46 45%,rgba(6,74,70,0) 100%)}
+body[data-marca="c"] .col .selo img{height:26px}
+body[data-marca="c"] .mosaico div:nth-child(1),body[data-marca="c"] .mosaico div:nth-child(4){background:linear-gradient(160deg,#0b4a48,var(--ce) 60%,#002627)}
+body[data-marca="c"] .mosaico div:nth-child(2),body[data-marca="c"] .mosaico div:nth-child(3){background:linear-gradient(160deg,#137d77,var(--bo) 60%,#06504c)}
+body[data-marca="c"] .mosaico img{filter:drop-shadow(0 16px 20px rgba(0,20,18,.36))}
+body[data-marca="c"] .divisor::before{background:radial-gradient(circle at 85% 20%,rgba(173,255,54,.1),transparent 45%),radial-gradient(circle at 10% 90%,rgba(10,101,96,.55),transparent 50%)}
+body[data-marca="c"] .tira.areas b{color:var(--cl)}
+/* troca de parte no fim */
+.fim .btn{align-self:flex-start;margin-top:6px}
