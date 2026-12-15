@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=4">
+<link rel="stylesheet" href="deck.css?v=5">
 </head>
 <!--
   COMO EDITAR (veja também o LEIAME.md desta pasta)
@@ -46,7 +46,7 @@
   <div class="txt anim">
     <div class="kick">WHI002 · 75 LAB × Whirlpool · <b>Apresentação R02</b></div>
     <h1>Projeto MPDV<br>Gelar 2027<br><em class="b">Brastemp</em><br><em class="c">&amp; Consul</em></h1>
-    <p class="lead">Comidas, potes, garrafas e embalagens impressas em PETG cristal, de frente e em escala real, dentro das geladeiras Brastemp e Consul expostas na loja. Começamos pela Brastemp.</p>
+    <p class="lead">Alimentos impressos em PETG cristal, em escala real, dentro das geladeiras Brastemp e Consul da loja.</p>
     <div class="acoes">
       <button class="btn o" data-vai="2">Começar <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <button class="btn l" data-vai-cap="Itens">Ver todos os itens</button>
@@ -162,7 +162,7 @@
   <div class="sh anim">
     <div class="num">03</div>
     <div class="kick">As peças</div>
-    <h2>Comida de verdade, <em>na medida de verdade.</em></h2>
+    <h2>Comida de verdade,<br><em>na medida de verdade.</em></h2>
     <p class="lead">Cada peça leva a foto de frente de um alimento, na embalagem em que ele seria guardado em casa, impressa no tamanho real do produto.</p>
     <div class="tira areas" data-tira="cats"></div>
   </div>
@@ -290,27 +290,39 @@
   </div>
 </section>
 
-<!-- 16 · PRÓXIMOS PASSOS -->
-<section class="slide html" data-cap="Próximos passos">
-  <div class="sh">
-    <div class="passos">
-      <div class="txt anim">
-        <div class="kick">04 · Próximos passos</div>
-        <h2>Brastemp aprovada,<br><em>Consul no mesmo racional.</em></h2>
-        <p class="lead">O que for decidido aqui vale para a Consul: a mesma estrutura, o mesmo passeio pela geladeira e a mesma vitrine de itens.</p>
-      </div>
-      <ol class="trilha anim">
-        <li class="ag"><span>01</span><b>Aprovar a Brastemp</b><i>agora</i><p>Itens, apoio (triângulo ou quadrado) e posição de cada peça na geladeira.</p></li>
-        <li><span>02</span><b>Consul completa</b><i>depois da 01</i><p>Mesma apresentação, com a geladeira Consul de 183 cm e o verde da marca.</p></li>
-        <li><span>03</span><b>Artes finais</b><i>em paralelo</i><p>Cada imagem fechada em alta, em escala real, com a cor de rótulos e tampas conferida.</p></li>
-        <li><span>04</span><b>Executivo da faca e cotação</b><i>após aprovação</i><p>Planificado com cortes e vincos por peça, lista de material e caderno de cotação.</p></li>
-        <li><span>05</span><b>Prova na geladeira real</b><i>antes do lote</i><p>Impressão de teste em PETG, montagem e foto dentro de uma Brastemp de loja.</p></li>
-      </ol>
-    </div>
+<!-- 16 · CUBO GIRATÓRIO (as faces ficam em cubo/, geradas por _SCRIPTS/cubo_faces.py; clique numa face para girar até ela) -->
+<section class="slide s3d" data-cap="Cubo giratório" data-cena="cubo" data-cam="palco" data-giro="CUBO" id="s-cubo">
+  <div class="painel anim">
+    <div class="kick">04 · Cubo giratório</div>
+    <h2>Um cubo, <em>quatro alimentos.</em></h2>
+    <p class="lead">O promotor gira o cubo até a face que quer mostrar e completa os espaços vazios da geladeira.</p>
+    <ul class="pecas faces" data-faces>
+      <li data-face="0"><div class="im"><img src="cubo/f0.jpg" alt=""></div><b>Salada</b><span>Fundo laranja</span></li>
+      <li data-face="1"><div class="im"><img src="cubo/f1.jpg" alt=""></div><b>Carnes congeladas</b><span>Fundo marsala</span></li>
+      <li data-face="2"><div class="im"><img src="cubo/f2.jpg" alt=""></div><b>Refeições</b><span>Fundo laranja</span></li>
+      <li data-face="3"><div class="im"><img src="cubo/f3.jpg" alt=""></div><b>Suco</b><span>Fundo marsala</span></li>
+    </ul>
+    <div class="medida">16 × 16 × 16<small>cm</small></div>
+    <p class="livre">PETG 1 mm com impressão UV · uma faca só, com o logo no topo</p>
   </div>
 </section>
 
-<!-- 17 · FIM -->
+<!-- 17 · CUBO NA GELADEIRA (data-area = área da geladeira; data-face = face que fica de frente; data-cam = close da câmera) -->
+<section class="slide s3d" data-cena="cuboGel" data-cam="aberta" data-portas="1,1" id="s-cubogel">
+  <div class="painel anim">
+    <div class="kick">04 · Cubo giratório <i></i> <b>Na geladeira</b></div>
+    <h2>Sobrou espaço, <em>o cubo completa.</em></h2>
+    <p class="lead">Com 16 cm de altura, ele cabe em qualquer prateleira e no freezer, com a face que combina com o lugar.</p>
+    <ul class="pecas lugares" data-lugares>
+      <li data-area="pr1" data-face="2" data-cam="pr1"><div class="im"><img src="cubo/f2.jpg" alt=""></div><b>Prateleira do meio</b><span>Face Refeições</span></li>
+      <li data-area="pr0" data-face="0" data-cam="pr0"><div class="im"><img src="cubo/f0.jpg" alt=""></div><b>Prateleira de baixo</b><span>Face Salada</span></li>
+      <li data-area="fzs" data-face="1" data-cam="fzs"><div class="im"><img src="cubo/f1.jpg" alt=""></div><b>Freezer</b><span>Face Carnes congeladas</span></li>
+    </ul>
+    <p class="livre" data-livre-cubo></p>
+  </div>
+</section>
+
+<!-- 18 · FIM -->
 <section class="slide html escuro fim" data-tema="escuro">
   <div class="sh anim">
     <div style="display:flex;flex-direction:column;gap:22px">
@@ -345,6 +357,6 @@
 <div id="carga">Carregando o 3D…</div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="deck.js?v=4"></script>
+<script type="module" src="deck.js?v=5"></script>
 </body>
 </html>

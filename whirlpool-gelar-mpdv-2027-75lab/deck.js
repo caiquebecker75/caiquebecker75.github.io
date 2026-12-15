@@ -307,7 +307,30 @@ function apoio(w, h, tipo, dmax) {
   return g;
 }
 
+// ---------- cubo giratório (aresta de 16 cm, quatro faces de alimento, logo no topo) ----------
+// As faces vêm de cubo/ (geradas por _SCRIPTS/cubo_faces.py). Com o corpo girando +90°, a face de -x vem para a frente,
+// então f0 fica em +z, f1 em -x, f2 em -z e f3 em +x.
+const CUBO = { L: 0.16 };
+let CUBO_MAT = null;
+function cubo() {
+  const L = CUBO.L, g = new THREE.Group(); g.userData = { id: 'CUBO', w: L, h: L };
+  if (!CUBO_MAT) {
+    // cor conferida por pixel: com 0,82 e rugosidade alta, a frente lê #E2620C para o laranja #DF6211 (luz cheia lava para coral)
+    const m = (t) => new THREE.MeshStandardMaterial({ map: t, color: new THREE.Color(0.82, 0.82, 0.82), roughness: 0.7, envMapIntensity: 0.4, metalness: 0 });
+    const F = TEX.cubo; // f0, f1, f2, f3, topo, base · ordem do BoxGeometry: +x, -x, +y, -y, +z, -z
+    CUBO_MAT = [m(F[3]), m(F[1]), m(F[4]), m(F[5]), m(F[0]), m(F[2])];
+  }
+  const corpo = new THREE.Group(); corpo.position.z = -L / 2; g.add(corpo);
+  const geo = new RoundedBoxGeometry(L, L, L, 3, 0.0025); geo.translate(0, L / 2, 0);
+  const c = new THREE.Mesh(geo, CUBO_MAT); c.castShadow = true; c.receiveShadow = true; corpo.add(c);
+  const sm = new THREE.Mesh(new THREE.PlaneGeometry(L * 1.45, L * 1.45), new THREE.MeshBasicMaterial({ map: sombraTex, transparent: true, depthWrite: false, opacity: 0.45, color: '#000' }));
+  sm.rotation.x = -Math.PI / 2; sm.position.set(0, 0.0012, -L / 2); sm.renderOrder = 1; sm.userData.sombra = true; g.add(sm);
+  g.userData.corpo = corpo;
+  return g;
+}
+
 function peca(id, dmax) {
+  if (id === 'CUBO') return cubo();
   const it = ITENS[id], tex = TEX[id], w = it.w / 100, h = it.h / 100;
   const g = new THREE.Group(); g.userData = { id, w, h };
   const geo = new THREE.PlaneGeometry(w, h); geo.translate(0, h / 2, 0);
@@ -327,6 +350,7 @@ class Fileira {
     Object.assign(this, { nome, marca, ancora, larg, hmax, dmax, gap, ids: [], pecas: [] });
   }
   monta(ids) {
+    (this.to || []).forEach(clearTimeout); this.to = [];
     this.pecas.forEach((p) => this.ancora.remove(p));
     this.ids = ids.slice();
     const ws = ids.map((id) => ITENS[id].w / 100);
@@ -352,6 +376,29 @@ class Fileira {
     });
   }
   refaz() { this.monta(this.ids); }
+  // reorganiza deslizando as peças que ficam; a que sai encolhe e a que entra aparece depois que abriram espaço
+  desliza(ids, atraso = 0) {
+    (this.to || []).forEach(clearTimeout); this.to = [];
+    if (REDUZ) { this.monta(ids); return; }
+    const velhas = new Map(this.pecas.map((p) => [p.userData.id, p]));
+    const ws = ids.map((id) => ITENS[id].w / 100);
+    const tot = ws.reduce((a, b) => a + b, 0) + this.gap * Math.max(0, ids.length - 1);
+    let x = -tot / 2;
+    this.pecas = ids.map((id, i) => {
+      const alvo = x + ws[i] / 2; x += ws[i] + this.gap;
+      let p = velhas.get(id);
+      if (p) {
+        velhas.delete(id);
+        this.to.push(setTimeout(() => { const x0 = p.position.x; tween(0.7, (k) => (p.position.x = x0 + (alvo - x0) * k)); }, atraso * 1000));
+      } else {
+        p = peca(id, this.dmax); p.position.x = alvo; p.scale.setScalar(0.0001); this.ancora.add(p);
+        this.to.push(setTimeout(() => tween(0.6, (k) => p.scale.setScalar(Math.max(0.0001, k)), null, backOut), (atraso + 0.7) * 1000));
+      }
+      return p;
+    });
+    velhas.forEach((p) => tween(0.3, (k) => p.scale.setScalar(Math.max(0.0001, 1 - k)), () => this.ancora.remove(p)));
+    this.ids = ids.slice();
+  }
 }
 
 // ---------- palco dos giros ----------
@@ -448,6 +495,8 @@ function cam(nomeCam) {
     case 'completa': return [V(fx - 1.26, 1.33, 4.55), V(fx - 0.1, 0.9, -0.15)];
     case 'pr1': return [V(fx - 0.08, s.prat[1] + 0.2, 0.72), V(fx, s.prat[1] + 0.085, -0.22)];
     case 'pr01': return [V(fx - 0.1, s.prat[1] + 0.12, 1.02), V(fx, (s.prat[0] + s.prat[1]) / 2 + 0.06, -0.22)];
+    case 'pr0': return [V(fx - 0.08, s.prat[0] + 0.2, 0.72), V(fx, s.prat[0] + 0.085, -0.22)];
+    case 'fzs': return [V(fx - 0.08, s.fzPrat + 0.2, 0.72), V(fx, s.fzPrat + 0.085, -0.22)];
     case 'pr2': return [V(fx - 0.08, s.prat[2] + 0.24, 0.78), V(fx, s.prat[2] + 0.11, -0.22)];
     case 'gav': return [V(fx - 0.05, s.prat[0] + 0.2, 0.72), V(fx, s.frY[0] + 0.1, -0.2)];
     case 'fz': return [V(fx - 0.08, s.fzY[0] + 0.3, 0.95), V(fx, s.fzY[0] + 0.2, -0.22)];
@@ -465,7 +514,8 @@ function palcoCam() {
   const W = x1 - x0 + (um ? 0.2 : 0.12), H = hm + (um ? 0.2 : 0.16), t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const dist = Math.max(H / (2 * t) * 1.45, W / (2 * t * aspEf) * 1.12, 0.55);
   const cx = PX + (x0 + x1) / 2 + (um ? 0.02 : 0), cy = PY + hm * 0.5;
-  return [new THREE.Vector3(cx - dist * 0.12, cy + dist * 0.16, 0.05 + dist), new THREE.Vector3(cx, cy - 0.01, 0.0)];
+  const alto = ps[0].userData.id === 'CUBO' ? 0.4 : 0.16;
+  return [new THREE.Vector3(cx - dist * 0.12, cy + dist * alto, 0.05 + dist), new THREE.Vector3(cx, cy - 0.01, 0.0)];
 }
 
 function enquadra(c, dur) {
@@ -500,19 +550,60 @@ function enche() {
 }
 
 function aplica3d(c, anima) {
-  limpaEnche();
-  if (c.cena === 'tour' || c.cena === 'enche') {
+  limpaEnche(); paraCubo();
+  if (c.cena === 'tour' || c.cena === 'enche' || c.cena === 'cuboGel') {
     aplicaPlano(c.plano, anima && c.cena === 'tour' && cenaAtual === 'tour');
     if (c.cena === 'enche') enche();
   }
-  if (c.cena === 'giro' || c.cena === 'estrutura') {
+  if (c.cena === 'giro' || c.cena === 'estrutura' || c.cena === 'cubo') {
     giro.gap = c.cena === 'estrutura' ? 0.22 : 0.06; giro.monta(c.giro); giroT0 = performance.now() / 1000;
     if (c.cena === 'estrutura') montaEstrutura();
   }
   montaRotulos(c);
   cenaAtual = c.cena;
-  portas(c.cena === 'tour' || c.cena === 'enche' ? c.portas : { fr: 0, fz: 0 });
+  portas(c.cena === 'tour' || c.cena === 'enche' || c.cena === 'cuboGel' ? c.portas : { fr: 0, fz: 0 });
   enquadra(c, anima ? undefined : 0.001);
+  if (c.cena === 'cubo') { cuboEst.alvo = 0; cuboEst.prox = performance.now() / 1000 + 2.2; marcaFace(); }
+  if (c.cena === 'cuboGel') iniciaCuboGel();
+}
+
+// ---------- cubo: gira de face em face no palco; na geladeira, muda de lugar ----------
+const cuboEst = { alvo: 0, prox: 0, tw: null };
+const faceDe = (a) => ((Math.round(a / (Math.PI / 2)) % 4) + 4) % 4;
+function marcaFace() { $$('#s-cubo [data-faces] li').forEach((li) => li.classList.toggle('on', +li.dataset.face === faceDe(cuboEst.alvo))); }
+function giraCubo(alvo, dur = 1.1) {
+  const corpo = giro.pecas[0]?.userData.corpo; if (!corpo) return;
+  if (cuboEst.tw) tweens.delete(cuboEst.tw);
+  const a0 = corpo.rotation.y; cuboEst.alvo = alvo; marcaFace();
+  cuboEst.tw = tween(dur, (k) => (corpo.rotation.y = a0 + (alvo - a0) * k), () => (cuboEst.tw = null));
+}
+function escolheFace(n) {
+  const passos = (n - faceDe(cuboEst.alvo) + 4) % 4;
+  cuboEst.prox = performance.now() / 1000 + 7;
+  if (passos) giraCubo(cuboEst.alvo + passos * Math.PI / 2, 0.8 + 0.3 * passos);
+}
+const cuboGel = { i: -1, timer: 0, to: 0 };
+const lugaresCubo = () => $$('#s-cubogel [data-lugares] li');
+function paraCubo() {
+  clearInterval(cuboGel.timer); clearTimeout(cuboGel.to); cuboGel.i = -1;
+  if (fridges[MARCA]) for (const n in fridges[MARCA].fil) { const r = fridges[MARCA].fil[n]; (r.to || []).forEach(clearTimeout); r.to = []; }
+}
+function poeCubo(i) {
+  const lis = lugaresCubo(); if (!lis.length) return;
+  i = (i + lis.length) % lis.length;
+  const f = fridges[MARCA].fil, base = cfg($('#s-cubogel')).plano, ant = cuboGel.i;
+  if (i === ant) return;
+  cuboGel.i = i;
+  if (ant >= 0) { const a = lis[ant].dataset.area; f[a].desliza(base[a] || [], 0.25); }
+  const li = lis[i], a = li.dataset.area;
+  if (li.dataset.cam) enquadra({ cam: li.dataset.cam, cena: 'cuboGel' }, REDUZ ? 0.001 : 1.5);
+  f[a].desliza([...(base[a] || []), 'CUBO'], 0.8);
+  const cb = f[a].pecas.find((p) => p.userData.id === 'CUBO'); if (cb) cb.userData.corpo.rotation.y = +li.dataset.face * Math.PI / 2;
+  lis.forEach((l, j) => l.classList.toggle('on', j === i));
+  $$('[data-livre-cubo]').forEach((el) => (el.textContent = `Altura livre ${fmt(f[a].hmax * 100)} cm · cubo ${fmt(CUBO.L * 100)} cm`));
+}
+function iniciaCuboGel() {
+  cuboGel.to = setTimeout(() => { poeCubo(0); cuboGel.timer = setInterval(() => poeCubo(cuboGel.i + 1), 5200); }, REDUZ ? 0 : 2100);
 }
 
 function vai(i, anima = true) {
@@ -534,6 +625,7 @@ function vai(i, anima = true) {
     mostra3d(false);
     [...$('#labels').children].forEach((d) => d.remove());
   }
+  if (c.cena !== 'cuboGel') paraCubo();
   fechaZoom();
   if (sec.id === 's-itens') vitrine();
 }
@@ -580,6 +672,13 @@ function cota(g, A, B, txt, lado, o) {
 function cotas() {
   const gw = $('#cw'), gh = $('#ch');
   const e = slides[atual] && cfg(slides[atual]);
+  if (ver3d && e && e.cena === 'cubo' && giro.pecas[0]?.userData.corpo && !camTw) {
+    const p = giro.pecas[0], L = CUBO.L, o = Math.max(0, Math.cos(4 * p.userData.corpo.rotation.y)) ** 12; p.getWorldPosition(vtmp);
+    const x = vtmp.x, y = vtmp.y, z = vtmp.z;
+    cota(gw, proj(x - L / 2, y + 0.002, z + 0.05), proj(x + L / 2, y + 0.002, z + 0.05), `${fmt(L * 100)} cm`, 'baixo', o);
+    cota(gh, proj(x + L / 2 + 0.03, y, z), proj(x + L / 2 + 0.03, y + L, z), `${fmt(L * 100)} cm`, 'lado', o);
+    return;
+  }
   if (!ver3d || !e || e.cena !== 'giro' || giro.pecas.length !== 1 || camTw) { gw.style.opacity = 0; gh.style.opacity = 0; return; }
   const p = giro.pecas[0], { w, h, id } = p.userData; p.getWorldPosition(vtmp);
   const x = vtmp.x, y = vtmp.y, z = vtmp.z, o = Math.max(0, Math.cos(p.rotation.y)) ** 10;
@@ -604,7 +703,12 @@ function verificaGeladeira(k) {
   [f.pfr, f.pfz].forEach((p) => p.children.forEach((c) => { if (c.isMesh && c.userData.interno) internas.push({ n: 'porta', b: caixaDe(c) }); }));
   let n = 0;
   internas.forEach((a) => fixas.forEach((b) => { if (encolhe(a.b).intersectsBox(b.b)) { n++; relatorio.push(`${k}: peça da porta cruza o gabinete`); } }));
-  const planos = slides.map(cfg).filter((c) => c.cena === 'tour' || c.cena === 'enche').map((c) => c.plano);
+  const planos = [];
+  slides.forEach((sec) => {
+    const c = cfg(sec);
+    if (c.cena === 'tour' || c.cena === 'enche') planos.push(c.plano);
+    if (c.cena === 'cuboGel') $$('[data-lugares] li', sec).forEach((li) => { const a = li.dataset.area; planos.push({ ...c.plano, [a]: [...(c.plano[a] || []), 'CUBO'] }); });
+  });
   planos.forEach((pl) => {
     const cx = [];
     for (const nomeF in f.fil) { const r = f.fil[nomeF]; r.monta(pl[nomeF] ?? []); r.pecas.forEach((p) => cx.push({ n: `${nomeF}:${p.userData.id}`, b: caixaDe(p) })); }
@@ -683,7 +787,7 @@ function vitrine() {
   const k = Math.max(4, Math.min(13, innerWidth / 40, (el.clientHeight - 66 - 24) / alto));
   el.style.setProperty('--k', k.toFixed(2));
   const t = $('.trilho', el); if (!t) return;
-  requestAnimationFrame(() => (t.style.animationDuration = `${(t.scrollWidth / 2 / 36).toFixed(1)}s`));
+  requestAnimationFrame(() => (t.style.animationDuration = `${(t.scrollWidth / 2 / 72).toFixed(1)}s`));
 }
 function abreZoom(id) {
   const z = $('#zoom'), it = ITENS[id]; if (!z || !it) return;
@@ -738,6 +842,12 @@ function montaUI() {
   $('#zoom')?.addEventListener('click', fechaZoom);
   // peça a peça: miniaturas
   $$('[data-minis]').forEach((el) => el.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) mostraPeca(b.dataset.id); }));
+  // cubo: clicar numa face gira até ela; clicar num lugar leva o cubo para lá (e para o ciclo)
+  $$('[data-faces]').forEach((el) => el.addEventListener('click', (ev) => { const li = ev.target.closest('li'); if (li) escolheFace(+li.dataset.face); }));
+  $$('[data-lugares]').forEach((el) => el.addEventListener('click', (ev) => {
+    const li = ev.target.closest('li'); if (!li || !pronto) return;
+    clearInterval(cuboGel.timer); clearTimeout(cuboGel.to); poeCubo(lugaresCubo().indexOf(li));
+  }));
   addEventListener('resize', () => {
     layout(); vitrine();
     const sec = slides[atual]; if (!pronto || !sec || cfg(sec).tipo !== '3d') return;
@@ -763,6 +873,7 @@ function loop() {
   f.luzFr.intensity = 1.6 * Math.min(1, ofr * 3); f.luzFz.intensity = 0.9 * Math.min(1, ofz * 3);
   f.led.material.emissiveIntensity = 2.2 * Math.min(1, ofr * 3); f.ledFz.material.emissiveIntensity = 2.2 * Math.min(1, ofz * 3);
   const e = slides[atual] && cfg(slides[atual]);
+  if (e && e.cena === 'cubo' && !REDUZ && !camTw && tt > cuboEst.prox) { cuboEst.prox = tt + 3.1; giraCubo(cuboEst.alvo + Math.PI / 2); }
   if (e && (e.cena === 'giro' || e.cena === 'estrutura')) {
     giro.pecas.forEach((p, i) => {
       if (e.cena === 'estrutura') { p.rotation.y = REDUZ ? -0.9 : tt * 0.55 + i * 1.2; return; }
@@ -785,6 +896,7 @@ async function inicia() {
   const carga = $('#carga');
   const lst = await (await fetch('itens.json?v=1')).json();
   lst.forEach((it) => (ITENS[it.id] = it));
+  ITENS.CUBO = { id: 'CUBO', nome: 'Cubo giratório', marca: 'cubo', cat: 'cubo', w: CUBO.L * 100, h: CUBO.L * 100, img: 'cubo/f0.jpg' };
   layout();
   preencheHTML();
   montaUI();
@@ -796,11 +908,12 @@ async function inicia() {
   const meus = lst.filter((it) => it.marca === MARCA_JSON);
   const tl = new THREE.TextureLoader();
   const pega = (url) => new Promise((ok, erro) => tl.load(url, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); ok(t); }, undefined, erro));
-  let n = 0; const tot = meus.length + 1;
+  let n = 0; const tot = meus.length + 2;
   const conta = () => { n++; carga.textContent = `Carregando o 3D · ${n} de ${tot}`; };
   await Promise.all([
     ...meus.map((it) => pega(it.img).then((t) => { TEX[it.id] = t; conta(); })),
     pega(MARCA === 'b' ? 'marca/b_vinho.png' : 'marca/consul.png').then((t) => { TEX[MARCA === 'b' ? 'marcaB' : 'marcaC'] = t; conta(); }),
+    Promise.all(['f0', 'f1', 'f2', 'f3', 'topo', 'base'].map((f) => pega(`cubo/${f}.jpg`))).then((ts) => { TEX.cubo = ts; conta(); }),
   ]);
   buildFridge(MARCA);
   // verificador: monta todos os slides com as portas fechadas e confere larguras, alturas e interseções
@@ -812,7 +925,7 @@ async function inicia() {
   const c = cfg(slides[atual]);
   if (c.tipo === '3d') aplica3d(c, false);
   else { camera.position.set(-3.2, 1.75, 6.6); controls.target.set(-0.14, 0.88, -0.1); }
-  window.__deck = { relatorio, interseções: nInter, vai, fridges, camera, controls, verificaGeladeira, giro, cfg, slides, mostraPeca, LISTA };
+  window.__deck = { relatorio, interseções: nInter, vai, fridges, camera, controls, verificaGeladeira, giro, cfg, slides, mostraPeca, LISTA, poeCubo, cuboEst };
   console.log(relatorio.length ? 'VERIFICADOR: ' + relatorio.join(' | ') : 'VERIFICADOR: 0 conflitos');
 }
 inicia().catch((err) => { $('#carga').textContent = 'Não foi possível carregar o 3D: ' + err.message; console.error(err); });
