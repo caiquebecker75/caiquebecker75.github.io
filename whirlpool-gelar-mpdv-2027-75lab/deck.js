@@ -19,7 +19,7 @@ const dois = (n) => String(n).padStart(2, '0');
 // Áreas: pr0/pr1/pr2 prateleiras de baixo, meio e cima · gav gaveta · pp0–pp3 compartimentos da porta (de baixo para cima)
 // fzf/fzs freezer embaixo e em cima · fp0/fp1 porta do freezer. Cada slide pode trocar áreas com data-plano.
 const PLANO = {
-  b: { pr0: [], pr1: ['B06', 'B08'], pr2: ['B11', 'B09'], gav: ['B19'], pp0: ['B12', 'B13', 'B14'], pp1: ['B16', 'B18'], pp2: ['B17'], pp3: [],
+  b: { pr0: ['B07'], pr1: ['B06', 'B08'], pr2: ['B11', 'B09'], gav: ['B19'], pp0: ['B12', 'B13', 'B14'], pp1: ['B16', 'B18'], pp2: ['B17'], pp3: [],
        fzf: ['B20', 'B02'], fzs: ['B01'], fp0: ['B03', 'B05'], fp1: [] },
   // Consul: conferir no verificador quando a parte 2 entrar
   c: { pr0: [], pr1: ['C06', 'C20'], pr2: ['C08', 'C07'], gav: ['C18'], pp0: ['C10', 'C11', 'C13', 'C12'], pp1: ['C15', 'C16'], pp2: ['C14'], pp3: [],
@@ -401,7 +401,7 @@ const areaDe = (id) => Object.keys(PLANO_COMPLETO).find((a) => PLANO_COMPLETO[a]
 // ---------- slides ----------
 const slides = $$('.slide');
 const N = slides.length;
-let atual = -1, cenaAtual = '', pronto = false, ver3d = false, fadeAte = 0, aspEf = 1;
+let atual = -1, cenaAtual = '', pronto = false, ver3d = false, fadeAte = 0, aspEf = 1, giroT0 = 0;
 let timers = [], tweensEnche = [];
 
 function cfg(sec) {
@@ -447,6 +447,7 @@ function cam(nomeCam) {
     case 'aberta': return [V(fx - 0.6, 1.27, 4.72), V(fx - 0.12, 0.9, -0.15)];
     case 'completa': return [V(fx - 1.26, 1.33, 4.55), V(fx - 0.1, 0.9, -0.15)];
     case 'pr1': return [V(fx - 0.08, s.prat[1] + 0.2, 0.72), V(fx, s.prat[1] + 0.085, -0.22)];
+    case 'pr01': return [V(fx - 0.1, s.prat[1] + 0.12, 1.02), V(fx, (s.prat[0] + s.prat[1]) / 2 + 0.06, -0.22)];
     case 'pr2': return [V(fx - 0.08, s.prat[2] + 0.24, 0.78), V(fx, s.prat[2] + 0.11, -0.22)];
     case 'gav': return [V(fx - 0.05, s.prat[0] + 0.2, 0.72), V(fx, s.frY[0] + 0.1, -0.2)];
     case 'fz': return [V(fx - 0.08, s.fzY[0] + 0.3, 0.95), V(fx, s.fzY[0] + 0.2, -0.22)];
@@ -505,7 +506,7 @@ function aplica3d(c, anima) {
     if (c.cena === 'enche') enche();
   }
   if (c.cena === 'giro' || c.cena === 'estrutura') {
-    giro.gap = c.cena === 'estrutura' ? 0.22 : 0.06; giro.monta(c.giro);
+    giro.gap = c.cena === 'estrutura' ? 0.22 : 0.06; giro.monta(c.giro); giroT0 = performance.now() / 1000;
     if (c.cena === 'estrutura') montaEstrutura();
   }
   montaRotulos(c);
@@ -533,7 +534,8 @@ function vai(i, anima = true) {
     mostra3d(false);
     [...$('#labels').children].forEach((d) => d.remove());
   }
-  if (sec.id === 's-itens') escala();
+  fechaZoom();
+  if (sec.id === 's-itens') vitrine();
 }
 
 function mostra3d(on) {
@@ -619,81 +621,81 @@ function verificaGeladeira(k) {
 }
 
 // ---------- conteúdo HTML gerado a partir dos itens ----------
-const CAT = { saladas: 'Saladas', potes: 'Potes e refeições', bebidas: 'Bebidas', temperos: 'Temperos e molhos', congelados: 'Congelados', gaveta: 'Hortifrúti' };
+const CAT = { saladas: 'Saladas', potes: 'Refeições', bebidas: 'Bebidas', temperos: 'Temperos e molhos', congelados: 'Congelados', gaveta: 'Hortifrúti' };
 const img = (id, extra = '') => `<img src="${ITENS[id].img}" alt="${nome(id)}" ${extra}>`;
-let DESTAQUES = [];
+let LISTA = []; // peças da marca, por categoria (vitrine e peça a peça)
 
 function preencheHTML() {
   const meus = Object.values(ITENS).filter((it) => it.marca === MARCA_JSON);
-  PLANO_COMPLETO = { ...cfg(slides.find((s) => cfg(s).cena === 'enche') || slides[0]).plano };
-  DESTAQUES = slides.map(cfg).filter((c) => c.cena === 'giro').map((c) => c.giro[0]);
-  $$('[data-conta=itens]').forEach((el) => (el.textContent = meus.length));
-  $$('[data-conta=destaques]').forEach((el) => (el.textContent = DESTAQUES.length));
-  // capa: colunas de produtos (o dobro, para o laço contínuo)
-  $$('.fita[data-ids]').forEach((el) => { const h = el.dataset.ids.split(',').filter((id) => ITENS[id]).map((id) => `<div class="peca">${img(id, 'decoding="async"')}</div>`).join(''); el.innerHTML = h + h; });
-  $$('[data-mosaico]').forEach((el) => (el.innerHTML = el.dataset.mosaico.split(',').map((id) => `<div>${img(id)}</div>`).join('')));
-  $$('[data-tira=destaques]').forEach((el) => (el.innerHTML = DESTAQUES.map((id) => `<div>${img(id)}</div>`).join('')));
-  // grade de itens, por categoria
+  PLANO_COMPLETO = { ...PLANO[MARCA] };
   const ordem = Object.keys(CAT);
-  const lst = meus.slice().sort((a, b) => ordem.indexOf(a.cat) - ordem.indexOf(b.cat) || a.id.localeCompare(b.id));
-  $('#grade').innerHTML = lst.map((it) => {
-    const d = DESTAQUES.includes(it.id);
-    return `<div class="card${d ? ' d' : ''}">${d ? '<span class="estrela">★</span>' : ''}<div class="im">${img(it.id, 'loading="lazy"')}</div><b>${it.nome}</b><span>${CAT[it.cat] || it.cat} · ${medida(it.id)}</span></div>`;
-  }).join('');
-  $('#escala').innerHTML = lst.map((it) => `<div class="e${DESTAQUES.includes(it.id) ? ' d' : ''}" style="--h:${it.h}">${img(it.id, 'loading="lazy"')}<span>${it.id} · ${fmt(it.h)} cm</span></div>`).join('');
-  // destaques: nome, medida, local e resolução
-  const ds = slides.filter((s) => cfg(s).cena === 'giro');
-  ds.forEach((sec, i) => {
-    const id = cfg(sec).giro[0], it = ITENS[id]; if (!it) return;
-    $$('[data-n]', sec).forEach((el) => (el.textContent = `${i + 1}/${ds.length}`));
-    $$('[data-nome]', sec).forEach((el) => { if (!el.textContent.trim()) el.textContent = it.nome; });
-    $$('[data-medida]', sec).forEach((el) => (el.innerHTML = `${fmt(it.w)} × ${fmt(it.h)}<small>cm</small>`));
-    const a = areaDe(id), baixa = it.dpi < 150;
-    $$('[data-meta]', sec).forEach((el) => (el.innerHTML = `<dt>Local</dt><dd>${a ? AREA[a] : '—'}</dd><dt>Categoria</dt><dd>${CAT[it.cat] || it.cat}</dd><dt>Material</dt><dd>PETG cristal · UV 4x0 + branco seletivo</dd><dt>Arte 1:1</dt><dd class="${baixa ? 'alerta' : ''}">${it.dpi} dpi${baixa ? ' · ampliar antes da arte final' : ''}</dd>`));
+  LISTA = meus.slice().sort((a, b) => ordem.indexOf(a.cat) - ordem.indexOf(b.cat) || a.id.localeCompare(b.id)).map((it) => it.id);
+  $$('[data-conta=itens]').forEach((el) => (el.textContent = meus.length));
+  $$('[data-conta=brastemp],[data-conta=consul]').forEach((el) => (el.textContent = Object.values(ITENS).filter((it) => it.marca === el.dataset.conta).length));
+  // capa: uma coluna por marca (o dobro, para o laço contínuo)
+  $$('.fita[data-marca]').forEach((el) => { const h = Object.values(ITENS).filter((it) => it.marca === el.dataset.marca).map((it) => `<div class="peca">${img(it.id, 'decoding="async"')}</div>`).join(''); el.innerHTML = h + h; });
+  $$('[data-mosaico]').forEach((el) => (el.innerHTML = el.dataset.mosaico.split(',').map((id) => `<div>${img(id)}</div>`).join('')));
+  $$('[data-tira=cats]').forEach((el) => (el.innerHTML = ordem.map((c) => [c, meus.filter((it) => it.cat === c).length]).filter(([, n]) => n).map(([c, n]) => `<div>${CAT[c]}<b>${n}</b></div>`).join('')));
+  // área por área: peças com foto e medida; contador das áreas
+  $$('[data-lista]').forEach((el) => {
+    const c = cfg(el.closest('.slide')); const ids = el.dataset.lista.split(',').flatMap((a) => c.plano[a.trim()] || []);
+    el.innerHTML = ids.map((id) => `<li><div class="im">${img(id)}</div><b>${nome(id)}</b><span>${medida(id)}</span></li>`).join('');
   });
-  // listas de peças por área
-  $$('[data-lista]').forEach((el) => { const c = cfg(el.closest('.slide')); const ids = el.dataset.lista.split(',').flatMap((a) => c.plano[a.trim()] || []); el.textContent = ids.length ? lista(ids) + '.' : ''; });
-  montaPlanograma();
+  const areas = slides.filter((s) => s.querySelector('[data-ordem]'));
+  areas.forEach((s, i) => $$('[data-ordem]', s).forEach((el) => (el.textContent = `${dois(i + 1)} de ${dois(areas.length)}`)));
+  montaVitrine();
+  // peça a peça: miniaturas de todas as peças
+  $$('[data-minis]').forEach((el) => (el.innerHTML = LISTA.map((id) => `<button data-id="${id}" title="${nome(id)}" aria-label="${nome(id)}">${img(id, 'loading="lazy"')}</button>`).join('')));
+  const sp = $('#s-peca'); if (sp) mostraPeca(LISTA.includes(sp.dataset.giro) ? sp.dataset.giro : LISTA[0], false);
 }
 
 // altura livre de cada área (depois que a geladeira existe)
 function preenche3D() {
-  $$('[data-livre]').forEach((el) => { const r = fridges[MARCA].fil[el.dataset.livre]; if (r) el.textContent = `${fmt(r.hmax * 100)} cm (peça mais alta: ${fmt(Math.max(0, ...(cfg(el.closest('.slide')).plano[el.dataset.livre] || []).map((id) => ITENS[id].h)))} cm)`; });
+  $$('[data-livre]').forEach((el) => { const r = fridges[MARCA].fil[el.dataset.livre]; if (r) el.textContent = `Altura livre ${fmt(r.hmax * 100)} cm · peça mais alta ${fmt(Math.max(0, ...(cfg(el.closest('.slide')).plano[el.dataset.livre] || []).map((id) => ITENS[id].h)))} cm`; });
 }
 
-// vista "escala real": todas as peças na mesma escala, em duas fileiras
-function escala() {
-  const box = $('#escala'); if (!box || !box.offsetParent) return;
-  const its = Object.values(ITENS).filter((it) => it.marca === MARCA_JSON);
-  const somaW = its.reduce((s, it) => s + it.w, 0), cw = box.clientWidth;
-  const k = Math.min((2 * cw - its.length * 18) / somaW * 0.92, (innerHeight - 330) / 2 / 30);
-  box.style.setProperty('--k', Math.max(2, k).toFixed(2));
+// peça a peça: troca a peça do palco, o título, a medida e a miniatura ativa
+function mostraPeca(id, anima = true) {
+  const sec = $('#s-peca'); if (!sec || !ITENS[id]) return;
+  const it = ITENS[id], c = cfg(sec), i = LISTA.indexOf(id);
+  sec.dataset.giro = id; c.giro = [id];
+  $$('[data-n]', sec).forEach((el) => (el.textContent = `${dois(i + 1)} de ${dois(LISTA.length)}`));
+  $$('[data-cat]', sec).forEach((el) => (el.textContent = CAT[it.cat] || it.cat));
+  $$('[data-nome]', sec).forEach((el) => (el.textContent = it.nome));
+  $$('[data-medida]', sec).forEach((el) => (el.innerHTML = `${fmt(it.w)} × ${fmt(it.h)}<small>cm</small>`));
+  $$('[data-minis] button', sec).forEach((b) => b.classList.toggle('on', b.dataset.id === id));
+  if (!anima || !pronto || slides[atual] !== sec) return;
+  giro.monta([id]); giroT0 = performance.now() / 1000;
+  const p = giro.pecas[0];
+  if (!REDUZ) { p.scale.setScalar(0.0001); tween(0.55, (k) => p.scale.setScalar(Math.max(0.0001, k)), null, backOut); }
+  enquadra(c, 0.9);
 }
 
-// planograma em elevação, gabinete e porta na mesma escala
-function montaPlanograma() {
-  const el = $('#elev'); if (!el) return;
-  const s = SPEC[MARCA], P = PLANO_COMPLETO, H = s.H, W = s.W;
-  const pct = (y) => `${(y / H) * 100}%`;
-  const fila = (ids, y, larg, base) => {
-    const ws = ids.map((id) => ITENS[id].w / 100), gap = 0.014, tot = ws.reduce((a, b) => a + b, 0) + gap * Math.max(0, ids.length - 1);
-    let x = (W - tot) / 2;
-    return ids.map((id, i) => { const cx = x + ws[i] / 2; x += ws[i] + gap; return `<img src="${ITENS[id].img}" alt="${nome(id)}" style="left:${(cx / W) * 100}%;bottom:${pct(y)};height:${pct(ITENS[id].h / 100)}">`; }).join('');
-  };
-  let gab = '';
-  gab += `<div class="div" style="bottom:${pct(s.frY[1])};height:${pct(s.fzY[0] - s.frY[1])}"></div>`;
-  gab += `<div class="div" style="bottom:0;height:${pct(s.frY[0])};background:#2b2d30"></div>`;
-  gab += `<div class="div" style="bottom:${pct(s.fzY[1])};top:0"></div>`;
-  [...s.prat, s.fzPrat].forEach((y) => (gab += `<div class="lin" style="bottom:${pct(y)}"></div>`));
-  gab += `<div class="gav" style="bottom:${pct(s.frY[0] + 0.004)};height:${pct(s.prat[0] - 0.014 - s.frY[0] - 0.004)}"></div>`;
-  gab += fila(P.pr0, s.prat[0]) + fila(P.pr1, s.prat[1]) + fila(P.pr2, s.prat[2]) + fila(P.gav, s.frY[0] + 0.007) + fila(P.fzf, s.fzY[0]) + fila(P.fzs, s.fzPrat);
-  let pt = `<div class="div" style="bottom:${pct(s.split - 0.004)};height:${pct(0.008)};background:#9aa0a5"></div>`;
-  s.bins.forEach((by) => (pt += `<div class="bin" style="bottom:${pct(by)}"></div>`));
-  s.fzBins.forEach((by) => (pt += `<div class="bin" style="bottom:${pct(by)}"></div>`));
-  s.bins.forEach((by, i) => (pt += fila(P['pp' + i] || [], by + 0.003)));
-  s.fzBins.forEach((by, i) => (pt += fila(P['fp' + i] || [], by + 0.003)));
-  el.innerHTML = `<figure><div class="movel">${gab}</div><figcaption>Gabinete · ${fmt(W * 100)} cm</figcaption></figure><figure><div class="movel">${pt}</div><figcaption>Porta aberta</figcaption></figure>`;
-  $('#areas').innerHTML = ORDEM_AREAS.filter((a) => (P[a] || []).length).map((a) => `<div><dt>${AREA[a]}</dt><dd>${P[a].map((id) => `${nome(id)} <span style="color:#8b8e92">${medida(id)}</span>`).join('<br>')}</dd></div>`).join('');
+// itens: vitrine contínua, todas as peças na mesma escala
+function montaVitrine() {
+  const el = $('#vitrine'); if (!el) return;
+  const h = LISTA.map((id) => { const it = ITENS[id]; return `<button class="vi" data-id="${id}" style="--w:${it.w};--h:${it.h}"><div class="im">${img(id, 'loading="lazy" draggable="false"')}</div><span><b>${it.nome}</b><i>${medida(id)}</i></span></button>`; }).join('');
+  el.innerHTML = `<div class="trilho">${h}${h.replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ')}</div>`;
+}
+function vitrine() {
+  const el = $('#vitrine'); if (!el || !el.offsetParent) return;
+  const alto = Math.max(...LISTA.map((id) => ITENS[id].h));
+  const k = Math.max(4, Math.min(13, innerWidth / 40, (el.clientHeight - 66 - 24) / alto));
+  el.style.setProperty('--k', k.toFixed(2));
+  const t = $('.trilho', el); if (!t) return;
+  requestAnimationFrame(() => (t.style.animationDuration = `${(t.scrollWidth / 2 / 36).toFixed(1)}s`));
+}
+function abreZoom(id) {
+  const z = $('#zoom'), it = ITENS[id]; if (!z || !it) return;
+  $('img', z).src = it.img; $('img', z).alt = it.nome;
+  $('.cat', z).textContent = CAT[it.cat] || it.cat; $('b', z).textContent = it.nome; $('.med', z).textContent = medida(id);
+  $('#vitrine').classList.add('parado');
+  z.hidden = false; requestAnimationFrame(() => z.classList.add('on'));
+}
+function fechaZoom() {
+  const z = $('#zoom'); if (!z || z.hidden) return;
+  z.classList.remove('on'); $('#vitrine')?.classList.remove('parado');
+  setTimeout(() => { if (!z.classList.contains('on')) z.hidden = true; }, 350);
 }
 
 // ---------- UI ----------
@@ -722,6 +724,7 @@ function montaUI() {
     else if (ev.key === 'End') vai(N - 1);
     else if (ev.key === 'f' || ev.key === 'F') tela();
     else if (ev.key === 'r' || ev.key === 'R') $('#enquadra').click();
+    else if (ev.key === 'Escape') fechaZoom();
   });
   // deslizar o dedo sobre o texto troca de slide (sobre o 3D, gira a câmera)
   let tx = 0, ty = 0;
@@ -730,23 +733,13 @@ function montaUI() {
     const dx = ev.changedTouches[0].clientX - tx, dy = ev.changedTouches[0].clientY - ty;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) vai(atual + (dx < 0 ? 1 : -1));
   }, { passive: true });
-  // apoio triângulo/quadrado vale para todas as peças
-  $('#estr').addEventListener('click', (ev) => {
-    const v = ev.target.closest('button')?.dataset.v; if (!v || v === APOIO) return; APOIO = v;
-    $$('#estr button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
-    if (!pronto) return;
-    for (const n in fridges[MARCA].fil) fridges[MARCA].fil[n].refaz();
-    giro.refaz(); if (cfg(slides[atual]).cena === 'estrutura') montaEstrutura();
-    montaRotulos(cfg(slides[atual]));
-  });
-  // grade ou escala real
-  $('#vista').addEventListener('click', (ev) => {
-    const v = ev.target.closest('button')?.dataset.v; if (!v) return;
-    $$('#vista button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
-    $('#s-itens').classList.toggle('modo-escala', v === 'escala'); escala();
-  });
+  // itens: clique na peça abre maior e pausa a vitrine
+  $('#vitrine')?.addEventListener('click', (ev) => { const b = ev.target.closest('.vi'); if (b) abreZoom(b.dataset.id); });
+  $('#zoom')?.addEventListener('click', fechaZoom);
+  // peça a peça: miniaturas
+  $$('[data-minis]').forEach((el) => el.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) mostraPeca(b.dataset.id); }));
   addEventListener('resize', () => {
-    layout(); escala();
+    layout(); vitrine();
     const sec = slides[atual]; if (!pronto || !sec || cfg(sec).tipo !== '3d') return;
     enquadra(cfg(sec), 0.001);
   });
@@ -773,7 +766,7 @@ function loop() {
   if (e && (e.cena === 'giro' || e.cena === 'estrutura')) {
     giro.pecas.forEach((p, i) => {
       if (e.cena === 'estrutura') { p.rotation.y = REDUZ ? -0.9 : tt * 0.55 + i * 1.2; return; }
-      const c = 8.5, q = ((tt + i * 0.35) % c) / c; // segura a frente, gira 180°, segura o verso, volta
+      const c = 8.5, q = ((tt - giroT0 + i * 0.35) % c) / c; // segura a frente, gira 180°, segura o verso, volta
       const s = (a, b) => Math.min(1, Math.max(0, (q - a) / (b - a)));
       p.rotation.y = REDUZ ? 0 : Math.PI * (ease(s(0.42, 0.58)) - ease(s(0.86, 1.0)));
     });
@@ -819,7 +812,7 @@ async function inicia() {
   const c = cfg(slides[atual]);
   if (c.tipo === '3d') aplica3d(c, false);
   else { camera.position.set(-3.2, 1.75, 6.6); controls.target.set(-0.14, 0.88, -0.1); }
-  window.__deck = { relatorio, interseções: nInter, vai, fridges, camera, controls, verificaGeladeira, giro, cfg, slides };
+  window.__deck = { relatorio, interseções: nInter, vai, fridges, camera, controls, verificaGeladeira, giro, cfg, slides, mostraPeca, LISTA };
   console.log(relatorio.length ? 'VERIFICADOR: ' + relatorio.join(' | ') : 'VERIFICADOR: 0 conflitos');
 }
 inicia().catch((err) => { $('#carga').textContent = 'Não foi possível carregar o 3D: ' + err.message; console.error(err); });
