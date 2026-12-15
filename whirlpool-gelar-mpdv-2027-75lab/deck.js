@@ -9,8 +9,13 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MARCA = document.body.dataset.marca || 'b'; // 'b' Brastemp · 'c' Consul
-const MARCA_JSON = { b: 'brastemp', c: 'consul' }[MARCA];
+// As duas marcas ficam na mesma página: cada slide traz data-marca="b" (Brastemp) ou "c" (Consul); capa e fim não têm marca.
+// MARCA é a marca do slide atual (na capa e no fim, fica a do último slide com marca).
+let MARCA = 'b';
+const MJ = { b: 'brastemp', c: 'consul' };
+const NOME_MARCA = { b: 'Brastemp', c: 'Consul' };
+const marcaDe = (sec) => sec?.dataset.marca || null;
+const marcaItem = (id) => (ITENS[id]?.marca === 'consul' ? 'c' : 'b');
 const OPEN = THREE.MathUtils.degToRad(112);
 const fmt = (n) => String(Math.round(n * 10) / 10).replace('.', ',');
 const dois = (n) => String(n).padStart(2, '0');
@@ -310,27 +315,27 @@ function apoio(w, h, tipo, dmax) {
 // As faces vêm de cubo/ (geradas por _SCRIPTS/cubo_faces.py). Com o corpo girando +90°, a face de -x vem para a frente,
 // então f0 fica em +z, f1 em -x, f2 em -z e f3 em +x.
 const CUBO = { L: 0.16 };
-const CUBO_DIR = MARCA === 'b' ? 'cubo' : 'cubo-consul';
-let CUBO_MAT = null;
-function cubo() {
+const CUBO_DIR = { b: 'cubo', c: 'cubo-consul' };
+const CUBO_MAT = {};
+function cubo(m) {
   const L = CUBO.L, g = new THREE.Group(); g.userData = { id: 'CUBO', w: L, h: L };
-  if (!CUBO_MAT) {
+  if (!CUBO_MAT[m]) {
     // cor conferida por pixel: com 0,82 e rugosidade alta, a frente lê #E2620C para o laranja #DF6211 (luz cheia lava para coral)
-    const m = (t) => new THREE.MeshStandardMaterial({ map: t, color: new THREE.Color(0.82, 0.82, 0.82), roughness: 0.7, envMapIntensity: 0.4, metalness: 0 });
-    const F = TEX.cubo; // f0, f1, f2, f3, topo, base · ordem do BoxGeometry: +x, -x, +y, -y, +z, -z
-    CUBO_MAT = [m(F[3]), m(F[1]), m(F[4]), m(F[5]), m(F[0]), m(F[2])];
+    const mat = (t) => new THREE.MeshStandardMaterial({ map: t, color: new THREE.Color(0.82, 0.82, 0.82), roughness: 0.7, envMapIntensity: 0.4, metalness: 0 });
+    const F = TEX.cubo[m]; // f0, f1, f2, f3, topo, base · ordem do BoxGeometry: +x, -x, +y, -y, +z, -z
+    CUBO_MAT[m] = [mat(F[3]), mat(F[1]), mat(F[4]), mat(F[5]), mat(F[0]), mat(F[2])];
   }
   const corpo = new THREE.Group(); corpo.position.z = -L / 2; g.add(corpo);
   const geo = new RoundedBoxGeometry(L, L, L, 3, 0.0025); geo.translate(0, L / 2, 0);
-  const c = new THREE.Mesh(geo, CUBO_MAT); c.castShadow = true; c.receiveShadow = true; corpo.add(c);
+  const c = new THREE.Mesh(geo, CUBO_MAT[m]); c.castShadow = true; c.receiveShadow = true; corpo.add(c);
   const sm = new THREE.Mesh(new THREE.PlaneGeometry(L * 1.45, L * 1.45), new THREE.MeshBasicMaterial({ map: sombraTex, transparent: true, depthWrite: false, opacity: 0.45, color: '#000' }));
   sm.rotation.x = -Math.PI / 2; sm.position.set(0, 0.0012, -L / 2); sm.renderOrder = 1; sm.userData.sombra = true; g.add(sm);
   g.userData.corpo = corpo;
   return g;
 }
 
-function peca(id, dmax) {
-  if (id === 'CUBO') return cubo();
+function peca(id, dmax, m) {
+  if (id === 'CUBO') return cubo(CUBO_DIR[m] ? m : MARCA); // no palco, o cubo é da marca do slide
   const it = ITENS[id], tex = TEX[id], w = it.w / 100, h = it.h / 100;
   const g = new THREE.Group(); g.userData = { id, w, h };
   const geo = new THREE.PlaneGeometry(w, h); geo.translate(0, h / 2, 0);
@@ -357,7 +362,7 @@ class Fileira {
     const tot = ws.reduce((a, b) => a + b, 0) + this.gap * Math.max(0, ids.length - 1);
     let x = -tot / 2;
     this.pecas = ids.map((id, i) => {
-      const p = peca(id, this.dmax); p.position.x = x + ws[i] / 2; x += ws[i] + this.gap;
+      const p = peca(id, this.dmax, this.marca); p.position.x = x + ws[i] / 2; x += ws[i] + this.gap;
       this.ancora.add(p); return p;
     });
     // verificador: largura útil e altura livre
@@ -391,7 +396,7 @@ class Fileira {
         velhas.delete(id);
         this.to.push(setTimeout(() => { const x0 = p.position.x; tween(0.7, (k) => (p.position.x = x0 + (alvo - x0) * k)); }, atraso * 1000));
       } else {
-        p = peca(id, this.dmax); p.position.x = alvo; p.scale.setScalar(0.0001); this.ancora.add(p);
+        p = peca(id, this.dmax, this.marca); p.position.x = alvo; p.scale.setScalar(0.0001); this.ancora.add(p);
         this.to.push(setTimeout(() => tween(0.6, (k) => p.scale.setScalar(Math.max(0.0001, k)), null, backOut), (atraso + 0.7) * 1000));
       }
       return p;
@@ -442,8 +447,6 @@ function portas(e) {
 const nome = (id) => ITENS[id].nome;
 const medida = (id) => `${fmt(ITENS[id].w)} × ${fmt(ITENS[id].h)} cm`;
 const lista = (ids) => ids.map((id) => `${nome(id)} (${medida(id)})`).join(', ');
-let PLANO_COMPLETO = {};
-const areaDe = (id) => Object.keys(PLANO_COMPLETO).find((a) => PLANO_COMPLETO[a].includes(id));
 
 // ---------- slides ----------
 const slides = $$('.slide');
@@ -456,7 +459,8 @@ function cfg(sec) {
   const d = sec.dataset, c = { tipo: sec.classList.contains('s3d') ? '3d' : 'html', cena: d.cena, cam: d.cam };
   c.giro = d.giro ? d.giro.split(',').map((x) => x.trim()) : null;
   const [fr, fz] = (d.portas || '0,0').split(',').map(Number); c.portas = { fr, fz };
-  c.plano = { ...PLANO[MARCA], ...parsePlano(d.plano) };
+  c.marca = marcaDe(sec);
+  c.plano = { ...(PLANO[c.marca] || {}), ...parsePlano(d.plano) };
   return (sec._cfg = c);
 }
 
@@ -534,8 +538,7 @@ function aplicaPlano(plano, anima) {
 function limpaEnche() {
   timers.forEach(clearTimeout); timers = [];
   tweensEnche.forEach((t) => tweens.delete(t)); tweensEnche = [];
-  const f = fridges[MARCA].fil;
-  for (const n in f) f[n].pecas.forEach((p) => p.scale.setScalar(1));
+  for (const k in fridges) { const f = fridges[k].fil; for (const n in f) f[n].pecas.forEach((p) => p.scale.setScalar(1)); }
 }
 // as peças entram uma a uma, depois que as portas começam a abrir
 function enche() {
@@ -570,7 +573,7 @@ function aplica3d(c, anima) {
 // ---------- cubo: gira de face em face no palco; na geladeira, muda de lugar ----------
 const cuboEst = { alvo: 0, prox: 0, tw: null };
 const faceDe = (a) => ((Math.round(a / (Math.PI / 2)) % 4) + 4) % 4;
-function marcaFace() { $$('#s-cubo [data-faces] li').forEach((li) => li.classList.toggle('on', +li.dataset.face === faceDe(cuboEst.alvo))); }
+function marcaFace() { $$('[data-faces] li', slides[atual]).forEach((li) => li.classList.toggle('on', +li.dataset.face === faceDe(cuboEst.alvo))); }
 function giraCubo(alvo, dur = 1.1) {
   const corpo = giro.pecas[0]?.userData.corpo; if (!corpo) return;
   if (cuboEst.tw) tweens.delete(cuboEst.tw);
@@ -583,15 +586,16 @@ function escolheFace(n) {
   if (passos) giraCubo(cuboEst.alvo + passos * Math.PI / 2, 0.8 + 0.3 * passos);
 }
 const cuboGel = { i: -1, timer: 0, to: 0 };
-const lugaresCubo = () => $$('#s-cubogel [data-lugares] li');
+const lugaresCubo = () => $$('[data-lugares] li', slides[atual]);
 function paraCubo() {
   clearInterval(cuboGel.timer); clearTimeout(cuboGel.to); cuboGel.i = -1;
-  if (fridges[MARCA]) for (const n in fridges[MARCA].fil) { const r = fridges[MARCA].fil[n]; (r.to || []).forEach(clearTimeout); r.to = []; }
+  for (const k in fridges) for (const n in fridges[k].fil) { const r = fridges[k].fil[n]; (r.to || []).forEach(clearTimeout); r.to = []; }
 }
 function poeCubo(i) {
+  const sec = slides[atual]; if (cfg(sec).cena !== 'cuboGel') return;
   const lis = lugaresCubo(); if (!lis.length) return;
   i = (i + lis.length) % lis.length;
-  const f = fridges[MARCA].fil, base = cfg($('#s-cubogel')).plano, ant = cuboGel.i;
+  const f = fridges[MARCA].fil, base = cfg(sec).plano, ant = cuboGel.i;
   if (i === ant) return;
   cuboGel.i = i;
   if (ant >= 0) { const a = lis[ant].dataset.area; f[a].desliza(base[a] || [], 0.25); }
@@ -606,17 +610,26 @@ function iniciaCuboGel() {
   cuboGel.to = setTimeout(() => { poeCubo(0); cuboGel.timer = setInterval(() => poeCubo(cuboGel.i + 1), 5200); }, REDUZ ? 0 : 2100);
 }
 
+// transição de marca (slide .transicao): entra, mostra o logo e segue sozinha; voltando, ela é pulada
+let trTimer = 0;
 function vai(i, anima = true) {
   i = Math.max(0, Math.min(N - 1, i));
   const ant = atual; if (i === ant) return;
+  clearTimeout(trTimer);
+  if (slides[i].classList.contains('transicao') && i === ant - 1 && i > 0) { vai(i - 1, anima); return; }
   atual = i;
   slides.forEach((s, j) => { s.classList.toggle('ativo', j === i); s.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
   const sec = slides[i], c = cfg(sec);
+  if (c.marca) MARCA = c.marca;
+  if (c.marca) document.body.dataset.marca = c.marca; else delete document.body.dataset.marca;
+  for (const k in fridges) fridges[k].g.visible = k === MARCA;
+  $('#base .info').textContent = `Projeto MPDV Gelar 2027 · Whirlpool · ${c.marca ? NOME_MARCA[c.marca] : 'Brastemp e Consul'}`;
+  if (sec.classList.contains('transicao')) trTimer = setTimeout(() => { if (atual === i) vai(i + 1); }, REDUZ ? 900 : 1900);
   document.body.classList.toggle('escuro', sec.dataset.tema === 'escuro');
   $('#cnt').textContent = `${dois(i + 1)} / ${dois(N)}`;
   $('#bar i').style.width = `${((i + 1) / N) * 100}%`;
-  const caps = $$('#caps button');
-  caps.forEach((b) => b.classList.toggle('on', +b.dataset.i <= i && +b.dataset.f > i));
+  const capAtual = CAPS.filter((x) => x.i <= i).pop();
+  $$('#caps button').forEach((b) => b.classList.toggle('on', b.dataset.n === capAtual?.n));
   try { history.replaceState(null, '', `#${i + 1}`); } catch (err) { /* sandbox */ }
   if (c.tipo === '3d') {
     mostra3d(true);
@@ -627,7 +640,7 @@ function vai(i, anima = true) {
   }
   if (c.cena !== 'cuboGel') paraCubo();
   fechaZoom();
-  if (sec.id === 's-itens') vitrine();
+  if (sec.dataset.sec === 'itens') vitrine();
 }
 
 function mostra3d(on) {
@@ -705,7 +718,7 @@ function verificaGeladeira(k) {
   internas.forEach((a) => fixas.forEach((b) => { if (encolhe(a.b).intersectsBox(b.b)) { n++; relatorio.push(`${k}: peça da porta cruza o gabinete`); } }));
   const planos = [];
   slides.forEach((sec) => {
-    const c = cfg(sec);
+    const c = cfg(sec); if (c.marca !== k) return;
     if (c.cena === 'tour' || c.cena === 'enche') planos.push(c.plano);
     if (c.cena === 'cuboGel') $$('[data-lugares] li', sec).forEach((li) => { const a = li.dataset.area; planos.push({ ...c.plano, [a]: [...(c.plano[a] || []), 'CUBO'] }); });
   });
@@ -727,44 +740,48 @@ function verificaGeladeira(k) {
 // ---------- conteúdo HTML gerado a partir dos itens ----------
 const CAT = { saladas: 'Saladas', potes: 'Refeições', bebidas: 'Bebidas', temperos: 'Temperos e molhos', congelados: 'Congelados', gaveta: 'Hortifrúti' };
 const img = (id, extra = '') => `<img src="${ITENS[id].img}" alt="${nome(id)}" ${extra}>`;
-let LISTA = []; // peças da marca, por categoria (vitrine e peça a peça)
+const LISTA = { b: [], c: [] }; // peças de cada marca, por categoria (vitrine e peça a peça)
+let CAPS = []; // capítulos do menu do topo: { n, i, m }
 
 function preencheHTML() {
-  const meus = Object.values(ITENS).filter((it) => it.marca === MARCA_JSON);
-  PLANO_COMPLETO = { ...PLANO[MARCA] };
   const ordem = Object.keys(CAT);
-  LISTA = meus.slice().sort((a, b) => ordem.indexOf(a.cat) - ordem.indexOf(b.cat) || a.id.localeCompare(b.id)).map((it) => it.id);
-  $$('[data-conta=itens]').forEach((el) => (el.textContent = meus.length));
+  const meus = (m) => Object.values(ITENS).filter((it) => it.marca === MJ[m]);
+  const mDe = (el) => marcaDe(el.closest('.slide')) || 'b';
+  for (const m of ['b', 'c']) LISTA[m] = meus(m).sort((a, b) => ordem.indexOf(a.cat) - ordem.indexOf(b.cat) || a.id.localeCompare(b.id)).map((it) => it.id);
+  $$('[data-conta=itens]').forEach((el) => (el.textContent = LISTA[mDe(el)].length));
   $$('[data-conta=brastemp],[data-conta=consul]').forEach((el) => (el.textContent = Object.values(ITENS).filter((it) => it.marca === el.dataset.conta).length));
   // capa: uma coluna por marca (o dobro, para o laço contínuo)
   // data-metade="1" ou "2": a coluna leva metade das peças (capa da Consul, com duas colunas da mesma marca)
   $$('.fita[data-marca]').forEach((el) => { const h = Object.values(ITENS).filter((it) => it.marca === el.dataset.marca).filter((it, i) => !el.dataset.metade || i % 2 === +el.dataset.metade - 1).map((it) => `<div class="peca">${img(it.id, 'decoding="async"')}</div>`).join(''); el.innerHTML = h + h; });
   $$('[data-mosaico]').forEach((el) => (el.innerHTML = el.dataset.mosaico.split(',').map((id) => `<div>${img(id)}</div>`).join('')));
-  $$('[data-tira=cats]').forEach((el) => (el.innerHTML = ordem.map((c) => [c, meus.filter((it) => it.cat === c).length]).filter(([, n]) => n).map(([c, n]) => `<div>${CAT[c]}<b>${n}</b></div>`).join('')));
+  $$('[data-tira=cats]').forEach((el) => (el.innerHTML = ordem.map((c) => [c, meus(mDe(el)).filter((it) => it.cat === c).length]).filter(([, n]) => n).map(([c, n]) => `<div>${CAT[c]}<b>${n}</b></div>`).join('')));
   // área por área: peças com foto e medida; contador das áreas
   $$('[data-lista]').forEach((el) => {
     const c = cfg(el.closest('.slide')); const ids = el.dataset.lista.split(',').flatMap((a) => c.plano[a.trim()] || []);
     el.innerHTML = ids.map((id) => `<li><div class="im">${img(id)}</div><b>${nome(id)}</b><span>${medida(id)}</span></li>`).join('');
   });
-  const areas = slides.filter((s) => s.querySelector('[data-ordem]'));
-  areas.forEach((s, i) => $$('[data-ordem]', s).forEach((el) => (el.textContent = `${dois(i + 1)} de ${dois(areas.length)}`)));
-  montaVitrine();
-  // peça a peça: miniaturas de todas as peças
-  $$('[data-minis]').forEach((el) => (el.innerHTML = LISTA.map((id) => `<button data-id="${id}" title="${nome(id)}" aria-label="${nome(id)}">${img(id, 'loading="lazy"')}</button>`).join('')));
-  const sp = $('#s-peca'); if (sp) mostraPeca(LISTA.includes(sp.dataset.giro) ? sp.dataset.giro : LISTA[0], false);
+  for (const m of ['b', 'c']) {
+    const areas = slides.filter((s) => marcaDe(s) === m && s.querySelector('[data-ordem]'));
+    areas.forEach((s, i) => $$('[data-ordem]', s).forEach((el) => (el.textContent = `${dois(i + 1)} de ${dois(areas.length)}`)));
+  }
+  $$('[data-sec=itens]').forEach(montaVitrine);
+  // peça a peça: miniaturas de todas as peças da marca
+  $$('[data-minis]').forEach((el) => (el.innerHTML = LISTA[mDe(el)].map((id) => `<button data-id="${id}" title="${nome(id)}" aria-label="${nome(id)}">${img(id, 'loading="lazy"')}</button>`).join('')));
+  $$('[data-sec=peca]').forEach((sp) => { const L = LISTA[mDe(sp)]; mostraPeca(L.includes(sp.dataset.giro) ? sp.dataset.giro : L[0], false, sp); });
 }
 
 // altura livre de cada área (depois que a geladeira existe)
 function preenche3D() {
-  $$('[data-livre]').forEach((el) => { const r = fridges[MARCA].fil[el.dataset.livre]; if (r) el.textContent = `Altura livre ${fmt(r.hmax * 100)} cm · peça mais alta ${fmt(Math.max(0, ...(cfg(el.closest('.slide')).plano[el.dataset.livre] || []).map((id) => ITENS[id].h)))} cm`; });
+  $$('[data-livre]').forEach((el) => { const r = fridges[cfg(el.closest('.slide')).marca]?.fil[el.dataset.livre]; if (r) el.textContent = `Altura livre ${fmt(r.hmax * 100)} cm · peça mais alta ${fmt(Math.max(0, ...(cfg(el.closest('.slide')).plano[el.dataset.livre] || []).map((id) => ITENS[id].h)))} cm`; });
 }
 
 // peça a peça: troca a peça do palco, o título, a medida e a miniatura ativa
-function mostraPeca(id, anima = true) {
-  const sec = $('#s-peca'); if (!sec || !ITENS[id]) return;
-  const it = ITENS[id], c = cfg(sec), i = LISTA.indexOf(id);
+function mostraPeca(id, anima = true, sec = null) {
+  if (!ITENS[id]) return;
+  sec = sec || slides.find((s) => s.dataset.sec === 'peca' && marcaDe(s) === marcaItem(id)); if (!sec) return;
+  const L = LISTA[marcaDe(sec)], it = ITENS[id], c = cfg(sec), i = L.indexOf(id);
   sec.dataset.giro = id; c.giro = [id];
-  $$('[data-n]', sec).forEach((el) => (el.textContent = `${dois(i + 1)} de ${dois(LISTA.length)}`));
+  $$('[data-n]', sec).forEach((el) => (el.textContent = `${dois(i + 1)} de ${dois(L.length)}`));
   $$('[data-cat]', sec).forEach((el) => (el.textContent = CAT[it.cat] || it.cat));
   $$('[data-nome]', sec).forEach((el) => (el.textContent = it.nome));
   $$('[data-medida]', sec).forEach((el) => (el.innerHTML = `${fmt(it.w)} × ${fmt(it.h)}<small>cm</small>`));
@@ -777,30 +794,32 @@ function mostraPeca(id, anima = true) {
 }
 
 // itens: vitrine contínua, todas as peças na mesma escala
-function montaVitrine() {
-  const el = $('#vitrine'); if (!el) return;
-  const h = LISTA.map((id) => { const it = ITENS[id]; return `<button class="vi" data-id="${id}" style="--w:${it.w};--h:${it.h}"><div class="im">${img(id, 'loading="lazy" draggable="false"')}</div><span><b>${it.nome}</b><i>${medida(id)}</i></span></button>`; }).join('');
+function montaVitrine(sec) {
+  const el = $('.vitrine', sec); if (!el) return;
+  const h = LISTA[marcaDe(sec) || 'b'].map((id) => { const it = ITENS[id]; return `<button class="vi" data-id="${id}" style="--w:${it.w};--h:${it.h}"><div class="im">${img(id, 'loading="lazy" draggable="false"')}</div><span><b>${it.nome}</b><i>${medida(id)}</i></span></button>`; }).join('');
   el.innerHTML = `<div class="trilho">${h}${h.replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ')}</div>`;
 }
 function vitrine() {
-  const el = $('#vitrine'); if (!el || !el.offsetParent) return;
-  const alto = Math.max(...LISTA.map((id) => ITENS[id].h));
+  const sec = slides[atual], el = sec && $('.vitrine', sec); if (!el || !el.offsetParent) return;
+  const alto = Math.max(...LISTA[marcaDe(sec) || 'b'].map((id) => ITENS[id].h));
   const k = Math.max(4, Math.min(13, innerWidth / 40, (el.clientHeight - 66 - 24) / alto));
   el.style.setProperty('--k', k.toFixed(2));
   const t = $('.trilho', el); if (!t) return;
   requestAnimationFrame(() => (t.style.animationDuration = `${(t.scrollWidth / 2 / 72).toFixed(1)}s`));
 }
-function abreZoom(id) {
-  const z = $('#zoom'), it = ITENS[id]; if (!z || !it) return;
+function abreZoom(id, sec) {
+  const z = $('.zoom', sec), it = ITENS[id]; if (!z || !it) return;
   $('img', z).src = it.img; $('img', z).alt = it.nome;
   $('.cat', z).textContent = CAT[it.cat] || it.cat; $('b', z).textContent = it.nome; $('.med', z).textContent = medida(id);
-  $('#vitrine').classList.add('parado');
+  $('.vitrine', sec).classList.add('parado');
   z.hidden = false; requestAnimationFrame(() => z.classList.add('on'));
 }
 function fechaZoom() {
-  const z = $('#zoom'); if (!z || z.hidden) return;
-  z.classList.remove('on'); $('#vitrine')?.classList.remove('parado');
-  setTimeout(() => { if (!z.classList.contains('on')) z.hidden = true; }, 350);
+  $$('.zoom').forEach((z) => {
+    if (z.hidden) return;
+    z.classList.remove('on'); $('.vitrine', z.closest('.slide'))?.classList.remove('parado');
+    setTimeout(() => { if (!z.classList.contains('on')) z.hidden = true; }, 350);
+  });
 }
 
 // ---------- UI ----------
@@ -808,14 +827,18 @@ function montaUI() {
   // ordem das animações de entrada
   $$('.anim').forEach((a) => [...a.children].forEach((c, i) => c.style.setProperty('--i', i)));
   // capítulos
-  const caps = slides.map((s, i) => (s.dataset.cap ? { n: s.dataset.cap, i } : null)).filter(Boolean);
+  // capítulos: o menu mostra cada nome uma vez e leva ao capítulo da marca em que se está (na capa, Brastemp)
+  CAPS = slides.map((s, i) => (s.dataset.cap ? { n: s.dataset.cap, i, m: marcaDe(s) } : null)).filter(Boolean);
+  const vaiCap = (n) => { const m = marcaDe(slides[atual]) || 'b'; const c = CAPS.find((x) => x.n === n && (!x.m || x.m === m)) || CAPS.find((x) => x.n === n); if (c) vai(c.i); };
   const nav = $('#caps');
-  caps.forEach((c, j) => {
-    const b = document.createElement('button'); b.textContent = c.n; b.dataset.i = c.i; b.dataset.f = caps[j + 1]?.i ?? N;
-    b.onclick = () => vai(c.i); nav.append(b);
+  [...new Set(CAPS.map((c) => c.n))].forEach((n) => {
+    const b = document.createElement('button'); b.textContent = n; b.dataset.n = n;
+    b.onclick = () => vaiCap(n); nav.append(b);
   });
   $$('[data-vai]').forEach((b) => (b.onclick = () => vai(+b.dataset.vai - 1)));
-  $$('[data-vai-cap]').forEach((b) => (b.onclick = () => { const c = caps.find((x) => x.n === b.dataset.vaiCap); if (c) vai(c.i); }));
+  $$('[data-vai-cap]').forEach((b) => (b.onclick = () => vaiCap(b.dataset.vaiCap)));
+  // topo: Brastemp | Consul leva à transição da marca
+  $$('[data-ir]').forEach((b) => (b.onclick = () => { const t = slides.findIndex((s) => s.classList.contains('transicao') && marcaDe(s) === b.dataset.ir); if (t >= 0) vai(t); }));
   $('#next').onclick = () => vai(atual + 1);
   $('#prev').onclick = () => vai(atual - 1);
   $('#enquadra').onclick = () => { if (pronto && cfg(slides[atual]).tipo === '3d') enquadra(cfg(slides[atual])); };
@@ -839,10 +862,10 @@ function montaUI() {
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) vai(atual + (dx < 0 ? 1 : -1));
   }, { passive: true });
   // itens: clique na peça abre maior e pausa a vitrine
-  $('#vitrine')?.addEventListener('click', (ev) => { const b = ev.target.closest('.vi'); if (b) abreZoom(b.dataset.id); });
-  $('#zoom')?.addEventListener('click', fechaZoom);
+  $$('.vitrine').forEach((el) => el.addEventListener('click', (ev) => { const b = ev.target.closest('.vi'); if (b) abreZoom(b.dataset.id, el.closest('.slide')); }));
+  $$('.zoom').forEach((z) => z.addEventListener('click', fechaZoom));
   // peça a peça: miniaturas
-  $$('[data-minis]').forEach((el) => el.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) mostraPeca(b.dataset.id); }));
+  $$('[data-minis]').forEach((el) => el.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) mostraPeca(b.dataset.id, true, el.closest('.slide')); }));
   // cubo: clicar numa face gira até ela; clicar num lugar leva o cubo para lá (e para o ciclo)
   $$('[data-faces]').forEach((el) => el.addEventListener('click', (ev) => { const li = ev.target.closest('li'); if (li) escolheFace(+li.dataset.face); }));
   $$('[data-lugares]').forEach((el) => el.addEventListener('click', (ev) => {
@@ -897,7 +920,7 @@ async function inicia() {
   const carga = $('#carga');
   const lst = await (await fetch('itens.json?v=1')).json();
   lst.forEach((it) => (ITENS[it.id] = it));
-  ITENS.CUBO = { id: 'CUBO', nome: 'Cubo giratório', marca: 'cubo', cat: 'cubo', w: CUBO.L * 100, h: CUBO.L * 100, img: `${CUBO_DIR}/f0.jpg` };
+  ITENS.CUBO = { id: 'CUBO', nome: 'Cubo giratório', marca: 'cubo', cat: 'cubo', w: CUBO.L * 100, h: CUBO.L * 100, img: 'cubo/f0.jpg' };
   layout();
   preencheHTML();
   montaUI();
@@ -906,19 +929,21 @@ async function inicia() {
   loop();
 
   // texturas e geladeira em segundo plano (a capa já aparece)
-  const meus = lst.filter((it) => it.marca === MARCA_JSON);
+  const meus = lst.filter((it) => it.marca === 'brastemp' || it.marca === 'consul');
   const tl = new THREE.TextureLoader();
   const pega = (url) => new Promise((ok, erro) => tl.load(url, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); ok(t); }, undefined, erro));
-  let n = 0; const tot = meus.length + 2;
+  let n = 0; const tot = meus.length + 4;
   const conta = () => { n++; carga.textContent = `Carregando o 3D · ${n} de ${tot}`; };
   await Promise.all([
     ...meus.map((it) => pega(it.img).then((t) => { TEX[it.id] = t; conta(); })),
-    pega(MARCA === 'b' ? 'marca/b_vinho.png' : 'marca/consul.png').then((t) => { TEX[MARCA === 'b' ? 'marcaB' : 'marcaC'] = t; conta(); }),
-    Promise.all(['f0', 'f1', 'f2', 'f3', 'topo', 'base'].map((f) => pega(`${CUBO_DIR}/${f}.jpg`))).then((ts) => { TEX.cubo = ts; conta(); }),
+    pega('marca/b_vinho.png').then((t) => { TEX.marcaB = t; conta(); }),
+    pega('marca/consul.png').then((t) => { TEX.marcaC = t; conta(); }),
+    ...['b', 'c'].map((m) => Promise.all(['f0', 'f1', 'f2', 'f3', 'topo', 'base'].map((f) => pega(`${CUBO_DIR[m]}/${f}.jpg`))).then((ts) => { (TEX.cubo ||= {})[m] = ts; conta(); })),
   ]);
-  buildFridge(MARCA);
-  // verificador: monta todos os slides com as portas fechadas e confere larguras, alturas e interseções
-  const nInter = verificaGeladeira(MARCA);
+  buildFridge('b'); buildFridge('c');
+  // verificador: monta todos os slides de cada marca com as portas fechadas e confere larguras, alturas e interseções
+  const nInter = verificaGeladeira('b') + verificaGeladeira('c');
+  for (const k in fridges) fridges[k].g.visible = k === MARCA;
   preenche3D();
   pronto = true;
   carga.textContent = '3D pronto'; setTimeout(() => carga.classList.add('fim'), 900);
