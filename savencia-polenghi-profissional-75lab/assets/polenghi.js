@@ -167,3 +167,15 @@ document.querySelectorAll('.s-pecas .dentro li[data-g]').forEach(function (li) {
     })();
   });
 });
+
+/* troca da faixa (16/12/2026): o loop só carrega e toca com a tela de renders do estudo aberta */
+document.querySelectorAll('.troca-fx').forEach(function (f) {
+  var t = f.closest('.tela'), v = f.querySelector('video');
+  if (!t || !v) return;
+  function olha() {
+    if (t.classList.contains('ativa')) { if (!v.getAttribute('src')) v.src = f.dataset.src; var pr = v.play(); if (pr) pr.catch(function () {}); }
+    else v.pause();
+  }
+  new MutationObserver(olha).observe(t, { attributes: true, attributeFilter: ['class'] });
+  olha();
+});

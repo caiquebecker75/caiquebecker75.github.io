@@ -618,3 +618,17 @@ body.sap #anel.sobre{background:#C71422}
 .transicao .tr-barra{position:absolute;left:50%;bottom:150px;width:220px;height:3px;margin-left:-110px;background:rgba(255,255,255,.28);overflow:hidden}
 .transicao .tr-barra i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
 .transicao.ativa .tr-barra i{transform:scaleX(1);transition:transform 1.9s linear .2s}
+
+/* 16/12/2026 · gôndola por estudo: um item de menu por estudo (Estudo 1, Estudo 2) e o estudo também na ficha */
+.s-pg[data-g="s1"] .pg-lista [data-g="s1"],.s-pg[data-g="s2"] .pg-lista [data-g="s2"],.s-pg[data-g="w1"] .pg-lista [data-g="w1"],.s-pg[data-g="w2"] .pg-lista [data-g="w2"]{background:#C71422;color:#fff;padding-left:18px}
+.s-pg .pg-lista button{padding:11px 8px}
+.s-pg .pg-lista b{font-size:25px}
+.s-pg .pg-lista small{margin-top:4px}
+.s-pg[data-g] .pg-lista button[data-g] small{opacity:.75}
+.s-pg[data-g="s1"] .pg-g[data-g="s1"],.s-pg[data-g="s2"] .pg-g[data-g="s2"],.s-pg[data-g="w1"] .pg-g[data-g="w1"],.s-pg[data-g="w2"] .pg-g[data-g="w2"]{display:flex}
+.tela.sap .pg-ficha h3 small{display:block;margin-top:8px;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.12em;color:#FF8A8A}
+
+/* 16/12/2026 · troca da faixa: loop curto na coluna da esquerda das telas de renders do display */
+.troca-fx{margin:26px 0 0;max-width:420px}
+.troca-fx video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#0B3A40;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.troca-fx figcaption{margin-top:12px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FF8A8A}
