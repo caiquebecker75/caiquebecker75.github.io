@@ -155,3 +155,15 @@ document.querySelectorAll('.pg-im figure.pg-video').forEach(function (f) {
     if (agora) { if (!v.src) v.src = v.dataset.src; try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); } else v.pause();
   }).observe(f, { attributes: true, attributeFilter: ['class'] });
 });
+
+/* subcapa das peças (16/12/2026): a linha da peça leva à tela dela; nas peças de gôndola, abre a aba da peça */
+document.querySelectorAll('.s-pecas .dentro li[data-g]').forEach(function (li) {
+  li.addEventListener('click', function () {
+    var alvo = document.getElementById(li.dataset.ir), t0 = Date.now();
+    if (!alvo) return;
+    (function espera() {   /* espera a tela entrar (a troca de tela abre a primeira aba) e só então abre a aba da peça */
+      if (!alvo.classList.contains('ativa') || alvo.style.transform) { if (Date.now() - t0 < 5000) setTimeout(espera, 120); return; }
+      setTimeout(function () { var b = alvo.querySelector('.pg-lista button[data-g="' + li.dataset.g + '"]'); if (b) b.click(); }, 150);
+    })();
+  });
+});

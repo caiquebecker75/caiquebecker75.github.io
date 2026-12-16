@@ -8,7 +8,7 @@
   const stage = $('#stage'), telas = $$('.tela'), total = telas.length, prog = $('#prog i'), cont = $('#cont'), capTxt = $('#capTxt');
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dd = n => String(n).padStart(2, '0');
-  let atual = 0, escalaAtual = 1, emTransicao = false, pendente = null;
+  let atual = 0, escalaAtual = 1, emTransicao = false, pendente = null, trTimer = 0;
 
   /* miolo: o conteúdo encolhe por igual; o que tem a classe sangra fica fora */
   telas.forEach(t => {
@@ -45,11 +45,15 @@
     $$('#sumLista button').forEach(b => b.classList.toggle('atual', +b.dataset.i === n));
     history.replaceState(null, '', '#' + (n + 1));
     (ctl(t).entrar || (() => {}))(t, dir || 1);
+    /* tela de transição (16/12, como no Gelar): a cor abre, o nome entra e o deck segue sozinho */
+    clearTimeout(trTimer);
+    if (t.classList.contains('transicao')) trTimer = setTimeout(() => { if (atual === n) ir(n + 1, 1); }, reduz ? 900 : 2100);
   }
 
   /* transição de cinema do modelo: faixas pretas fecham, a tela sai com zoom e desfoque, a nova entra do escuro */
   function ir(n, dir) {
     n = Math.max(0, Math.min(total - 1, n));
+    if (telas[n].classList.contains('transicao') && n === atual - 1 && n > 0) n -= 1;   /* voltando, a transição é pulada */
     if (emTransicao) { if (n !== atual) pendente = n; return; }
     if (n === atual) return;
     dir = dir || (n === atual - 1 ? -1 : 1);   /* salto pelo sumário ou endereço entra pelo começo da tela */
@@ -264,7 +268,7 @@
   telas.forEach((t, i) => {
     const c = (t.dataset.cap || '').match(/^\((\d+)\) (.*)$/);
     if (c && c[1] !== capAnt) { capAnt = c[1]; const h = document.createElement('li'); h.className = 'cap-s'; h.textContent = c[1] + ' · ' + c[2]; lista.appendChild(h); }
-    if (t.classList.contains('s-cap') && !$('.dentro[data-fixo]', t)) return;
+    if ((t.classList.contains('s-cap') && !$('.dentro[data-fixo]', t)) || t.classList.contains('transicao')) return;
     const li = document.createElement('li'), b = document.createElement('button');
     b.innerHTML = '<b>' + dd(i + 1) + '</b>' + t.dataset.titulo; b.dataset.cursor = 'Ir'; b.dataset.i = i;
     b.addEventListener('click', e => { e.stopPropagation(); fecharSum(); setTimeout(() => ir(i), 60); });

@@ -582,3 +582,39 @@ body.sap #anel.sobre{background:#C71422}
 .pg-giro .gdica{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(4,40,44,.82);padding:9px 14px 8px;border-radius:999px;pointer-events:none}
 .s-pg[data-g="v1"] .pg-g[data-g="v1"],.s-pg[data-g="v2"] .pg-g[data-g="v2"]{display:flex}
 .pg-im figure.pg-video video{width:100%;height:100%;object-fit:cover;display:block;background:#9c9c9c}
+
+/* ---------- 16/12/2026 · subcapa das peças, estudos do display (transição + selo fixo) ---------- */
+/* subcapa "As peças": título à esquerda, as peças numeradas à direita; cada linha leva à tela da peça */
+.s-pecas .texto{top:300px;width:760px}
+.s-pecas h2{font-size:150px;line-height:.9;margin-bottom:28px}
+.s-pecas .lead{font-size:23px;max-width:640px;line-height:1.45}
+.s-pecas .dentro{left:880px;top:196px;width:648px}
+.s-pecas .dentro li{display:grid;grid-template-columns:64px 1fr auto;align-items:baseline;gap:0;padding:27px 10px 25px;cursor:pointer;border-top:2px solid rgba(255,255,255,.16)}
+.s-pecas .dentro li:last-child{border-bottom:2px solid rgba(255,255,255,.16)}
+.s-pecas .dentro li i{font-size:13px;letter-spacing:.08em;color:var(--sap-cl)}
+.s-pecas .dentro li b{font-family:var(--titulo);font-weight:700;font-size:54px;line-height:.95;text-transform:uppercase;color:#fff}
+.s-pecas .dentro li small{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.s-pecas .dentro li:hover{background:#C71422;color:#fff;padding-left:22px}
+.s-pecas .dentro li:hover i{color:#fff}
+.s-pecas .num-cap{display:none}
+
+/* selo do estudo: o mesmo bloco vermelho nas telas do estudo (fixo no canto do tour, no topo da tela de renders) */
+.selo-est{display:inline-flex;align-items:center;gap:14px;background:#C71422;color:#fff;padding:10px 18px 9px 16px;border-radius:6px;box-shadow:0 10px 28px rgba(4,40,44,.28)}
+.selo-est b{font-family:var(--titulo);font-weight:700;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.selo-est span{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.35;border-left:1px solid rgba(255,255,255,.45);padding-left:14px;max-width:220px}
+.s-tour .selo-est{position:absolute;left:58px;top:104px;z-index:7}
+.s-pg .pg-esq .selo-est{margin-bottom:26px}
+.s-pg.est .pg-esq h2{font-size:64px}
+
+/* transição de estudo: o vermelho abre em círculo, o nome entra no meio e o deck segue sozinho; voltando, ela é pulada */
+.tela.transicao{background:#04282C}
+.transicao .tr-cor{position:absolute;inset:0;background:#C71422;clip-path:circle(0% at 50% 52%);transition:clip-path .8s cubic-bezier(.65,0,.25,1) .12s}
+.transicao.ativa .tr-cor{clip-path:circle(76% at 50% 52%)}
+.transicao .tr-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;opacity:0;transform:scale(.9);transition:opacity .45s ease .35s,transform .8s cubic-bezier(.2,.75,.2,1) .35s}
+.transicao.ativa .tr-txt{opacity:1;transform:none}
+.transicao .tr-txt small{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.transicao .tr-txt b{font-family:var(--titulo);font-weight:700;font-size:210px;line-height:.86;text-transform:uppercase;margin:18px 0 22px}
+.transicao .tr-txt span{font-family:var(--titulo);font-weight:500;font-size:34px;line-height:1.1;max-width:900px}
+.transicao .tr-barra{position:absolute;left:50%;bottom:150px;width:220px;height:3px;margin-left:-110px;background:rgba(255,255,255,.28);overflow:hidden}
+.transicao .tr-barra i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.transicao.ativa .tr-barra i{transform:scaleX(1);transition:transform 1.9s linear .2s}
