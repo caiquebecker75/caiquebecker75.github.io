@@ -36,7 +36,7 @@ body.sap #anel.sobre{background:var(--sap-cl)}
 /* capa em azulejo branco (14/12/2026): texto marinho da marca sobre a parede clara, como no KV V2 */
 .s-capa.sap{background:#EEF2F5;color:#0B1B33}
 .s-capa.sap .foto{left:0;background:url(img/capa-sapolio.webp) 50% 50%/cover}
-.s-capa.sap .veu{background:linear-gradient(90deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.38) 34%,rgba(255,255,255,0) 54%)}
+.s-capa.sap .veu{background:linear-gradient(0deg,rgba(238,242,245,.86) 0,rgba(238,242,245,.78) 58px,rgba(238,242,245,0) 96px),linear-gradient(90deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.38) 34%,rgba(255,255,255,0) 54%)}  /* 16/12: véu no pé, o rodapé some no granilite */
 .s-capa.sap .texto{top:178px;width:760px}
 .s-capa.sap h1{font-size:100px;line-height:.98;margin:22px 0 26px;color:#002473}
 .s-capa.sap h1 span{color:#002473;display:block}
